@@ -20,7 +20,7 @@ const Header: React.FC = () => {
   const { theme } = useTheme(); // Get the current theme
 
   const { currency, setCurrency } = useCurrencyStore(); // Zustand currency state
-
+ 
   useEffect(() => {
     // Once mounted, set mounted state to true
     setMounted(true);

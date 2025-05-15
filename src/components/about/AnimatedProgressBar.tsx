@@ -23,7 +23,7 @@ const AnimatedProgressBar: React.FC<AnimatedProgressBarProps> = ({ label, percen
       <div className="flex items-center relative w-full bg-stone-700 h-5">
         <div
           className="bg-primary h-3 transition-all duration-1000 ease-in-out"
-          style={{ width, marginLeft:"3px" }}
+          style={{ width: width, marginLeft:"3px" }}
         ></div>
         <span className="absolute z-10 top-[-35px] right-0 text-xl font text-blackOne dark:text-gray-50 pr-2">
           {percentage}%

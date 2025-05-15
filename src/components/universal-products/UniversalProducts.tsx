@@ -1,10 +1,34 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TabsHeader from "./TabsHeader";
-import { tabsData } from "@/data/tabsSectionData";
 import TabsContent from "./TabsContent";
 
 const UniversalProducts: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [tabsData, setTabsData] = useState([]); // State to store fetched data
+  const [isLoading, setIsLoading] = useState(true); // Add loading state
+
+  // Fetching tabsData from API
+  useEffect(() => {
+    const fetchTabsData = async () => {
+      setIsLoading(true); // Set loading to true before fetch
+      try {
+        const response = await fetch("/api/tabsData"); // Fetching data from API endpoint
+        const data = await response.json(); // Parsing JSON data
+        setTabsData(data); // Storing data in state
+        console.log(data); // Console logging the data
+      } catch (error) {
+        console.error("Failed to fetch tabs data:", error);
+      } finally {
+        setIsLoading(false); // Set loading to false after fetch (success or error)
+      }
+    };
+
+    fetchTabsData(); // Call the async function
+  }, []); // Empty dependency array to run only once on mount
+
+  if (isLoading) {
+    return <div>Loading tabs data...</div>; // Or a more sophisticated loading indicator
+  }
 
   return (
     <section>
@@ -23,7 +47,9 @@ const UniversalProducts: React.FC = () => {
             />
 
             {/* Tab Content with Image */}
-            <TabsContent tabsData={tabsData} activeTab={activeTab} />
+            {tabsData.length > 0 && (
+              <TabsContent tabsData={tabsData} activeTab={activeTab} />
+            )}
           </div>
         </div>
       </div>
