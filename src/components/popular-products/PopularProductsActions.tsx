@@ -29,7 +29,7 @@ const PopularProductsActions: React.FC<PopularProductsActionsProps> = ({
   useEffect(() => {
     // Check if the product is in the cart and update local state accordingly
     setIsAddedToCart(isInCart(product, "left")); // Use both id and modelName in the check
-  }, [product.id, product.modelName, isInCart]); // Re-run this effect whenever the product changes
+  }, [product, product.id, product.modelName, isInCart]); // Re-run this effect whenever the product changes
 
   const handleAddToCart = () => {
     addToCart(product, "left"); // Add product to cart in the global store

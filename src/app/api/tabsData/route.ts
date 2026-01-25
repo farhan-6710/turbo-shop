@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 
 // Define the tabsData
-export const tabsData = [
+const tabsData = [
   {
     id: 1,
     name: "Turbo Chargers",
