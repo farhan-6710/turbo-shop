@@ -32,7 +32,7 @@ const QuickViewDialog = ({ product, open, onOpenChange }: QuickViewDialogProps) 
 
         <div className="flex flex-col gap-5 p-6 sm:p-8">
           <div className="space-y-2 pr-6">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-stone-400">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-neutral-400">
               {[product.brand, product.category].filter(Boolean).join(" · ")}
             </p>
             <DialogTitle className="text-3xl font-extrabold leading-tight">{product.modelName}</DialogTitle>

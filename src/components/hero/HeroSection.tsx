@@ -37,7 +37,7 @@ const HeroSection = () => {
             <HeroHeading />
 
             <motion.p
-              className="text-base md:text-lg font-light leading-relaxed text-stone-700 dark:text-gray-300 mt-6 max-w-2xl"
+              className="text-base md:text-lg font-light leading-relaxed text-neutral-700 dark:text-gray-300 mt-6 max-w-2xl"
               initial={{ filter: "blur(10px)", opacity: 0 }}
               animate={{ filter: "blur(0)", opacity: 1 }}
               transition={{ duration: 0.5, delay: 1.5 }}

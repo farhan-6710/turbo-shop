@@ -1,7 +1,7 @@
-/** Main navigation, shared by the desktop header and the mobile menu. */
+/** Main navigation, shared by the desktop header, mobile menu and footer. */
 export const NAV_LINKS = [
   { href: "/", label: "HOME" },
-  { href: "/universal-products", label: "UNIVERSAL PRODUCTS" },
   { href: "/about", label: "ABOUT US" },
+  { href: "/universal-products", label: "UNIVERSAL PRODUCTS" },
   { href: "/contact-us", label: "CONTACT US" },
 ] as const;

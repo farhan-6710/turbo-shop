@@ -27,8 +27,8 @@ const AuthBrandPanel = () => (
 
     <div className="relative grid items-center gap-8 xl:grid-cols-[1.1fr_1fr]">
       <div className="space-y-5">
-        <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
-          <span className="h-px w-8 bg-primary dark:bg-stone-600" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-neutral-400">
+          <span className="h-px w-8 bg-primary dark:bg-neutral-600" aria-hidden="true" />
           {brand.name} account
         </p>
         <h2 className="text-4xl font-extrabold leading-tight xl:text-5xl">

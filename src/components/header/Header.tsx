@@ -39,7 +39,7 @@ const Header: React.FC = () => {
     <>
       {/* Header */}
       <header
-        className={`sticky top-0 z-20 bg-whiteTwo/40 border-b border-gray-200 dark:border-stone-800 backdrop-blur-xl text-black dark:text-white transition-all duration-300 ${
+        className={`sticky top-0 z-20 bg-whiteTwo/40 border-b border-gray-200 dark:border-neutral-800 backdrop-blur-xl text-black dark:text-white transition-all duration-300 ${
           isScrolled
             ? "py-4 lg:py-3 dark:bg-blackTwo/60"
             : "py-4 lg:py-6 dark:bg-transparent"

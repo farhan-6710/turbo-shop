@@ -72,7 +72,6 @@ export function ModeToggle() {
       ref={buttonRef}
       variant="outline"
       size="icon"
-      className="border-gray-300 dark:border-stone-700"
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={() => switchTheme(!isDark)}
     >

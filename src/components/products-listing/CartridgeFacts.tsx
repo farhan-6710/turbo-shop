@@ -22,7 +22,7 @@ const CartridgeFacts = () => (
       <div className="space-y-3">
         <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-muted-foreground">The cartridge</p>
         <h2 className="text-4xl font-extrabold leading-tight">Every cartridge, done right</h2>
-        <p className="text-muted-foreground">What you get with each replacement cartridge on this page.</p>
+        <p className="text-muted-foreground">What you get with every replacement cartridge we sell.</p>
       </div>
 
       <ol className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2">

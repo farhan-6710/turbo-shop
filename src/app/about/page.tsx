@@ -8,6 +8,9 @@ import Header from "@/components/header/Header";
 import HeaderTop from "@/components/header/HeaderTop";
 import usePreLoaderAnimation from "@/lib/usePreLoaderAnimation";
 import React from "react";
+import ReviewsSection from "@/components/reviews/ReviewsSection";
+import FaqSection from "@/components/faq/FaqSection";
+import BrandCta from "@/components/shared/BrandCta";
 
 const Page: React.FC = () => {
   usePreLoaderAnimation();
@@ -18,6 +21,9 @@ const Page: React.FC = () => {
       <Header />
       <SelectVehicleMake />
       <AboutSection />
+      <ReviewsSection />
+      <FaqSection />
+      <BrandCta />
       <ScrollToTop />
       <Footer />
     </div>

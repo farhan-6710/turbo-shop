@@ -13,7 +13,7 @@ const CurrencySelect = ({ className }: { className?: string }) => {
 
   return (
     <Select value={currency} onValueChange={setCurrency}>
-      <SelectTrigger aria-label="Currency" className={cn("h-9 w-[88px] gap-1 bg-transparent font-sans text-base", className)}>
+      <SelectTrigger aria-label="Currency" className={cn("h-9 w-[88px] gap-1 font-sans text-base", className)}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

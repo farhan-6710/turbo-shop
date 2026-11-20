@@ -22,7 +22,7 @@ const BreadcrumbSection: React.FC<BreadcrumbSectionProps> = ({
   if (!mounted) return null; // Prevents hydration errors
 
   return (
-    <section className="relative bg-whiteOne dark:bg-blackOne text-blackTwo dark:text-white py-12 px-6 md:px-12 border-b border-gray-200 dark:border-stone-800">
+    <section className="relative bg-whiteOne dark:bg-blackOne text-blackTwo dark:text-white py-12 px-6 md:px-12 border-b border-gray-200 dark:border-neutral-800">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-no-repeat"

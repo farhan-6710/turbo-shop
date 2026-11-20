@@ -20,7 +20,7 @@ const OrderSummary = () => {
   };
 
   return (
-    <div className="w-full md:w-4/12 border border-gray-200 dark:border-stone-800 p-4 rounded bg-whiteOne dark:bg-blackOne dark:shadow-sm shadow-sm h-fit">
+    <div className="w-full md:w-4/12 border border-gray-200 dark:border-neutral-800 p-4 rounded bg-whiteOne dark:bg-blackOne dark:shadow-sm shadow-sm h-fit">
       {/* Pass the necessary props to child components */}
       <OrderSummaryHeader
         isCouponApplied={isCouponApplied}

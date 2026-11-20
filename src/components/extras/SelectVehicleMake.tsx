@@ -50,7 +50,7 @@ export function SelectVehicleMake() {
           className={cn("fixed right-0 md:top-[200px] z-20 btn_hotline", tabTop, open && "invisible")}
           aria-haspopup="dialog"
         >
-          <span className="flex items-center gap-2 px-5 py-3 bg-primary text-whiteOne uppercase font-semibold">
+          <span className="btn-3d btn-3d-primary flex items-center gap-2 rounded-l-lg px-5 py-3 font-semibold uppercase">
             <CarFront className="size-5" aria-hidden="true" />
             Select Vehicle Make
           </span>
@@ -64,7 +64,7 @@ export function SelectVehicleMake() {
             style={{ backgroundImage: `url(${IMAGES.patterns.tyrePrint})`, backgroundPosition: "right -220px center" }}
             aria-hidden="true"
           />
-          <p className="relative font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
+          <p className="relative font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-neutral-400">
             {VEHICLE_MAKES.length} makes · {TOTAL_PRODUCTS} turbos
           </p>
           <DialogTitle className="relative text-3xl font-extrabold">Select your vehicle make</DialogTitle>

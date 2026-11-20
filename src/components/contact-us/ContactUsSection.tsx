@@ -28,7 +28,7 @@ const ContactUsSection = () => (
         />
 
         <div className="relative space-y-4">
-          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">Why {brand.name}</p>
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-neutral-400">Why {brand.name}</p>
           <h2 className="text-4xl font-extrabold leading-tight">
             We make turbo repair <span className="text-glow">more convenient</span>
           </h2>
@@ -60,7 +60,7 @@ const ContactUsSection = () => (
 
       <div id="enquiry" className="rounded-2xl border bg-card p-6 sm:p-10">
         <div className="mb-8 space-y-3">
-          <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
+          <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-neutral-400">
             <MessageSquareText className="size-4" aria-hidden="true" />
             Get a quote
           </p>

@@ -307,7 +307,7 @@ const SliderThumbItem = forwardRef<
     >
       <div
         className={`relative aspect-square h-16 sm:h-24 p-2 sm:p-3 w-full opacity-50 transition-opacity ${
-          isSlideActive ? "!opacity-100 border border-primary" : "border border-gray-200 dark:border-stone-800"
+          isSlideActive ? "!opacity-100 border border-primary" : "border border-gray-200 dark:border-neutral-800"
         }`}
       >
         {children}

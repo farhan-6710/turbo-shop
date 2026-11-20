@@ -11,14 +11,14 @@ const HeroTrustBadge = () => (
     initial={{ opacity: 0, y: 16 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 1.6, duration: 0.5 }}
-    className="inline-flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-gray-200 dark:border-stone-800 bg-whiteTwo/80 dark:bg-blackTwo/80 backdrop-blur-md px-4 py-3 w-fit"
+    className="inline-flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-gray-200 dark:border-neutral-800 bg-whiteTwo/80 dark:bg-blackTwo/80 backdrop-blur-md px-4 py-3 w-fit"
   >
     <div className="flex items-center gap-3">
       <div className="flex -space-x-2.5">
         {CLIENT_ICONS.map((Icon, index) => (
           <span
             key={index}
-            className="grid size-9 place-items-center rounded-full border-2 border-whiteTwo dark:border-blackTwo bg-primary text-whiteOne odd:bg-blackOne dark:odd:bg-stone-700"
+            className="grid size-9 place-items-center rounded-full border-2 border-whiteTwo dark:border-blackTwo bg-primary text-whiteOne odd:bg-blackOne dark:odd:bg-neutral-700"
           >
             <Icon className="size-4" aria-hidden="true" />
           </span>
@@ -26,11 +26,11 @@ const HeroTrustBadge = () => (
       </div>
       <div className="leading-tight">
         <p className="font-display text-xl font-bold">{brand.trust.clients}</p>
-        <p className="text-sm text-stone-600 dark:text-gray-400">{brand.trust.clientsLabel}</p>
+        <p className="text-sm text-neutral-600 dark:text-gray-400">{brand.trust.clientsLabel}</p>
       </div>
     </div>
 
-    <span className="hidden sm:block h-10 w-px bg-gray-300 dark:bg-stone-700" aria-hidden="true" />
+    <span className="hidden sm:block h-10 w-px bg-gray-300 dark:bg-neutral-700" aria-hidden="true" />
 
     <div className="leading-tight">
       <div className="flex items-center gap-1.5">
@@ -41,7 +41,7 @@ const HeroTrustBadge = () => (
           ))}
         </span>
       </div>
-      <p className="text-sm text-stone-600 dark:text-gray-400">{brand.trust.ratingLabel}</p>
+      <p className="text-sm text-neutral-600 dark:text-gray-400">{brand.trust.ratingLabel}</p>
     </div>
   </motion.div>
 );

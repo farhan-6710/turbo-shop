@@ -13,7 +13,7 @@ const TabsHeader: React.FC<TabsProps> = ({ tabsData, activeTab, setActiveTab }) 
         <button
           key={index}
           onClick={() => setActiveTab(index)}
-          className={`px-4 py-5 text-lg font-semibold transition-colors border border-gray-300 dark:border-stone-700 uppercase hover:bg-primary hover:text-whiteOne ${
+          className={`px-4 py-5 text-lg font-semibold transition-colors border border-gray-300 dark:border-neutral-700 uppercase hover:bg-primary hover:text-whiteOne ${
             activeTab === index
               ? "dark:text-whiteOne text-whiteOne bg-primary border-transparent"
               : "dark:text-whiteOne text-blackOne"

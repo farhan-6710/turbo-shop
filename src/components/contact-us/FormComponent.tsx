@@ -44,7 +44,7 @@ const FormComponent = () => {
           Product of interest <Required />
         </Label>
         <Select name="productInterest">
-          <SelectTrigger id="productInterest" aria-invalid={Boolean(errors.productInterest)} className={FIELD}>
+          <SelectTrigger id="productInterest" aria-invalid={Boolean(errors.productInterest)} className="h-12 rounded-xl font-sans text-base">
             <SelectValue placeholder="Select a product" />
           </SelectTrigger>
           <SelectContent>

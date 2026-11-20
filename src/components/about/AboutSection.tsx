@@ -15,8 +15,8 @@ const AboutSection = () => (
   <section className="bg-whiteTwo py-16 dark:bg-blackTwo sm:py-24">
     <div className="container mx-auto grid items-center gap-10 px-4 lg:grid-cols-2">
       <div className="space-y-6">
-        <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
-          <span className="h-px w-8 bg-primary dark:bg-stone-600" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-neutral-400">
+          <span className="h-px w-8 bg-primary dark:bg-neutral-600" aria-hidden="true" />
           About us
         </p>
         <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">

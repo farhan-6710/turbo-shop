@@ -13,7 +13,7 @@ interface ListingToolbarProps {
   total: number;
 }
 
-const TRIGGER = "h-11 w-full gap-2 rounded-xl bg-background px-4 font-sans text-base sm:w-auto sm:min-w-[11rem]";
+const TRIGGER = "h-11 w-full gap-2 rounded-xl px-4 font-sans text-base sm:w-auto sm:min-w-[11rem]";
 
 /** Search, model, year and sort controls plus the active-filter row. */
 const ListingToolbar = ({ filters, total }: ListingToolbarProps) => (

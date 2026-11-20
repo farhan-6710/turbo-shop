@@ -78,7 +78,7 @@ const HeroBackdrop = () => (
       <circle cx={CENTER} cy={CENTER} r={BLADE_OUTER + 16} fill="none" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="2 8" />
     </g>
 
-    <path d={GAUGE_ARC} fill="none" className="stroke-stone-300 dark:stroke-stone-800" strokeWidth="6" strokeLinecap="round" />
+    <path d={GAUGE_ARC} fill="none" className="stroke-neutral-300 dark:stroke-neutral-800" strokeWidth="6" strokeLinecap="round" />
     <motion.path
       d={GAUGE_ARC}
       fill="none"
@@ -100,7 +100,7 @@ const HeroBackdrop = () => (
         y2={to.y}
         strokeWidth={isMajor ? 2.5 : 1.2}
         strokeLinecap="round"
-        className={isLit ? "stroke-primary" : "stroke-stone-400 dark:stroke-stone-700"}
+        className={isLit ? "stroke-primary" : "stroke-neutral-400 dark:stroke-neutral-700"}
         initial={{ opacity: 0.2 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6 + ((deg - GAUGE_START_DEG) / GAUGE_SWEEP_DEG) * 2 }}

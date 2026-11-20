@@ -26,6 +26,7 @@ Short durable facts. Work left: [TASKS.md](./TASKS.md).
 - Products stay static; the database stores user-created data only. `product_key` (`<make>-<id>`, `universal-<id>`) is checked against the catalogue in the API (`productExists`).
 - Guests' carts stay in `localStorage`. `CartSync` merges it into the account on sign-in (larger quantity wins) and clears the browser cart on sign-out.
 - `NEON_AUTH_COOKIE_SECRET` was generated locally into `.env.local`; production needs its own.
+- The shadcn CLI rewrites `tailwind.config.ts` when adding a component: once it turned `darkMode: "class"` into `["class", "class"]` (a `.class` selector), which silently broke every `dark:` style, and it drops comments. After any `shadcn add`, diff the config.
 - Dark is the default theme.
 - Cart and currency use hand-written `localStorage` writes, not zustand `persist`. Keys: `cart`, `currency`.
 - Delivery charge in the order summary: USD 5, CAD 8 (no exchange rate applied to prices).

@@ -5,7 +5,7 @@ import CartItemList from "./CartItemList";
 
 const CartItemsContainer = () => {
   return (
-    <div className="w-full bg-whiteOne dark:bg-blackOne h-fit md:w-8/12 rounded-lg border border-gray-200 dark:border-stone-800">
+    <div className="w-full bg-whiteOne dark:bg-blackOne h-fit md:w-8/12 rounded-lg border border-gray-200 dark:border-neutral-800">
       <CartItemList />
     </div>
   );

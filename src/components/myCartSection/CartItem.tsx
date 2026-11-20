@@ -51,7 +51,7 @@ const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
 
   return (
     <>
-      <div className="flex flex-col xl:flex-row items-center justify-between px-4 py-4 border-t border-gray-200 dark:border-stone-800">
+      <div className="flex flex-col xl:flex-row items-center justify-between px-4 py-4 border-t border-gray-200 dark:border-neutral-800">
         <div className="relative flex justify-center items-center w-28 xl:w-24 h-24">
           <Image
             src={

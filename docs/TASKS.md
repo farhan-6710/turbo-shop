@@ -4,6 +4,8 @@
 
 ## Done
 
+- [x] Home: reviews carousel, FAQ accordion, cartridge facts and brand CTA added; about page gets reviews, FAQ and brand CTA; nav order Home, About, Universal, Contact
+- [x] 3D styles on selects, vehicle-make tab, theme toggle, cart button and badge; neutral greys (no brownish `stone`)
 - [x] Fullstack: Next 16, Neon Postgres + Drizzle (`cart_items`, `enquiries`, FKs to `neon_auth.user`, indexes, `updated_at` trigger), Zod DTOs, `/api/cart`, `/api/cart/merge`, `/api/enquiries`
 - [x] Neon Auth: `/api/auth` handler, `/auth` sign in / sign up page (DayFlow layout), header account menu, cart sync on sign-in and sign-out
 - [x] `useToast` (success / failure / pending) for every cart and enquiry change; `ConfirmationModal` before removing from the cart
@@ -37,6 +39,8 @@
 - [x] Hero visuals: larger turbo tilted 45° and floating, animated compressor-wheel + boost-gauge backdrop, spinning text badge, client and rating trust badge, glowing "Turbo" in the heading
 
 ## Needs the owner
+
+- [ ] Replace the placeholder reviews in `src/data/reviews.ts` with real customer reviews (with permission). They are labelled "Sample review" until then.
 
 - [ ] Set `DATABASE_URL`, `NEON_AUTH_BASE_URL` and a fresh `NEON_AUTH_COOKIE_SECRET` on Vercel.
 - [ ] Try sign up, sign in, adding to cart while signed in, and sign out once on localhost (not automated).

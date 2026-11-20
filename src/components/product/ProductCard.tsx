@@ -81,7 +81,7 @@ const ProductCard = ({ product, priority = false }: ProductCardProps) => {
 
       <div className="flex flex-1 flex-col gap-4 p-4 pt-4">
         <div className="space-y-1.5">
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-stone-400">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-neutral-400">
             {[product.brand, product.category].filter(Boolean).join(" · ")}
           </p>
           <h3 className="line-clamp-2 text-lg font-bold leading-snug">

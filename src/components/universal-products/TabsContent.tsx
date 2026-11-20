@@ -10,7 +10,7 @@ interface TabsContentProps {
 const TabsContent: React.FC<TabsContentProps> = ({ tabsData, activeTab }) => {
   return (
     <>
-      <div className="border border-gray-300 dark:border-stone-700 border-t-0 h-fit">
+      <div className="border border-gray-300 dark:border-neutral-700 border-t-0 h-fit">
         <div className="flex flex-col lg:flex-row gap-2 lg:gap-6">
           <div className="w-full lg:w-1/2 p-10 pb-0 lg:pb-10">
             <motion.div

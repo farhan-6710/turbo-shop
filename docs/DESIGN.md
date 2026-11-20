@@ -72,7 +72,11 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 
 ## Buttons
 
-Every shadcn `Button` variant except `ghost` and `link` is a 3D elevated button, ported from Eat Rrite (`.btn-3d` + `.btn-3d-primary|secondary|outline|destructive` in `globals.css`): a gradient face and a separate gradient border (two background layers), an inset highlight on top and shade at the bottom, a soft drop shadow, 1px lift and brighten on hover, 1px press with an inner shadow. Dark mode gives outline and secondary a charcoal face (`#262626` → `#181818`). Never hand-style a `<button>` with `bg-primary`; use `Button`.
+Every shadcn `Button` variant except `ghost` and `link`, every `SelectTrigger`, the "Select vehicle make" tab, the header cart button and its count badge are 3D elevated, ported from Eat Rrite (`.btn-3d` + `.btn-3d-primary|secondary|outline|destructive` in `globals.css`): a gradient face and a separate gradient border (two background layers), an inset highlight on top and shade at the bottom, a soft drop shadow, 1px lift and brighten on hover, 1px press with an inner shadow. Dark mode gives outline and secondary a charcoal face (`#262626` → `#181818`). Never hand-style a `<button>` with `bg-primary`; use `Button`.
+
+## Greys
+
+All greys are neutral (hue 0): `muted`, `secondary`, `border`, `input` tokens, and Tailwind `neutral-*` instead of the warm `stone-*`, which read as brown on hover in dark mode.
 
 ## Orange usage
 
@@ -93,6 +97,11 @@ The hero (`BreadcrumbSection`) stays as it is. Below it:
 5. **Quote CTA:** dark rounded panel reusing `HeroBackdrop` with the tilted turbo, call and quote buttons.
 
 ## Home and other sections
+
+- **Home order:** hero → popular products → cartridge facts → reviews → FAQ → contact → brand CTA → footer. **About:** about → reviews → FAQ → brand CTA.
+- **Reviews** (`components/reviews/`): eyebrow, "Real **customer** stories", orange underline bar, big faint count (`06`); looping Embla carousel (1 / 2 / 3 per view), centred card full strength and lifted, others scaled 94% at 70% opacity; prev, dot pills (active widens), next. Copy in `src/data/reviews.ts` is **placeholder** text until real reviews arrive.
+- **FAQ** (`components/faq/FaqSection.tsx`): sticky left column (heading, "Still have a question?" card with Call and Ask online) and a shadcn `Accordion` of numbered cards; the open card's number turns orange and it gains a shadow. Copy in `src/data/faqs.ts`, restating facts already on the site.
+- **CTA banners** (`components/shared/CtaBanner.tsx`): one layout, two uses: `QuoteCta` on make pages ("Send us your part number. / We'll quote it.") and `BrandCta` before the footer on home and about ("Rebuild, replace or upgrade. / Talk to a turbo specialist."). The second line is the glowing accent.
 
 - **Popular products:** eyebrow "Universal parts", "Popular **turbo parts**", slide counter (`05 / 13`), round prev/next, Embla carousel of shared product cards (1 / 2 / 3 / 4 per view, autoplay 4s, pauses on hover, focus and reduced motion), progress bar, link to `/universal-products`.
 - **Contact section** (home and `/contact-us`): dark panel with the pitch, phone and email tiles and two `StatGauge` dials (270° like the hero gauge, fill on scroll); form card with shadcn `Input`, `Select`, `Textarea`, `Label`.

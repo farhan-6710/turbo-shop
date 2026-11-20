@@ -10,6 +10,10 @@ import { SelectVehicleMake } from "@/components/extras/SelectVehicleMake";
 import { useEffect } from "react";
 import ScrollToTopp from "@/components/extras/ScrollToTop";
 import ShippingFeeToast from "@/components/extras/ShippingFeeToast";
+import CartridgeFacts from "@/components/products-listing/CartridgeFacts";
+import ReviewsSection from "@/components/reviews/ReviewsSection";
+import FaqSection from "@/components/faq/FaqSection";
+import BrandCta from "@/components/shared/BrandCta";
 
 const Page: React.FC = () => {
   
@@ -41,7 +45,11 @@ const Page: React.FC = () => {
       <ShippingFeeToast heading="SHIPPING CHARGES FOR REPAIR" text="ADDITIONAL $200 FOR SHIPPING FOR PRODUCT REPAIRS." />
       <HeroSection />
       <PopularProductsSection />
+      <CartridgeFacts />
+      <ReviewsSection />
+      <FaqSection />
       <ContactUsSection />
+      <BrandCta />
       <ScrollToTopp />
       <Footer />
     </div>
