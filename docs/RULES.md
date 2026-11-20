@@ -47,6 +47,7 @@ Product: [PRD.md](./PRD.md) Â· Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) Â
 - Named constants for delays and thresholds, not magic numbers.
 - Keep UI components small (aim for 120 lines or fewer); split by responsibility when they grow.
 - Every page needs light and dark styles (`bg-whiteOne dark:bg-blackOne` pattern).
+- Every page works from **310px** wide up: no horizontal scroll and nothing clipped. Grid and flex children that hold long text (emails, part numbers) get `min-w-0`, and long values wrap (`break-all`) instead of overflowing.
 - Internal navigation uses `TransitionLink` so the page transition plays.
 - No `console.log` in committed code.
 - Prefer editing the file that owns the behaviour. No drive-by refactors.

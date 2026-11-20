@@ -48,7 +48,7 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 ## Layout
 
 - Container: `container mx-auto` for header and footer; hero uses `max-w-7xl`, `2xl:max-w-[90rem]`.
-- Breakpoints: Tailwind defaults plus `xs` 475px. Desktop nav shows from `xl`; below it, a slide-in `MobileMenu`.
+- Breakpoints: Tailwind defaults plus `xs` 475px. Desktop nav shows from `xl`; below it, a slide-in `MobileMenu`. Smallest supported width: 310px. Below `sm` the fixed "Select vehicle make" tab shows only its car icon.
 - **Hero:** fills the first screen from `lg` up (`min-h-hero` = `100svh − 9.25rem`, the height of the top bar plus header). Grid of 10 columns: copy spans 6, visual spans 4.
   - Left: tagline, description, `HeroTrustBadge` (client icon stack + `brand.trust.clients`, star rating + `brand.trust.rating`), three service labels.
   - Right (`HeroVisual`, square, up to 30rem / 36rem at `2xl`): `HeroBackdrop` SVG behind a turbo at 74% width, tilted 45° clockwise and floating 10px up and down. `HeroSpinBadge` (text ring `brand.badgeRing` fitted with `textLength`, around a spinning fan) sits in the gauge's bottom gap.

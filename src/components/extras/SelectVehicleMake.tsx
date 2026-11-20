@@ -49,10 +49,12 @@ export function SelectVehicleMake() {
         <button
           className={cn("fixed right-0 md:top-[200px] z-20 btn_hotline", tabTop, open && "invisible")}
           aria-haspopup="dialog"
+          aria-label="Select vehicle make"
         >
-          <span className="btn-3d btn-3d-primary flex items-center gap-2 rounded-l-lg px-5 py-3 font-semibold uppercase">
+          {/* Icon only on phones, so the fixed tab never covers the page. */}
+          <span className="btn-3d btn-3d-primary flex items-center gap-2 rounded-l-lg py-3 pl-5 pr-3 font-semibold uppercase sm:px-5">
             <CarFront className="size-5" aria-hidden="true" />
-            Select Vehicle Make
+            <span className="hidden sm:inline">Select Vehicle Make</span>
           </span>
         </button>
       </DialogTrigger>

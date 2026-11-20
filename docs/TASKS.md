@@ -4,6 +4,7 @@
 
 ## Done
 
+- [x] Responsive down to 310px: footer columns and contact tiles no longer widen past the screen (long email), make-picker tab icon-only on phones; audited every page at 310 and 360px
 - [x] Footer showpiece: interactive boost gauge (sweeps on scroll, follows the cursor) over a glowing / outlined wordmark; service tiles animate on hover; currency chips removed from the bottom bar
 - [x] Phone number removed from the desktop header; favicons without the logo's drop-shadow halo; 3D button links keep their text colour on hover
 - [x] Catalogue in the database: `makes`, `products`, `product_prices` (FKs, indexes, checks, `updated_at` triggers), `cart_items.product_key` FK to `products.key`, idempotent `npm run db:seed`; one dynamic `[makeSlug]` route replaces the 24 make folders; every make and product prerendered with hourly revalidate and real 404s

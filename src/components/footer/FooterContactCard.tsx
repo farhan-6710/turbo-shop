@@ -11,13 +11,13 @@ interface ContactTileProps {
 }
 
 const ContactTile = ({ href, icon: Icon, label, value }: ContactTileProps) => (
-  <a href={href} className="group flex items-center gap-3 rounded-xl border bg-whiteTwo p-3 transition hover:border-foreground/20 dark:bg-blackTwo">
+  <a href={href} className="group flex min-w-0 items-center gap-3 rounded-xl border bg-whiteTwo p-3 transition hover:border-foreground/20 dark:bg-blackTwo">
     <span className="grid size-10 shrink-0 place-items-center rounded-lg border bg-card text-primary">
       <Icon className="size-4" aria-hidden="true" />
     </span>
     <span className="min-w-0">
       <span className="block font-sans text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
-      <span className="block truncate font-sans font-semibold">{value}</span>
+      <span className="block break-all font-sans font-semibold">{value}</span>
     </span>
   </a>
 );

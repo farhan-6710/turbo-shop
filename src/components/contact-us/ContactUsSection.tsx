@@ -37,14 +37,14 @@ const ContactUsSection = () => (
 
         <ul className="relative grid gap-3">
           {CONTACTS.map(({ icon: Icon, label, value, href }) => (
-            <li key={label}>
-              <a href={href} className="group flex items-center gap-4 rounded-xl border bg-whiteTwo p-4 transition hover:border-foreground/20 dark:bg-blackTwo">
+            <li key={label} className="min-w-0">
+              <a href={href} className="group flex min-w-0 items-center gap-4 rounded-xl border bg-whiteTwo p-4 transition hover:border-foreground/20 dark:bg-blackTwo">
                 <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-background text-primary ring-1 ring-border">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
                   <span className="block font-sans text-xs uppercase tracking-wider text-muted-foreground">{label}</span>
-                  <span className="block truncate font-sans text-lg font-semibold">{value}</span>
+                  <span className="block break-all font-sans text-base font-semibold xs:text-lg">{value}</span>
                 </span>
               </a>
             </li>

@@ -48,7 +48,7 @@ const Footer = () => {
       </ul>
 
       <div className="border-t">
-        <div className="container mx-auto grid gap-12 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.4fr] lg:py-16">
+        <div className="container mx-auto grid grid-cols-1 gap-12 px-4 py-14 [&>*]:min-w-0 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.4fr] lg:py-16">
           <div className="space-y-5">
             <Image src={brand.logo.light} alt={`${brand.name} logo`} width={220} height={58} className="dark:hidden" />
             <Image src={brand.logo.dark} alt={`${brand.name} logo`} width={220} height={58} className="hidden dark:block" />

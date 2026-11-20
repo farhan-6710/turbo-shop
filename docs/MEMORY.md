@@ -17,6 +17,7 @@ Short durable facts. Work left: [TASKS.md](./TASKS.md).
 - `HeroBackdrop` rounds its SVG coordinates to 2 decimals: server and client `Math.cos` differ in the last digits and caused a hydration error once it rendered server-side in the make-page CTA.
 - `TransitionLink` now honours `className` (it used to drop it) and `useTransitionNavigate()` gives the same fade for programmatic navigation (make picker, toasts).
 - Make pages list only makes that have pages (`VEHICLE_MAKES`); the old picker linked to 8 makes with no page.
+- Most sections clip with `overflow-hidden`, so overflow on narrow screens hides content instead of adding a scrollbar. To audit, look for elements whose right edge passes the viewport, not for `scrollWidth`. Long emails in grid children were the cause at 310px (grid items default to `min-width: auto`).
 - `body` sets `text-foreground`; before that, text without an explicit colour rendered black in dark mode.
 - The theme toggle sets the `dark`/`light` class itself before `setTheme`, inside `document.startViewTransition`, so the snapshot shows the new theme. During the transition the browser routes clicks to `<html>`, so a capturing `pointerdown` listener keeps the toggle clickable.
 - `TransitionLink` always adds `hover:text-primary`; inside `Button asChild` that made orange text on the orange button. The `.btn-3d-*` classes pin their text colour on hover with `!important` (utilities beat the components layer), so this holds for every button link.
