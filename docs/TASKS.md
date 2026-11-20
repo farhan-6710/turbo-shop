@@ -18,12 +18,14 @@
 - [x] Hero fills the first screen from `lg` up, 6:4 copy-to-image grid, larger heading, new turbo image
 - [x] Footer "Contact us" link fixed (`/contact` → `/contact-us`)
 - [x] Docs folder, `CLAUDE.md`, README
+- [x] Favicon set, share card for WhatsApp / LinkedIn / X, Open Graph + Twitter tags, canonical, keywords, theme colour, `AutoPartsStore` JSON-LD, `robots.txt`, `sitemap.xml`; `npm run share-card` re-renders the images
 - [x] Fonts: Alegreya headings, Merriweather paragraphs, Barlow UI labels (replaced Chakra Petch)
 - [x] Hero visuals: larger turbo tilted 45° and floating, animated compressor-wheel + boost-gauge backdrop, spinning text badge, client and rating trust badge, glowing "Turbo" in the heading
 
 ## Needs the owner
 
-- [ ] Record the live Vercel URL in README and MEMORY.
+- [ ] Record the live Vercel URL in README and MEMORY, and confirm `brand.siteUrl` (`https://turboshop.ca`) is the real domain.
+- [ ] After deploy, paste the URL into WhatsApp (or https://www.opengraph.xyz) to confirm the preview.
 - [ ] Pick one package manager: `package-lock.json` is tracked, `bun.lock` is untracked.
 - [ ] `SelectVehicleMake` links to makes with no pages (Honda, Jaguar, Kia, Land Rover, Mercedes, Saab, Smart, Volvo) and omits Tiguan, which has pages. Add pages or trim the list.
 - [ ] Header top-bar social icons and footer X / YouTube buttons have no links. Add the URLs to `brand.social` or remove the icons.

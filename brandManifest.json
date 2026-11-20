@@ -36,7 +36,13 @@
       "Ford turbo",
       "Volkswagen turbo"
     ],
-    "themeColor": "#121212"
+    "themeColor": "#121212",
+    "image": {
+      "url": "/brand/share-card.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Turbo Shop: New Turbo & Turbo Rebuild Services. A turbocharger on a boost gauge, Turboshop.ca, call 403-993-6742."
+    }
   },
   "logo": {
     "icon": "/brand/logo-icon.png",

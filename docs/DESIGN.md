@@ -60,6 +60,12 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 - Universal products tabs and popular products carousel animate with framer-motion and Embla.
 - `.btn_hotline` ("Select vehicle make") floats up and down (2s loop).
 
+## Icon and share card
+
+- **Icon:** charcoal rounded square, orange Alegreya Black "T" with an ember glow, ringed by the hero's 270° boost gauge lit to 82%. Readable at 16px.
+- **Share card (1200×630):** charcoal with the tyre pattern; left: logo, the hero heading with glowing "Turbo", one Merriweather line; right: the tilted turbo on the compressor wheel and gauge; bottom: orange bar with the domain and phone. Same fonts and colours as the site.
+- Templates in `scripts/share-card/`; render with `npm run share-card`.
+
 ## Component hierarchy
 
 1. **Pages** — `src/app/**/page.tsx`. Each page renders `HeaderTop`, `Header`, `SelectVehicleMake`, `ShippingFeeToast`, its sections, `ScrollToTop`, `Footer`.

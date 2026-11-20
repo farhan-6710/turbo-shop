@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { brand, mailtoHref } from "@/constants/brand";
+import { brand } from "@/constants/brand";
 
 /**
  * Absolute base for canonical and Open Graph URLs.
@@ -9,7 +9,9 @@ export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : brand.siteUrl;
 
-/** Root metadata. The share image and icons come from files in `src/app/` (opengraph-image.jpg, icon.png, …). */
+const shareImage = { ...brand.seo.image, type: "image/jpeg" };
+
+/** Root metadata. Icons come from files in `src/app/` (favicon.ico, icon.png, apple-icon.png). */
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: brand.seo.title, template: brand.seo.titleTemplate },
@@ -25,11 +27,13 @@ export const rootMetadata: Metadata = {
     title: brand.seo.title,
     description: brand.seo.description,
     locale: brand.seo.locale,
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: brand.seo.title,
     description: brand.seo.description,
+    images: [shareImage],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: true, email: true },
@@ -47,9 +51,9 @@ export const storeJsonLd = {
   description: brand.seo.description,
   url: siteUrl,
   logo: `${siteUrl}/icon.png`,
-  image: `${siteUrl}/opengraph-image.jpg`,
+  image: `${siteUrl}${brand.seo.image.url}`,
   telephone: brand.contact.phone,
-  email: mailtoHref.replace("mailto:", ""),
+  email: brand.contact.email,
   areaServed: "CA",
   sameAs: Object.values(brand.social),
 };

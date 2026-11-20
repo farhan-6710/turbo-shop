@@ -21,12 +21,13 @@ This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs
 | `src/constants/` | `brand.ts` (reads the manifest), `images.ts` (static image paths) |
 | `src/data/` | Product data per make, popular products, shared description |
 | `src/store/` | Zustand stores: cart, currency |
-| `src/lib/` | `TransitionLink`, `usePreLoaderAnimation`, `productTypes`, `cn()` |
+| `src/lib/` | `seo.ts` (metadata, JSON-LD), `TransitionLink`, `usePreLoaderAnimation`, `productTypes`, `cn()` |
+| `scripts/share-card/` | Share card and icon templates, `render.sh` |
 | `public/` | Images, one folder per section: `brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/` |
 
 ## Brand
 
-Brand copy (name, domain, tagline, descriptions, services, hero highlight word, trust figures, badge ring text, SEO title and description, logo paths, phone, email, social links) comes only from `brandManifest.json`. Code reads it through `@/constants/brand` (`brand`, `telHref`, `mailtoHref`). Never type the shop name, phone, email or a social URL into a component. Nothing is generated from the manifest: edit the JSON and rebuild. Colours stay in `tailwind.config.ts`; image paths in `src/constants/images.ts`.
+Brand copy (name, domain, tagline, descriptions, services, hero highlight word, trust figures, badge ring text, SEO title, description, keywords, share image, site URL, logo paths, phone, email, social links) comes only from `brandManifest.json`. Code reads it through `@/constants/brand` (`brand`, `telHref`, `mailtoHref`). Never type the shop name, phone, email or a social URL into a component. Nothing is generated from the manifest: edit the JSON and rebuild. Colours stay in `tailwind.config.ts`; image paths in `src/constants/images.ts`.
 
 ## Conventions
 
@@ -46,6 +47,7 @@ npm run dev
 npm run lint
 npx tsc --noEmit
 npm run build
+npm run share-card   # re-render share card + icons after tagline, phone, logo or hero image changes
 ```
 
 There is no test suite. Do not run `npm run build` while `npm run dev` is running: both write `.next/`.

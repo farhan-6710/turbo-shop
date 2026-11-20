@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders the share card and icon set with headless Chrome, then sizes them with Python Pillow.
-# Outputs: src/app/opengraph-image.jpg, src/app/icon.png, src/app/apple-icon.png, src/app/favicon.ico
+# Outputs: public/brand/share-card.jpg, src/app/icon.png, src/app/apple-icon.png, src/app/favicon.ico
 # Needs: Google Chrome (macOS path below or $CHROME), python3 with Pillow, network for Google Fonts.
 set -euo pipefail
 
@@ -20,15 +20,15 @@ shoot() { # html width height out.png
 shoot "$DIR/card.html" 1200 630 "$TMP/card.png"
 shoot "$DIR/icon.html" 512 512 "$TMP/icon.png"
 
-python3 - "$TMP" "$APP" <<'PY'
+python3 - "$TMP" "$APP" "$ROOT/public/brand" <<'PY'
 import sys
 from PIL import Image
-tmp, app = sys.argv[1], sys.argv[2]
-Image.open(f"{tmp}/card.png").convert("RGB").save(f"{app}/opengraph-image.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+tmp, app, brand_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+Image.open(f"{tmp}/card.png").convert("RGB").save(f"{brand_dir}/share-card.jpg", "JPEG", quality=84, optimize=True, progressive=True)
 icon = Image.open(f"{tmp}/icon.png").convert("RGBA")
 icon.save(f"{app}/icon.png", optimize=True)
 icon.resize((180, 180), Image.LANCZOS).save(f"{app}/apple-icon.png", optimize=True)
 icon.save(f"{app}/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 PY
 
-echo "Wrote opengraph-image.jpg, icon.png, apple-icon.png, favicon.ico to src/app/"
+echo "Wrote public/brand/share-card.jpg and src/app/{icon.png,apple-icon.png,favicon.ico}"

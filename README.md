@@ -12,7 +12,7 @@ This repo is a single Next.js app. There is no `server/` package and no database
 
 Next.js 15 (App Router, Turbopack dev), React 19, TypeScript 5 (strict), Tailwind CSS 3, shadcn/ui (new-york, Radix), Framer Motion 12, Embla Carousel 8, Zustand 5, `next-themes`, `sonner`, `lucide-react` and `react-icons`. Fonts: Alegreya (headings), Merriweather (paragraphs) and Barlow (UI labels) via `next/font/google`.
 
-No env vars. The only API route (`/api/tabsData`) returns static data. Cart and currency persist in `localStorage`.
+No project env vars. The only API route (`/api/tabsData`) returns static data. Cart and currency persist in `localStorage`.
 
 Brand copy (name, tagline, contact, social links, logos) lives in `brandManifest.json` and is read through `src/constants/brand.ts`.
 
@@ -28,8 +28,9 @@ src/
   data/                 Static product data per vehicle make
   lib/                  TransitionLink, usePreLoaderAnimation, productTypes, utils
   store/                useCartStore, useCurrencyStore
+scripts/share-card/     HTML templates + render.sh for the share card and icons
 public/
-  brand/                Logos and favicon image
+  brand/                Logos and the 1200×630 share card
   hero/                 Hero turbo image
   about/                About section image
   products/             Product photos and placeholders
@@ -52,7 +53,7 @@ npm run dev
 
 ## Scripts
 
-`dev`, `build`, `start`, `lint`. Typecheck (no script): `npx tsc --noEmit`. No tests.
+`dev`, `build`, `start`, `lint`, `share-card` (renders `public/brand/share-card.jpg` and the icon set). Typecheck (no script): `npx tsc --noEmit`. No tests.
 
 ## Docs
 

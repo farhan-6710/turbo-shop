@@ -32,7 +32,9 @@ Navigation → TransitionLink → body.page-transition (500 ms fade) → router.
 | Path | Purpose |
 | --- | --- |
 | `brandManifest.json` | Brand copy, contact, social, logo paths. The single source |
-| `src/app/layout.tsx` | Font, metadata from the manifest, `ThemeProvider` (dark default) |
+| `src/app/layout.tsx` | Fonts, `metadata` / `viewport` from `lib/seo.ts`, store JSON-LD, `ThemeProvider` (dark default) |
+| `src/app/favicon.ico`, `icon.png`, `apple-icon.png` | Icon set (Next file convention) |
+| `src/app/robots.ts`, `sitemap.ts` | `robots.txt` (blocks `/api/`, `/my-cart`), `sitemap.xml` (home, info pages, 12 make listings) |
 | `src/app/page.tsx` | Home: header, hero, popular products, contact, footer |
 | `src/app/<make>-products/` | Listing `page.tsx` and `[id]/page.tsx` per make (12 makes) |
 | `src/app/universal-products/`, `about/`, `contact-us/`, `my-cart/` | Other pages |
@@ -48,7 +50,8 @@ Navigation → TransitionLink → body.page-transition (500 ms fade) → router.
 | `src/constants/` | `brand.ts`, `images.ts` |
 | `src/data/products-data/` | `<make>ProductsData.ts`, `PopularProducts.ts` |
 | `src/data/commonDescription.ts` | Description text shared by products |
-| `src/lib/` | `TransitionLink`, `usePreLoaderAnimation`, `productTypes.ts`, `utils.ts` (`cn`) |
+| `src/lib/` | `seo.ts` (root metadata, viewport, JSON-LD, `siteUrl`), `TransitionLink`, `usePreLoaderAnimation`, `productTypes.ts`, `utils.ts` (`cn`) |
+| `scripts/share-card/` | `card.html`, `icon.html`, `render.sh`: headless Chrome renders the share card and icons (`npm run share-card`) |
 | `src/store/` | `useCartStore`, `useCurrencyStore` |
 | `public/` | `brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/` |
 
@@ -64,9 +67,21 @@ Alias: `@/*` maps to `src/*`.
 
 Products are static arrays typed by `src/lib/productTypes.ts`, one file per make. Most product images still point to `/products/turbo-placeholder.png`. Popular products have their own photos in `public/products/`.
 
+## SEO and sharing
+
+| Piece | Source |
+| --- | --- |
+| Title, description, keywords, locale, theme colour | `brand.seo` in the manifest → `src/lib/seo.ts` |
+| Share image (WhatsApp, LinkedIn, X) | `public/brand/share-card.jpg`, 1200×630, ~80 KB JPG; declared in `brand.seo.image` with alt, size and type |
+| `metadataBase`, canonical, `og:url` | `siteUrl` in `lib/seo.ts`: Vercel's `VERCEL_PROJECT_PRODUCTION_URL` when set, else `brand.siteUrl` |
+| Icons | `src/app/favicon.ico` (16/32/48), `icon.png` (512), `apple-icon.png` (180) |
+| Structured data | `AutoPartsStore` JSON-LD in `layout.tsx` |
+
+Regenerate the card and icons after changing the tagline, phone, logo or hero image: `npm run share-card` (needs Google Chrome, Python Pillow and network for Google Fonts). WhatsApp caches previews per URL; add `?v=2` to force a refetch.
+
 ## Config
 
-`next.config.ts` is empty. No env vars. `.env*` is git-ignored.
+`next.config.ts` is empty. No project env vars; `lib/seo.ts` reads Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` only. `.env*` is git-ignored.
 
 ## Deploy
 

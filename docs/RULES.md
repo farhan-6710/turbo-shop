@@ -7,7 +7,8 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 - **Brand copy** only from `brandManifest.json`, read through `@/constants/brand`. Never type the shop name, domain, phone, email, social URLs or logo paths into a component. Use `brand.*`, `telHref`, `mailtoHref`.
 - **Images** live in the `public/` subfolder of the section that shows them (`brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/`). Reference them through `@/constants/images` (`IMAGES`) in components; product data files may hold `/products/...` paths directly.
 - **Colours** only from the Tailwind tokens in `tailwind.config.ts` (`primary`, `blackOne`, `whiteOne`, …). No new hex values in components.
-- **No backend.** No database, auth, env vars or new API routes unless asked.
+- **No backend.** No database, auth, env vars or new API routes unless asked. The only env read is Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` in `lib/seo.ts`.
+- **SEO** lives in `brand.seo` and `src/lib/seo.ts`. Pages are client components, so they cannot export `metadata`; give a page its own title by moving its client code into a component and exporting `metadata` from a server `page.tsx`.
 - **Never commit** secrets or `.env*` files.
 
 ## Naming
