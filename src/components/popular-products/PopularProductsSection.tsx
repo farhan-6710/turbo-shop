@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, PackageSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/product/ProductCard";
-import { PopularProductsData } from "@/data/products-data/PopularProducts";
+import EmptyState from "@/components/shared/EmptyState";
+import { Product } from "@/lib/productTypes";
 import { TransitionLink } from "@/lib/TransitionLink";
 
 const AUTOPLAY_MS = 4000;
@@ -14,7 +15,7 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const pad = (value: number) => String(value).padStart(2, "0");
 
 /** Home carousel of universal parts, using the shared product card. */
-const PopularProductsSection = () => {
+const PopularProductsSection = ({ products }: { products: Product[] }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
   const [selected, setSelected] = useState(0);
   const [snapCount, setSnapCount] = useState(0);
@@ -41,6 +42,25 @@ const PopularProductsSection = () => {
     const timer = setInterval(() => emblaApi.scrollNext(), AUTOPLAY_MS);
     return () => clearInterval(timer);
   }, [emblaApi, paused]);
+
+  if (products.length === 0) {
+    return (
+      <section className="border-t bg-whiteTwo py-16 dark:bg-blackTwo sm:py-20">
+        <div className="container mx-auto px-4">
+          <EmptyState
+            icon={PackageSearch}
+            title="Popular parts are on their way"
+            description="We're restocking this list. Browse universal parts or ask us for a quote in the meantime."
+            action={
+              <Button asChild className="font-sans">
+                <TransitionLink href="/universal-products">Browse universal parts</TransitionLink>
+              </Button>
+            }
+          />
+        </div>
+      </section>
+    );
+  }
 
   const progress = snapCount > 0 ? ((selected + 1) / snapCount) * 100 : 0;
 
@@ -77,7 +97,7 @@ const PopularProductsSection = () => {
         </div>
 
         <div
-          className="-mx-3 overflow-hidden px-0 py-2"
+          className="-mx-3 -my-8 overflow-hidden px-0 py-10"
           ref={emblaRef}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -85,7 +105,7 @@ const PopularProductsSection = () => {
           onBlurCapture={() => setPaused(false)}
         >
           <ul className="flex">
-            {PopularProductsData.map((product) => (
+            {products.map((product) => (
               <li key={product.id} className="flex min-w-0 flex-none basis-full px-3 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                 <div className="w-full [&>article]:h-full">
                   <ProductCard product={product} />

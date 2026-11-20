@@ -1,5 +1,3 @@
-"use client"
-
 import Footer from "@/components/footer/Footer";
 import Header from "@/components/header/Header";
 import HeaderTop from "@/components/header/HeaderTop";
@@ -7,7 +5,8 @@ import HeroSection from "@/components/hero/HeroSection";
 import PopularProductsSection from "@/components/popular-products/PopularProductsSection";
 import ContactUsSection from "@/components/contact-us/ContactUsSection";
 import { SelectVehicleMake } from "@/components/extras/SelectVehicleMake";
-import { useEffect } from "react";
+import PageEnter from "@/components/extras/PageEnter";
+import { listPopularProducts } from "@/server/catalog/catalogRepository";
 import ScrollToTopp from "@/components/extras/ScrollToTop";
 import ShippingFeeToast from "@/components/extras/ShippingFeeToast";
 import CartridgeFacts from "@/components/products-listing/CartridgeFacts";
@@ -15,36 +14,21 @@ import ReviewsSection from "@/components/reviews/ReviewsSection";
 import FaqSection from "@/components/faq/FaqSection";
 import BrandCta from "@/components/shared/BrandCta";
 
-const Page: React.FC = () => {
-  
-  useEffect(() => {
-    // Save the current scroll position before starting the animation
-    const body = document.querySelector("body");
-    const scrollPosition = window.scrollY;
+export const revalidate = 3600;
 
-    // Add transition animation class
-    body?.classList.add("page-transition");
-
-    // Remove the transition class after the animation completes (500ms)
-    const timer = setTimeout(() => {
-      // Remove transition class
-      body?.classList.remove("page-transition");
-
-      // Restore the scroll position after the transition
-      window.scrollTo(0, scrollPosition);
-    }, 500); // Match this delay with the transition duration
-
-    return () => clearTimeout(timer);
-  }, []);
+/** Home page. Popular products come from the database. */
+export default async function Page() {
+  const popularProducts = await listPopularProducts();
 
   return (
     <div className="bg-whiteOne dark:bg-blackOne">
+      <PageEnter />
       <HeaderTop />
       <Header />
       <SelectVehicleMake />
       <ShippingFeeToast heading="SHIPPING CHARGES FOR REPAIR" text="ADDITIONAL $200 FOR SHIPPING FOR PRODUCT REPAIRS." />
       <HeroSection />
-      <PopularProductsSection />
+      <PopularProductsSection products={popularProducts} />
       <CartridgeFacts />
       <ReviewsSection />
       <FaqSection />
@@ -54,6 +38,4 @@ const Page: React.FC = () => {
       <Footer />
     </div>
   );
-};
-
-export default Page;
+}

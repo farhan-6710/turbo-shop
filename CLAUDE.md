@@ -1,6 +1,6 @@
 # Turbo Shop
 
-Storefront for a turbocharger rebuild and parts shop: home page, products per vehicle make, product details, universal products, cart, about and contact. One Next.js 16 app (App Router) with a backend: Neon Postgres (Drizzle) for carts and enquiries, Neon Auth for sign-up and sign-in. Product data stays static TypeScript in `src/data/`. Guests keep their cart in `localStorage`; signed-in users' carts live in the database.
+Storefront for a turbocharger rebuild and parts shop: home page, products per vehicle make, product details, universal products, cart, about and contact. One Next.js 16 app (App Router) with a backend: Neon Postgres (Drizzle) for the catalogue (makes, products, prices), carts and enquiries, Neon Auth for sign-up and sign-in. `src/data/` holds static copy only (FAQ, reviews, facts, universal parts). Guests keep their cart in `localStorage`; signed-in users' carts live in the database.
 
 This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs/RULES.md](./docs/RULES.md) wins.
 
@@ -17,17 +17,18 @@ This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs
 | Path | Holds |
 | --- | --- |
 | `brandManifest.json` | Brand copy, contact, social links, logo paths (repo root) |
-| `src/app/` | Routes: `/`, `/about`, `/contact-us`, `/my-cart`, `/universal-products`, `/<make>-products` and `/<make>-products/[id]`; `api/tabsData` |
+| `src/app/` | Routes: `/`, `/about`, `/contact-us`, `/my-cart`, `/universal-products`, `[makeSlug]` (`/<make>-products`) and `[makeSlug]/[id]` with `loading.tsx` skeletons; `error.tsx`, `not-found.tsx`, `global-error.tsx`; `api/tabsData` |
 | `src/components/` | Feature folders (`header/`, `hero/`, `footer/`, `products-listing/`, `product/`, `product-details/`, `myCartSection/`, …) and `ui/` (shadcn: all dialogs, menus, selects, popovers, toasts) |
 | `src/constants/` | `brand.ts` (reads the manifest), `images.ts` (static image paths), `navigation.ts` |
-| `src/data/` | Product data per make, `vehicleMakes.ts` (make registry), popular products, shared description |
+| `src/data/` | Static copy: `cartridgeFacts`, `faqs`, `reviews`, `universalParts` |
 | `src/store/` | Zustand stores: cart, currency |
 | `src/app/api/` | Route handlers: `auth/[...path]` (Neon Auth), `cart`, `cart/merge`, `enquiries` |
-| `src/db/` | Drizzle `schema.ts`, `client.ts`; migrations in `drizzle/` |
-| `src/server/` | Server-only: `env.ts`, `http.ts`, repositories (`cart/`, `enquiries/`) |
+| `src/db/` | Drizzle `schema.ts`, `client.ts`, `seed/` (catalogue seed); migrations in `drizzle/` |
+| `src/server/` | Server-only: `env.ts`, `http.ts`, repositories (`catalog/`, `cart/`, `enquiries/`) |
+| `src/services/` | Browser API calls: `cartApi`, `accountCart` |
 | `src/lib/auth/`, `src/lib/dto/` | Neon Auth server and client; Zod DTOs shared by API and browser |
 | `src/hooks/` | `useToast`, `useCartActions`, `useAuthForm`, `useEnquiryForm`, `useMounted` |
-| `src/components/auth/`, `shared/` | Auth page; `ConfirmationModal` |
+| `src/components/auth/`, `shared/`, `providers/` | Auth page; `Phantom` (skeletons), `EmptyState`, `ErrorState`, `ConfirmationModal`; `CatalogProvider` (`useMakes`) |
 | `src/lib/` | `seo.ts` (metadata, JSON-LD), `pricing.ts` (price parsing, part offers), `TransitionLink`, `usePreLoaderAnimation`, `productTypes`, `cn()` |
 | `scripts/share-card/` | Share card and icon templates, `render.sh` |
 | `public/` | Images, one folder per section: `brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/` |
@@ -56,6 +57,7 @@ npx tsc --noEmit
 npm run build
 npm run db:generate  # SQL migration from src/db/schema.ts
 npm run db:migrate   # apply drizzle/ to DATABASE_URL
+npm run db:seed      # upsert makes, products and prices from src/db/seed/
 npm run share-card   # re-render share card + favicons after tagline, phone, logo or hero image changes
 ```
 

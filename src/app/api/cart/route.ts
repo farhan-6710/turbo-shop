@@ -1,4 +1,4 @@
-import { productExists } from "@/data/catalogue";
+import { productKeyExists } from "@/server/catalog/catalogRepository";
 import { cartItemKeySchema, cartItemSchema } from "@/lib/dto/cart";
 import { addCartItem, listCart, removeCartItem, setCartQuantity } from "@/server/cart/cartRepository";
 import { fail, getUserId, ok, parseBody, serverError, unauthorized } from "@/server/http";
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const userId = await getUserId();
   if (!userId) return unauthorized();
   const key = await parseBody(request, cartItemKeySchema);
-  if (!key || !productExists(key.productKey)) return fail(INVALID, 400);
+  if (!key || !(await productKeyExists(key.productKey))) return fail(INVALID, 400);
   try {
     await addCartItem(userId, key);
     return ok({ ok: true }, 201);

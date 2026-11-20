@@ -11,7 +11,7 @@ Online storefront for a Canadian turbocharger shop that rebuilds, replaces and s
 
 ## Requirements
 
-**Home.** Top bar (get a quote, social icons), sticky header (logo, nav, cart count, currency, theme toggle, phone), full-screen hero (tagline, description, three services, turbo image), popular products carousel, contact section with form, footer.
+**Home.** Top bar (get a quote, social icons), sticky header (logo, nav, cart count, currency, theme toggle, account); the phone number is in the mobile menu, top-bar quote link, footer and cart, full-screen hero (tagline, description, three services, turbo image), popular products carousel, contact section with form, footer.
 
 **Vehicle makes.** A floating "Select vehicle make" panel lists makes. Each supported make has a listing page (breadcrumb, search, category filter, product list) and a detail page per product (gallery carousel, left/right part with prices, add to cart).
 

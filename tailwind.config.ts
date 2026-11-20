@@ -54,11 +54,12 @@ export default {
   			whiteTwo: '#f9f9f9'
   		},
   		fontFamily: {
+  			// Body text, labels, buttons, inputs: Merriweather (same as font-serif). Headings use font-display.
   			sans: [
-  				'var(--font-barlow)',
-  				'ui-sans-serif',
-  				'system-ui',
-  				'sans-serif'
+  				'var(--font-merriweather)',
+  				'ui-serif',
+  				'Georgia',
+  				'serif'
   			],
   			display: [
   				'var(--font-alegreya)',

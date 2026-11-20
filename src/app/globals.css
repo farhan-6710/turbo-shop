@@ -40,6 +40,25 @@
     filter: none;
   }
 
+  /*
+   * A 3D button keeps its own text colour on hover. `Button asChild` around a `TransitionLink` would
+   * otherwise pick up the link's `hover:text-primary` utility: orange text on an orange button.
+   * `!important` because utilities sit in a later layer than components.
+   */
+  .btn-3d-primary:hover {
+    color: hsl(var(--primary-foreground)) !important;
+  }
+  .btn-3d-destructive:hover {
+    color: hsl(var(--destructive-foreground)) !important;
+  }
+  .btn-3d-secondary:hover {
+    color: hsl(var(--secondary-foreground)) !important;
+  }
+  .btn-3d-outline:hover,
+  .dark .btn-3d-secondary:hover {
+    color: hsl(var(--foreground)) !important;
+  }
+
   .btn-3d-primary {
     color: hsl(var(--primary-foreground));
     background-image:
@@ -165,6 +184,12 @@
   /* Subtle halo in the text's own colour (rest of the hero heading). */
   .text-soft-glow {
     text-shadow: 0 0 14px color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  /* Hollow letters (footer wordmark): a thin stroke in the text colour; a hover fill shows through. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px hsl(var(--foreground) / 0.4);
   }
 
   /* Glowing accent word (hero heading highlight). Pulses unless reduced motion is on. */
@@ -306,44 +331,15 @@ ul.custom-list {
   padding-left: 20px;
 }
 
-/* Custom container for quantity buttons and input */
-.custom-quantity-container {
-  border: 1px solid #d1d5db; /* Tailwind's gray-300 */
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #f9fafb; /* Tailwind's gray-100 */
+/* phantom-ui draws each element's box, so text must be only as wide as its words while loading. */
+phantom-ui[loading] :is(h1, h2, h3, h4, p, dt, dd, label) {
+  width: fit-content;
+  max-width: 100%;
 }
 
-/* Style for the increment and decrement buttons */
-.custom-quantity-btn {
-  background-color: #e5e7eb; /* Tailwind's gray-200 */
-  color: #374151; /* Tailwind's gray-700 */
-  padding: 0.5rem 0.75rem;
-  font-size: 1.25rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border: none;
-  outline: none;
-}
-
-.custom-quantity-btn:hover {
-  background-color: #d1d5db; /* Tailwind's gray-300 */
-}
-
-/* Style for the quantity input */
-.custom-quantity-input {
-  width: 3rem;
-  text-align: center;
-  border: none;
-  outline: none;
-  background-color: transparent;
-  font-size: 1rem;
-  color: #111827; /* Tailwind's gray-900 */
-  padding: 0.3rem 0;
-  font-weight: 600;
+/* Until the web component loads, keep the placeholder layout but hide its placeholder words. */
+phantom-ui:not(:defined) {
+  visibility: hidden;
 }
 
 /* Remove the up/down arrows in number input (cross-browser) */

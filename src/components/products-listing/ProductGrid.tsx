@@ -5,6 +5,7 @@ import { SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Product } from "@/lib/productTypes";
 import ProductCard from "@/components/product/ProductCard";
+import EmptyState from "@/components/shared/EmptyState";
 
 interface ProductGridProps {
   products: Product[];
@@ -17,14 +18,12 @@ const PRIORITY_IMAGES = 4;
 const ProductGrid = ({ products, onClearFilters }: ProductGridProps) => {
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed bg-card/60 px-6 py-16 text-center">
-        <span className="grid size-14 place-items-center rounded-full bg-muted text-muted-foreground">
-          <SearchX className="size-7" aria-hidden="true" />
-        </span>
-        <h3 className="text-2xl font-bold">No turbos match those filters</h3>
-        <p className="max-w-md text-muted-foreground">Try another model or year, or clear the filters to see the whole catalogue.</p>
-        <Button onClick={onClearFilters} className="font-sans">Clear filters</Button>
-      </div>
+      <EmptyState
+        icon={SearchX}
+        title="No turbos match those filters"
+        description="Try another model or year, or clear the filters to see the whole catalogue."
+        action={<Button onClick={onClearFilters} className="font-sans">Clear filters</Button>}
+      />
     );
   }
 

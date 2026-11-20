@@ -11,7 +11,7 @@ import CurrencySelect from "./CurrencySelect";
 import AccountMenu from "./AccountMenu";
 import { NAV_LINKS } from "@/constants/navigation";
 import CartButton from "./CartButton";
-import { brand, telHref } from "@/constants/brand";
+import { brand } from "@/constants/brand";
 import { useMounted } from "@/hooks/useMounted";
 
 const Header: React.FC = () => {
@@ -47,7 +47,7 @@ const Header: React.FC = () => {
       >
         <div className="container mx-auto flex items-center justify-between px-4">
           {/* Logo */}
-          <Link href="/">
+          <Link href="/" className="shrink-0">
             <div className="text-xl font-bold">
               {/* Conditionally render based on the current theme */}
               {theme === "dark" ? (
@@ -71,7 +71,7 @@ const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation - Hidden on small screens */}
-          <nav className="hidden xl:flex space-x-8 font-medium xl:text-lg 2xl:text-xl">
+          <nav className="hidden xl:flex space-x-6 font-medium xl:text-base 2xl:space-x-8 2xl:text-lg">
             {NAV_LINKS.map((link) => (
               <TransitionLink key={link.href} href={link.href}>
                 {link.label}
@@ -79,7 +79,7 @@ const Header: React.FC = () => {
             ))}
           </nav>
 
-          {/* Right Side (Cart, Currency, Theme, Phone) - Hidden on small screens */}
+          {/* Right side (cart, currency, theme, account), hidden on small screens */}
           <div className="hidden xl:flex items-center space-x-4">
             <TransitionLink href="/my-cart">
               <CartButton />
@@ -87,11 +87,6 @@ const Header: React.FC = () => {
             <CurrencySelect />
             <ModeToggle />
             <AccountMenu />
-            <Link href={telHref}>
-              <span className="pl-4 text-gray-900 dark:text-whiteOne font-medium">
-                {brand.contact.phone}
-              </span>
-            </Link>
           </div>
 
           <MobileMenu />

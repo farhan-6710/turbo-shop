@@ -1,5 +1,7 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
-import { VEHICLE_MAKES } from "@/data/vehicleMakes";
+import { useMakes } from "@/components/providers/CatalogProvider";
 import { TransitionLink } from "@/lib/TransitionLink";
 
 interface OtherMakesProps {
@@ -8,7 +10,8 @@ interface OtherMakesProps {
 
 /** Tiles linking to every other make's catalogue. */
 const OtherMakes = ({ currentSlug }: OtherMakesProps) => {
-  const makes = VEHICLE_MAKES.filter((make) => make.slug !== currentSlug);
+  const makes = useMakes().filter((make) => make.slug !== currentSlug);
+  if (makes.length === 0) return null;
 
   return (
     <section className="bg-whiteTwo py-16 dark:bg-blackTwo sm:py-20">
@@ -32,7 +35,7 @@ const OtherMakes = ({ currentSlug }: OtherMakesProps) => {
                   {make.name.slice(0, 2)}
                 </span>
                 <span className="relative font-sans text-xs uppercase tracking-wider text-muted-foreground">
-                  {make.products.length} {make.products.length === 1 ? "product" : "products"}
+                  {make.productCount} {make.productCount === 1 ? "product" : "products"}
                 </span>
                 <span className="relative flex items-center justify-between gap-2">
                   <span className="font-display text-xl font-bold">{make.name}</span>

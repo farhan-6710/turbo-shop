@@ -48,7 +48,8 @@ const ReviewsSection = () => {
           </p>
         </div>
 
-        <div className="overflow-hidden py-4" ref={emblaRef}>
+        {/* Embla's viewport must clip sideways; the extra vertical padding (cancelled by the negative margin) leaves room for the active card's shadow. */}
+        <div className="-my-10 overflow-hidden py-14" ref={emblaRef}>
           <ul className="flex">
             {REVIEWS.map((review, index) => (
               <li key={index} className="min-w-0 flex-none basis-[88%] px-3 sm:basis-1/2 lg:basis-1/3">

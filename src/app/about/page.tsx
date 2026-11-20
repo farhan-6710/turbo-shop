@@ -21,8 +21,8 @@ const Page: React.FC = () => {
       <Header />
       <SelectVehicleMake />
       <AboutSection />
-      <ReviewsSection />
       <FaqSection />
+      <ReviewsSection />
       <BrandCta />
       <ScrollToTop />
       <Footer />

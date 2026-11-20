@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
-import { VEHICLE_MAKES } from "@/data/vehicleMakes";
+import { listMakes } from "@/server/catalog/catalogRepository";
 
-const STATIC_PATHS = ["", "/universal-products", "/about", "/contact-us"];
+const STATIC_PATHS = ["", "/about", "/universal-products", "/contact-us"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [...STATIC_PATHS, ...VEHICLE_MAKES.map((make) => make.path)];
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const makes = await listMakes();
+  const paths = [...STATIC_PATHS, ...makes.map((make) => make.path)];
   return paths.map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: "weekly",

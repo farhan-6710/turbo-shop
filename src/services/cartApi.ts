@@ -1,4 +1,4 @@
-import { CartItemDto, CartItemKeyDto } from "@/lib/dto/cart";
+import { CartItemDto, CartItemKeyDto, CartLineDto } from "@/lib/dto/cart";
 
 const CART = "/api/cart";
 
@@ -11,7 +11,7 @@ const send = async (url: string, method: string, body?: unknown): Promise<boolea
   return Boolean(response?.ok);
 };
 
-export const fetchCart = async (): Promise<CartItemDto[] | null> => {
+export const fetchCart = async (): Promise<CartLineDto[] | null> => {
   const response = await fetch(CART, { cache: "no-store" }).catch(() => null);
   return response?.ok ? response.json() : null;
 };

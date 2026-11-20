@@ -1,4 +1,7 @@
 export interface Product {
+  /** Public id from the database, used in carts: `bmw-1`, `universal-3`. */
+  key: string;
+  /** Number within its make, used in the URL `/<make>-products/<id>`. */
   id: number;
   imgPath: string | string[];
   brand?: string;

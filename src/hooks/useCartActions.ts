@@ -3,7 +3,7 @@
 import { Product } from "@/lib/productTypes";
 import { PartSide } from "@/lib/pricing";
 import { authClient } from "@/lib/auth/client";
-import { productKeyOf } from "@/data/catalogue";
+import { productKeyOf } from "@/lib/catalogTypes";
 import * as cartApi from "@/services/cartApi";
 import useCartStore from "@/store/useCartStore";
 import { useToast } from "./useToast";

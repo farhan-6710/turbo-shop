@@ -12,9 +12,13 @@ interface CartState {
   getProductQuantity: (product: Product, part: "left" | "right") => number;
   /** Replaces the whole cart, e.g. with the signed-in user's saved cart. */
   replaceCart: (cart: CartLine[]) => void;
+  /** Whether the signed-in user's saved cart is loading or failed to load. Guests are always "ready". */
+  status: CartStatus;
+  setStatus: (status: CartStatus) => void;
 }
 
 export type CartLine = { product: Product; part: "left" | "right"; quantity: number };
+export type CartStatus = "ready" | "loading" | "error";
 
 // Helper function to persist the cart in localStorage
 const persistCartInLocalStorage = (
@@ -33,6 +37,8 @@ const useCartStore = create<CartState>((set, get) => {
 
   return {
     cart: initialCart,
+    status: "ready",
+    setStatus: (status: CartStatus) => set({ status }),
     replaceCart: (cart: CartLine[]) => {
       persistCartInLocalStorage(cart);
       set({ cart });

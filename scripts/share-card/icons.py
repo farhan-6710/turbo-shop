@@ -1,4 +1,4 @@
-"""Builds the favicon set from the logo mark (the left square of each wordmark).
+"""Builds the favicon set from the logo mark (the left square of each wordmark), without its drop shadow.
 
 Outputs:
   public/brand/favicon-light.png  mark from logo-light.png, for light browser UI
@@ -18,12 +18,33 @@ FAVICON_SIZE = 192
 APPLE_SIZE = 180
 APPLE_PADDING = 0.14
 CHARCOAL = (18, 18, 18, 255)
+SHADOW_MAX_CHANNEL = 90  # semi-transparent pixels darker than this are the wordmark's drop shadow
+FAINT_ALPHA = 48  # anything fainter than this is haze, not an edge
+
+
+def strip_shadow(image: Image.Image) -> Image.Image:
+    """Removes the wordmark's soft drop shadow so the mark sits on no background, like the portfolio icons.
+
+    Keeps fully opaque pixels and the anti-aliased orange and grey edges; clears dark semi-transparent
+    pixels (the shadow) and very faint ones (haze).
+    """
+    def keep(pixel):
+        red, green, blue, alpha = pixel
+        if alpha == 255:
+            return pixel
+        if alpha < FAINT_ALPHA or max(red, green, blue) < SHADOW_MAX_CHANNEL:
+            return (0, 0, 0, 0)
+        return pixel
+
+    cleaned = Image.new("RGBA", image.size)
+    cleaned.putdata([keep(pixel) for pixel in image.getdata()])
+    return cleaned
 
 
 def mark(wordmark: str) -> Image.Image:
     """Crops the mark out of a wordmark and trims transparent edges."""
     image = Image.open(BRAND / wordmark).convert("RGBA")
-    cropped = image.crop((0, 0, MARK_WIDTH, image.height))
+    cropped = strip_shadow(image.crop((0, 0, MARK_WIDTH, image.height)))
     return cropped.crop(cropped.getchannel("A").getbbox())
 
 

@@ -8,11 +8,13 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 - **Images** live in the `public/` subfolder of the section that shows them (`brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/`). Reference them through `@/constants/images` (`IMAGES`) in components; product data files may hold `/products/...` paths directly.
 - **Colours** only from the Tailwind tokens in `tailwind.config.ts` (`primary`, `blackOne`, `whiteOne`, …). No new hex values in components.
 - **Backend shape.** Route handlers stay thin: get the user (`getUserId`), parse the body with a Zod DTO (`parseBody`), call one repository function, answer with `ok`/`fail`. Queries live in `src/server/*/…Repository.ts`, one function per query. Server modules import `server-only`. Env comes only from `src/server/env.ts` (validated).
+- **States.** Every screen that loads or lists data has a loading state (`Phantom` around its real components with placeholder data), an empty state (`EmptyState`) and an error state (`ErrorState` with a retry, or `error.tsx`). No spinners, "Loading…" text or `alert()`.
+- **Catalogue data** comes from the database through `src/server/catalog/catalogRepository.ts` in server components; client components receive products as props and makes through `useMakes()`. Change catalogue tables only with a migration, and the seed in `src/db/seed/` with them.
 - **Sensitive actions** (delete, remove, anything not undoable) open `ConfirmationModal` (shadcn `AlertDialog`: Cancel + Delete) first.
 - **Every create, update or delete** shows a toast through `useToast({ title, description, type })` with `type` `pending` → `success` / `failure`, naming the product.
 - **Migrations** only through Drizzle (`npm run db:generate`, `npm run db:migrate`). Never create or alter `neon_auth.*`; Neon Auth owns it.
 - **Interactive UI is shadcn/ui** (`components/ui/`): `Dialog`, `AlertDialog`, `Sheet`, `Select`, `DropdownMenu`, `Popover`, `Command`, `Checkbox`, `ToggleGroup`, `Tooltip`, Sonner toasts. Add missing ones with `npx shadcn@2.3.0 add <name>` (the project is on Tailwind 3; answer the React 19 prompt with `--force`). No hand-rolled modals, dropdowns or popups.
-- **Product data and prices** go through `@/data/vehicleMakes` and `@/lib/pricing`; don't parse price strings in components.
+- **Prices** go through `@/lib/pricing` and `@/lib/cartTotals`; don't parse price strings in components.
 - **SEO** lives in `brand.seo` and `src/lib/seo.ts`. Pages are client components, so they cannot export `metadata`; give a page its own title by moving its client code into a component and exporting `metadata` from a server `page.tsx`.
 - **Never commit** secrets or `.env*` files (`.env.example` is the template).
 
@@ -23,7 +25,7 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 | Components | `PascalCase.tsx` in a feature folder |
 | shadcn UI | `kebab-case.tsx` in `components/ui/` |
 | Stores | `use*Store.ts` in `src/store/` |
-| Data | `<make>ProductsData.ts` in `src/data/products-data/` |
+| Seed data | `<make>ProductsData.ts` in `src/db/seed/products/` |
 | Constants | `SCREAMING_SNAKE_CASE` for values, `camelCase.ts` files in `src/constants/` |
 | Public folders and files | `kebab-case` |
 | Imports | `@/` (maps to `src/`) |
@@ -35,7 +37,8 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 | Routes | `src/app/` |
 | UI | `src/components/` |
 | State | `src/store/` |
-| Content | `brandManifest.json`, `src/data/`, `src/constants/` |
+| Content | `brandManifest.json`, `src/data/` (static copy), `src/constants/`; catalogue in Neon |
+| Data access | `src/server/*/…Repository.ts` (server), `src/services/` (browser API calls) |
 | Helpers | `src/lib/` |
 
 ## Code

@@ -2,7 +2,8 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { cartItems } from "@/db/schema";
-import { CartItemDto, CartItemKeyDto } from "@/lib/dto/cart";
+import { CartItemDto, CartItemKeyDto, CartLineDto } from "@/lib/dto/cart";
+import { findProductsByKeys } from "@/server/catalog/catalogRepository";
 
 const lineOf = (userId: string, key: CartItemKeyDto) =>
   and(eq(cartItems.userId, userId), eq(cartItems.productKey, key.productKey), eq(cartItems.part, key.part));
@@ -13,13 +14,18 @@ const toDto = (row: { productKey: string; part: string; quantity: number }): Car
   quantity: row.quantity,
 });
 
-export const listCart = async (userId: string): Promise<CartItemDto[]> => {
+/** The user's cart lines, each with its current product data. */
+export const listCart = async (userId: string): Promise<CartLineDto[]> => {
   const rows = await db
     .select({ productKey: cartItems.productKey, part: cartItems.part, quantity: cartItems.quantity })
     .from(cartItems)
     .where(eq(cartItems.userId, userId))
     .orderBy(cartItems.createdAt);
-  return rows.map(toDto);
+  const products = new Map((await findProductsByKeys(rows.map((row) => row.productKey))).map((product) => [product.key, product]));
+  return rows.flatMap((row) => {
+    const product = products.get(row.productKey);
+    return product ? [{ ...toDto(row), product }] : [];
+  });
 };
 
 /** Adds a line with quantity 1; does nothing if the line already exists. */

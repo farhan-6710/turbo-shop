@@ -9,7 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Product } from "@/lib/productTypes";
 import { Currency, PartSide, bestDiscount, firstImage, getPartOffers } from "@/lib/pricing";
-import { productPath } from "@/data/vehicleMakes";
+import { productPath } from "@/lib/catalogTypes";
 import { TransitionLink } from "@/lib/TransitionLink";
 import useCurrencyStore from "@/store/useCurrencyStore";
 import PriceTag from "./PriceTag";
@@ -42,7 +42,7 @@ const ProductCard = ({ product, priority = false }: ProductCardProps) => {
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-dark">
-      <div className="relative m-3 mb-0 aspect-[4/3] overflow-hidden rounded-lg border bg-whiteTwo dark:bg-blackTwo">
+      <div className="relative aspect-[4/3] overflow-hidden border-b bg-whiteTwo dark:bg-blackTwo">
         <MaybeLink href={href} label={product.modelName}>
           <Image
             src={firstImage(product)}
@@ -50,7 +50,7 @@ const ProductCard = ({ product, priority = false }: ProductCardProps) => {
             fill
             sizes="(min-width: 1280px) 20rem, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
             priority={priority}
-            className="object-contain p-4 drop-shadow-xl transition duration-500 group-hover:scale-105"
+            className="object-contain drop-shadow-xl transition duration-500 group-hover:scale-105"
           />
         </MaybeLink>
 
@@ -79,7 +79,7 @@ const ProductCard = ({ product, priority = false }: ProductCardProps) => {
         </Tooltip>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-4 pt-4">
+      <div className="flex flex-1 flex-col gap-4 p-4">
         <div className="space-y-1.5">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-neutral-400">
             {[product.brand, product.category].filter(Boolean).join(" · ")}

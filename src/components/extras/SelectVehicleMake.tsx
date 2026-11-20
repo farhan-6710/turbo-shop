@@ -19,18 +19,18 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { VEHICLE_MAKES } from "@/data/vehicleMakes";
+import { useMakes } from "@/components/providers/CatalogProvider";
 import { IMAGES } from "@/constants/images";
 import { useTransitionNavigate } from "@/lib/TransitionLink";
 import { cn } from "@/lib/utils";
 import { useMounted } from "@/hooks/useMounted";
 
-const TOTAL_PRODUCTS = VEHICLE_MAKES.reduce((sum, make) => sum + make.products.length, 0);
-
 /** Floating "Select vehicle make" tab that opens a searchable make picker. */
 export function SelectVehicleMake() {
   const [open, setOpen] = useState(false);
   const mounted = useMounted();
+  const makes = useMakes();
+  const totalProducts = makes.reduce((sum, make) => sum + make.productCount, 0);
   const pathname = usePathname();
   const navigate = useTransitionNavigate();
 
@@ -65,7 +65,7 @@ export function SelectVehicleMake() {
             aria-hidden="true"
           />
           <p className="relative font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-neutral-400">
-            {VEHICLE_MAKES.length} makes · {TOTAL_PRODUCTS} turbos
+            {makes.length} makes · {totalProducts} turbos
           </p>
           <DialogTitle className="relative text-3xl font-extrabold">Select your vehicle make</DialogTitle>
           <DialogDescription className="relative text-sm">
@@ -83,7 +83,7 @@ export function SelectVehicleMake() {
               No make matches that search.
             </CommandEmpty>
             <CommandGroup className="[&_[cmdk-group-items]]:grid [&_[cmdk-group-items]]:gap-1.5 sm:[&_[cmdk-group-items]]:grid-cols-2">
-              {VEHICLE_MAKES.map((make) => {
+              {makes.map((make) => {
                 const isCurrent = pathname.startsWith(make.path);
                 return (
                   <CommandItem
@@ -101,7 +101,7 @@ export function SelectVehicleMake() {
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-base font-semibold">{make.name}</span>
                       <span className="text-xs text-muted-foreground">
-                        {make.products.length} {make.products.length === 1 ? "product" : "products"}
+                        {make.productCount} {make.productCount === 1 ? "product" : "products"}
                       </span>
                     </span>
                     {isCurrent ? (

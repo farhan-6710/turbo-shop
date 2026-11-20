@@ -4,6 +4,14 @@
 
 ## Done
 
+- [x] Footer showpiece: interactive boost gauge (sweeps on scroll, follows the cursor) over a glowing / outlined wordmark; service tiles animate on hover; currency chips removed from the bottom bar
+- [x] Phone number removed from the desktop header; favicons without the logo's drop-shadow halo; 3D button links keep their text colour on hover
+- [x] Catalogue in the database: `makes`, `products`, `product_prices` (FKs, indexes, checks, `updated_at` triggers), `cart_items.product_key` FK to `products.key`, idempotent `npm run db:seed`; one dynamic `[makeSlug]` route replaces the 24 make folders; every make and product prerendered with hourly revalidate and real 404s
+- [x] Loading, empty and error states everywhere: phantom-ui skeletons (from DayFlow) for make, product, cart and universal pages; `EmptyState` / `ErrorState`; `error.tsx`, `not-found.tsx`, `global-error.tsx`; the layout survives a database outage
+- [x] Cart redesigned: full-bleed line cards, 3D quantity stepper that locks while saving, summary with inline coupon validation (no `alert`), call-to-buy footer; account-cart load status with retry
+- [x] Footer redesigned: services strip, all makes, specialist contact card, outlined watermark, richer copyright bar; orange hairline removed (default border)
+- [x] Product card images full-bleed with a bottom border only; review and popular-product card shadows no longer clipped by the carousel
+- [x] Universal products: tab content was printed as raw HTML; now structured data (`src/data/universalParts.ts`) with loading, empty and error states
 - [x] Home: reviews carousel, FAQ accordion, cartridge facts and brand CTA added; about page gets reviews, FAQ and brand CTA; nav order Home, About, Universal, Contact
 - [x] 3D styles on selects, vehicle-make tab, theme toggle, cart button and badge; neutral greys (no brownish `stone`)
 - [x] Fullstack: Next 16, Neon Postgres + Drizzle (`cart_items`, `enquiries`, FKs to `neon_auth.user`, indexes, `updated_at` trigger), Zod DTOs, `/api/cart`, `/api/cart/merge`, `/api/enquiries`
@@ -26,7 +34,7 @@
 - [x] Footer "Contact us" link fixed (`/contact` → `/contact-us`)
 - [x] Docs folder, `CLAUDE.md`, README
 - [x] Favicons from the logo mark in light and dark variants, share card for WhatsApp / LinkedIn / X, Open Graph + Twitter tags, canonical, keywords, theme colour, `AutoPartsStore` JSON-LD, `robots.txt`, `sitemap.xml`; `npm run share-card` re-renders the images
-- [x] Fonts: Alegreya headings, Merriweather paragraphs, Barlow UI labels (replaced Chakra Petch)
+- [x] Fonts: Alegreya headings, Merriweather for all other text (replaced Chakra Petch and Barlow)
 - [x] shadcn/ui across the app: make picker (`Dialog` + `Command`), quick view, mobile menu (`Sheet`), currency, year, sort and contact selects, model filter (`Popover` + `Command` + `Checkbox`), remove confirm (`AlertDialog`), Sonner toasts; brand-mapped shadcn tokens; 11 legacy custom components removed
 - [x] Make pages redesigned below the hero: live stats intro, toolbar with search, multi-model filter, year, 5 sorts and active-filter chips, spaced responsive grid, new product cards (part toggle, savings, quick view, add with undo toast), cartridge facts band, other-makes tiles, quote CTA
 - [x] Product detail page uses the shared part options
@@ -60,12 +68,10 @@
 - [ ] Wishlist: there is no wishlist store yet, so cards have none
 - [ ] Admin view for enquiries (status `new` / `replied` / `closed` is in the table)
 - [ ] Password reset and social sign-in
-- [ ] Move products into the database if they need editing without a deploy
-- [ ] Universal products page tabs still use custom markup
+- [ ] Admin screen to edit products and prices (today: edit the seed and run `npm run db:seed`, or edit rows in `npm run db:studio`)
+- [ ] Universal products page tabs still use custom markup (not shadcn `Tabs`)
 - [ ] Real product photos (most products use `/products/turbo-placeholder.png`)
-- [ ] Contact form backend (form is client-side only)
-- [ ] Unused code: `src/data/tabsSectionData.tsx` (the API route duplicates it), `src/components/ShippingSection.tsx`
-- [ ] Split large files: `extension/Carousel.tsx` (430 lines), `Footer.tsx`, `MobileMenu.tsx`, `CartItem.tsx`, `Header.tsx`; share one logo component between header, mobile menu and footer
-- [ ] The 24 make pages repeat the same shell; one dynamic `[make]` route would remove the copies
+- [ ] Unused code: `src/components/ShippingSection.tsx`
+- [ ] Split large files: `extension/Carousel.tsx` (430 lines), `MobileMenu.tsx`, `Header.tsx`; share one logo component between header, mobile menu and footer
 - [ ] Remove the unused shadcn slate variables from `globals.css` if `ui/` does not need them
 - [ ] Tests (none today)

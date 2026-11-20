@@ -5,7 +5,7 @@ import { ArrowUpRight, CalendarRange } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Product } from "@/lib/productTypes";
 import { firstImage } from "@/lib/pricing";
-import { productPath } from "@/data/vehicleMakes";
+import { productPath } from "@/lib/catalogTypes";
 import { TransitionLink } from "@/lib/TransitionLink";
 import PartOptions from "./PartOptions";
 

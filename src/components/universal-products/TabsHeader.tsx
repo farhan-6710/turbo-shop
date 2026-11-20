@@ -1,29 +1,28 @@
-import React from "react";
+import type { UniversalPart } from "@/data/universalParts";
 
-interface TabsProps {
-    tabsData: { name: string; content: React.JSX.Element; imgPath: string }[];
-    activeTab: number;
-    setActiveTab: React.Dispatch<React.SetStateAction<number>>;
+interface TabsHeaderProps {
+  parts: UniversalPart[];
+  activeTab: number;
+  onSelect: (index: number) => void;
 }
 
-const TabsHeader: React.FC<TabsProps> = ({ tabsData, activeTab, setActiveTab }) => {
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full">
-      {tabsData.map((tab, index) => (
-        <button
-          key={index}
-          onClick={() => setActiveTab(index)}
-          className={`px-4 py-5 text-lg font-semibold transition-colors border border-gray-300 dark:border-neutral-700 uppercase hover:bg-primary hover:text-whiteOne ${
-            activeTab === index
-              ? "dark:text-whiteOne text-whiteOne bg-primary border-transparent"
-              : "dark:text-whiteOne text-blackOne"
-          }`}
-        >
-          {tab.name}
-        </button>
-      ))}
-    </div>
-  );
-};
+const TabsHeader = ({ parts, activeTab, onSelect }: TabsHeaderProps) => (
+  <div className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" role="tablist">
+    {parts.map((part, index) => (
+      <button
+        key={part.id}
+        type="button"
+        role="tab"
+        aria-selected={activeTab === index}
+        onClick={() => onSelect(index)}
+        className={`border px-4 py-5 text-lg font-semibold uppercase transition-colors hover:bg-primary hover:text-whiteOne ${
+          activeTab === index ? "border-transparent bg-primary text-whiteOne" : "text-blackOne dark:text-whiteOne"
+        }`}
+      >
+        {part.name}
+      </button>
+    ))}
+  </div>
+);
 
 export default TabsHeader;

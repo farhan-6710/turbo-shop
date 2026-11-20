@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Car, Gauge, Star, Truck, Wrench } from "lucide-react";
 import { brand } from "@/constants/brand";
