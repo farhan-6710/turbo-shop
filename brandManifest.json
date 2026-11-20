@@ -18,9 +18,25 @@
     "ratingLabel": "Average customer rating"
   },
   "badgeRing": "Rebuild • Replace • Upgrade • Turbo Shop • ",
+  "siteUrl": "https://turboshop.ca",
   "seo": {
-    "title": "Turbo Shop",
-    "description": "We specialize in turbocharger rebuilding, replacement, upgrades, and new turbochargers."
+    "title": "Turbo Shop | New Turbo & Turbo Rebuild Services",
+    "titleTemplate": "%s | Turbo Shop",
+    "description": "Turbocharger rebuilds, replacements, upgrades and new turbos for Audi, BMW, Ford, GMC, Volkswagen and more. Shipped across Canada. Call 403-993-6742.",
+    "locale": "en_CA",
+    "keywords": [
+      "turbo rebuild",
+      "turbocharger rebuild",
+      "turbocharger replacement",
+      "new turbochargers",
+      "turbo parts",
+      "turbo shop Canada",
+      "Audi turbo",
+      "BMW turbo",
+      "Ford turbo",
+      "Volkswagen turbo"
+    ],
+    "themeColor": "#121212"
   },
   "logo": {
     "icon": "/brand/logo-icon.png",

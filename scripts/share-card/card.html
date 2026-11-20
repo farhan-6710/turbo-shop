@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- 1200×630 share card. Rendered to src/app/opengraph-image.jpg by scripts/share-card/render.sh. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Barlow:wght@500;600&family=Merriweather:wght@300&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #d16527;
+        --ember: #f2a13a;
+        --black-one: #121212;
+        --black-two: #181818;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--black-one); }
+      .card { position: relative; width: 1200px; height: 630px; color: #fff; }
+      .pattern {
+        position: absolute; inset: 0;
+        background: url("../../public/patterns/tyre-print.svg") right bottom / cover no-repeat;
+        opacity: 0.55;
+      }
+      .copy { position: absolute; left: 72px; top: 64px; width: 640px; }
+      .logo { height: 64px; }
+      h1 {
+        margin-top: 44px;
+        font: 800 76px/1.02 "Alegreya", serif;
+        text-shadow: 0 0 14px rgb(255 255 255 / 0.14);
+      }
+      h1 .glow {
+        color: var(--primary);
+        text-shadow:
+          0 0 8px rgb(242 161 58 / 0.45),
+          0 0 20px rgb(209 101 39 / 0.3),
+          0 0 38px rgb(209 101 39 / 0.16);
+      }
+      .lead { margin-top: 26px; font: 300 24px/1.5 "Merriweather", serif; color: #d6d3d1; }
+      .visual { position: absolute; right: 40px; top: 50px; width: 450px; height: 450px; }
+      .visual svg { position: absolute; inset: 0; }
+      .turbo {
+        position: absolute; left: 50%; top: 50%; width: 330px;
+        transform: translate(-50%, -50%) rotate(45deg);
+        filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.6));
+      }
+      .bar {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 72px; background: var(--primary);
+        font: 600 24px "Barlow", sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      }
+      .bar span:last-child { font-weight: 500; letter-spacing: 0.04em; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="pattern"></div>
+
+      <div class="copy">
+        <img class="logo" src="../../public/brand/logo-dark.png" alt="" />
+        <h1>New <span class="glow">Turbo</span> &amp; <span class="glow">Turbo</span><br />Rebuild Services</h1>
+        <p class="lead">Turbocharger rebuilds, replacements, upgrades and new turbos for every make.</p>
+      </div>
+
+      <div class="visual">
+        <svg id="gauge" viewBox="0 0 400 400"></svg>
+        <img class="turbo" src="../../public/hero/turbo-img.png" alt="" />
+      </div>
+
+      <div class="bar"><span>Turboshop.ca</span><span>Call 403-993-6742</span></div>
+    </div>
+
+    <script>
+      // Same geometry as src/components/hero/HeroBackdrop.tsx (static, gauge at 82%).
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("gauge");
+      const C = 200, R = 196, START = 135, SWEEP = 270, FILL = 0.82;
+      const pt = (r, d) => [C + r * Math.cos((d * Math.PI) / 180), C + r * Math.sin((d * Math.PI) / 180)];
+      const add = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
+      svg.innerHTML = `<defs>
+        <radialGradient id="g"><stop offset="0" stop-color="#d16527" stop-opacity=".7"/><stop offset=".6" stop-color="#d16527" stop-opacity=".16"/><stop offset="1" stop-color="#d16527" stop-opacity="0"/></radialGradient>
+        <linearGradient id="a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d16527"/><stop offset="1" stop-color="#f2a13a"/></linearGradient>
+        <filter id="n" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+      add("circle", { cx: C, cy: C, r: C, fill: "url(#g)" });
+      for (let i = 0; i < 16; i++) {
+        const a = (360 / 16) * i, s = pt(58, a), q = pt(113, a + 10.5), e = pt(168, a + 42);
+        add("path", { d: `M${s} Q${q} ${e}`, fill: "none", stroke: "#d16527", "stroke-opacity": 0.6, "stroke-width": 3, "stroke-linecap": "round" });
+      }
+      const [sx, sy] = pt(R, START), [ex, ey] = pt(R, START + SWEEP);
+      const arc = `M${sx},${sy} A${R},${R} 0 1 1 ${ex},${ey}`;
+      add("path", { d: arc, fill: "none", stroke: "#292524", "stroke-width": 6, "stroke-linecap": "round" });
+      add("path", { d: arc, fill: "none", stroke: "url(#a)", "stroke-width": 6, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": `${FILL} 1`, filter: "url(#n)" });
+      for (let i = 0; i < 41; i++) {
+        const d = START + (SWEEP / 40) * i, major = i % 5 === 0, lit = i / 40 <= FILL;
+        const [x1, y1] = pt(R - (major ? 22 : 13), d), [x2, y2] = pt(R - 6, d);
+        add("line", { x1, y1, x2, y2, stroke: lit ? "#d16527" : "#44403c", "stroke-width": major ? 2.5 : 1.2, "stroke-linecap": "round" });
+      }
+    </script>
+  </body>
+</html>

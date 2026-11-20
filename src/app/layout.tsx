@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import { Alegreya, Barlow, Merriweather } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/extras/ThemeProvider";
-import { brand } from "@/constants/brand";
+import { rootMetadata, rootViewport, storeJsonLd } from "@/lib/seo";
 
 /** UI labels (nav, buttons, prices): Barlow, drawn from highway signage. */
 const barlow = Barlow({
@@ -27,11 +26,8 @@ const merriweather = Merriweather({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: brand.seo.title,
-  description: brand.seo.description,
-  icons: brand.logo.icon,
-};
+export const metadata = rootMetadata;
+export const viewport = rootViewport;
 
 export default function RootLayout({
   children,
@@ -41,6 +37,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${barlow.variable} ${alegreya.variable} ${merriweather.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
