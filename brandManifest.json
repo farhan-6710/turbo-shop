@@ -1,0 +1,41 @@
+{
+  "name": "Turbo Shop",
+  "domain": "Turboshop.ca",
+  "tagline": "New Turbo & Turbo Rebuild Services",
+  "description": "We specialize in turbocharger rebuilding, replacement, upgrades, and new turbochargers.",
+  "shortDescription": "We focus exclusively on rebuilding, replacing, and upgrading turbochargers.",
+  "about": "Turbo Shop stands out for its specialized focus on rebuilding, replacing, and upgrading turbochargers.",
+  "services": [
+    "Turbo Rebuild Services",
+    "Turbocharger Components",
+    "Turbo For Sales"
+  ],
+  "trust": {
+    "clients": "1,200+",
+    "clientsLabel": "Drivers & workshops served",
+    "rating": "4.9",
+    "ratingLabel": "Average customer rating"
+  },
+  "badgeRing": "Rebuild • Replace • Upgrade • Turbo Shop • ",
+  "seo": {
+    "title": "Turbo Shop",
+    "description": "We specialize in turbocharger rebuilding, replacement, upgrades, and new turbochargers."
+  },
+  "logo": {
+    "icon": "/brand/logo-icon.png",
+    "dark": "/brand/logo-dark.png",
+    "light": "/brand/logo-light.png"
+  },
+  "contact": {
+    "phone": "403-993-6742",
+    "email": "turboshopcanada1@gmail.com"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/Turboshoptf",
+    "instagram": "https://www.instagram.com/turboshoptf"
+  },
+  "author": {
+    "name": "Farhan Ahmed",
+    "url": "https://farhan-dev-three.vercel.app/"
+  }
+}

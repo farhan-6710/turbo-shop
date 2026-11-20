@@ -6,6 +6,7 @@ import useCartStore from "@/store/useCartStore"; // Import the cart store
 import NotificationPopup from "@/components/extras/NotificationPopup"; // Import the NotificationPopup component
 import QuantityManagement from "./QuantityManegement"; // Import the QuantityManagement child component
 import Link from "next/link";
+import { IMAGES } from "@/constants/images";
 
 interface CartItemProps {
   cartItem: { product: Product; part: "left" | "right" }; // Accept item with product and side
@@ -77,7 +78,7 @@ const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
             src={
               Array.isArray(product.imgPath)
                 ? product.imgPath[0]
-                : product.imgPath || "/img-placeholder.svg"
+                : product.imgPath || IMAGES.products.cartPlaceholder
             }
             alt={product.modelName}
             width={1000}

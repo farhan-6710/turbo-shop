@@ -24,7 +24,7 @@ const HeaderTop: React.FC = () => {
   }
 
   return (
-    <header className="bg-primary py-3 font-chakra">
+    <header className="bg-primary py-3 font-display">
       <div className="container mx-auto flex items-center justify-center gap-6 sm:gap-12 px-0">
         {/* Get a Quote Section */}
         <div className="flex items-center gap-2">

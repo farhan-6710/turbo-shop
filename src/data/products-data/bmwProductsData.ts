@@ -4,10 +4,10 @@ export const bmwProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "BMW",
     modelName: "N54 Engine Powered Models",
@@ -36,10 +36,10 @@ export const bmwProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "BMW",
     modelName: "N55 Engine Powered models (Except N55 M2)",
@@ -68,10 +68,10 @@ export const bmwProductsData = [
   {
     id: 3,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "BMW",
     modelName: "N20 Engine Powered Models",
@@ -100,10 +100,10 @@ export const bmwProductsData = [
   {
     id: 4,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "BMW",
     modelName: "B48 Engine Powered Models",
@@ -132,10 +132,10 @@ export const bmwProductsData = [
   {
     id: 5,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "BMW",
     modelName: "S55 Engine Powered Models",
@@ -164,10 +164,10 @@ export const bmwProductsData = [
   {
     id: 6,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "BMW",
     modelName: "S58 Engine Powered Models",

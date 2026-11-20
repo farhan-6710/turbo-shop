@@ -3,10 +3,10 @@ export const gmcProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "GMC",
     modelName: "Sierra 2017-Current L5P Engine",

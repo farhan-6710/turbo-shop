@@ -4,10 +4,10 @@ export const fordProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "F150 3.5 Ecoboost 2010-2012 4WD",
@@ -36,10 +36,10 @@ export const fordProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "F150 3.5 Ecoboost 2011-2012 4WD All Models",
@@ -68,10 +68,10 @@ export const fordProductsData = [
   {
     id: 3,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "F150 3.5 Ecoboost 2013-2016 4WD",
@@ -100,10 +100,10 @@ export const fordProductsData = [
   {
     id: 4,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "F150 3.5 Ecoboost 2018-2020 4WD",
@@ -132,10 +132,10 @@ export const fordProductsData = [
   {
     id: 5,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "F150 3.5 Ecoboost 2021-2023 4WD",
@@ -164,10 +164,10 @@ export const fordProductsData = [
   {
     id: 6,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "F150 2.7 Ecoboost 2013-2017 4WD",
@@ -196,10 +196,10 @@ export const fordProductsData = [
   {
     id: 7,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Ford F150 2.7 Ecoboost 2018-2020 4WD",
@@ -228,10 +228,10 @@ export const fordProductsData = [
   {
     id: 8,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Transit 3.5 Ecoboost 2015-2023 150/250/350",
@@ -260,10 +260,10 @@ export const fordProductsData = [
   {
     id: 9,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Transit Connect 1.6 Turbo 2014-2018",
@@ -292,10 +292,10 @@ export const fordProductsData = [
   {
     id: 10,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Expedition 3.5 Ecoboost 2015-2017 4WD",
@@ -324,10 +324,10 @@ export const fordProductsData = [
   {
     id: 11,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Expedition 3.5 Ecoboost 2018-2021 4WD",
@@ -356,10 +356,10 @@ export const fordProductsData = [
   {
     id: 12,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Mustang 2.3 Ecoboost",
@@ -388,10 +388,10 @@ export const fordProductsData = [
   {
     id: 13,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Focus ST 2013-2018",
@@ -420,10 +420,10 @@ export const fordProductsData = [
   {
     id: 14,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Fusion 2013-2018 1.5/2.0/2.5 Ecoboost",
@@ -452,10 +452,10 @@ export const fordProductsData = [
   {
     id: 15,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Taurus 2013-2018 2.0 Ecoboost",
@@ -484,10 +484,10 @@ export const fordProductsData = [
   {
     id: 16,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Escape 2013-2016 2.0 Ecoboost",
@@ -516,10 +516,10 @@ export const fordProductsData = [
   {
     id: 17,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Escape 2017-2020 2.0 Ecoboost",
@@ -548,10 +548,10 @@ export const fordProductsData = [
   {
     id: 18,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Escape 2013-2016 1.6 Ecoboost",
@@ -580,10 +580,10 @@ export const fordProductsData = [
   {
     id: 19,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Edge 2015-2020 2.0 Ecoboost",
@@ -612,10 +612,10 @@ export const fordProductsData = [
   {
     id: 20,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Ford",
     modelName: "Fiesta 2014-2019 1.6 Ecoboost",

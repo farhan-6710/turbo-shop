@@ -3,10 +3,10 @@ export const tiguanProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Tiguan",
     modelName: "Tiguan 2009-2017",
@@ -35,10 +35,10 @@ export const tiguanProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Tiguan",
     modelName: "Tiguan 2009-2017",

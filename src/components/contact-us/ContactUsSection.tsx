@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import FormComponent from "./FormComponent";
+import { brand } from "@/constants/brand";
 
 const ContactUsSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -23,8 +24,7 @@ const ContactUsSection = () => {
             WE MAKE TURBO REPAIR MORE CONVENIENT
           </h2>
           <p className="mb-6 text-lg">
-            Turbo Shop stands out for its specialized focus on rebuilding,
-            replacing, and upgrading turbochargers.
+            {brand.about}
           </p>
           <button className="btn-primary bg-primary text-whiteOne py-4 px-4 hover:bg-opacity-90 text-xl font-semibold">
             GET SERVICE

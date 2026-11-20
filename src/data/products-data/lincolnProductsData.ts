@@ -4,10 +4,10 @@ export const lincolnProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Lincoln",
     modelName: "Navigator 3.5 2015-2017",
@@ -36,10 +36,10 @@ export const lincolnProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Lincoln",
     modelName: "Navigator 3.5 2018-2023",

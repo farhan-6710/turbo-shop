@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Turbo Shop
 
-## Getting Started
+Storefront for a turbocharger rebuild and parts shop. Browse turbochargers by vehicle make, open a product, pick the left or right part, add it to the cart, switch between USD and CAD, and call or fill in the contact form to buy. Light and dark themes.
 
-First, run the development server:
+This repo is a single Next.js app. There is no `server/` package and no database.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Package | Role | Dev URL |
+| --- | --- | --- |
+| `.` | Next.js App Router UI | `http://localhost:3000` |
+
+## Stack
+
+Next.js 15 (App Router, Turbopack dev), React 19, TypeScript 5 (strict), Tailwind CSS 3, shadcn/ui (new-york, Radix), Framer Motion 12, Embla Carousel 8, Zustand 5, `next-themes`, `sonner`, `lucide-react` and `react-icons`. Fonts: Alegreya (headings), Merriweather (paragraphs) and Barlow (UI labels) via `next/font/google`.
+
+No env vars. The only API route (`/api/tabsData`) returns static data. Cart and currency persist in `localStorage`.
+
+Brand copy (name, tagline, contact, social links, logos) lives in `brandManifest.json` and is read through `src/constants/brand.ts`.
+
+## Layout
+
+```
+brandManifest.json      Brand copy, contact, logos (single source)
+docs/                   PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY
+src/
+  app/                  Routes, layout, globals.css, api/tabsData
+  components/           Feature folders + ui/ (shadcn)
+  constants/            brand.ts, images.ts
+  data/                 Static product data per vehicle make
+  lib/                  TransitionLink, usePreLoaderAnimation, productTypes, utils
+  store/                useCartStore, useCurrencyStore
+public/
+  brand/                Logos and favicon image
+  hero/                 Hero turbo image
+  about/                About section image
+  products/             Product photos and placeholders
+  payments/             Payment method images
+  patterns/             Background SVGs (tyre print)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Alias: `@/*` → `src/*`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Routes:** `/` home, `/universal-products`, `/about`, `/contact-us`, `/my-cart`, and for each make (`audi`, `bmw`, `cadillac`, `chevrolet`, `fiat`, `ford`, `gmc`, `lincoln`, `mini`, `subaru`, `tiguan`, `volkswagen`) a listing at `/<make>-products` and a detail page at `/<make>-products/[id]`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+Requires Node 20+ and npm. No `.env` file.
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`dev`, `build`, `start`, `lint`. Typecheck (no script): `npx tsc --noEmit`. No tests.
 
-## Deploy on Vercel
+## Docs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[CLAUDE.md](CLAUDE.md) (working rules) and [docs/](docs/): PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+| Piece | Platform | URL |
+| --- | --- | --- |
+| App | Vercel (GitHub `farhan-6710/turbo-shop`) | Not recorded yet, see [docs/TASKS.md](docs/TASKS.md) |

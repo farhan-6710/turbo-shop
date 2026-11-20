@@ -7,6 +7,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { Facebook, Instagram, Youtube } from "lucide-react"; // Import Lucide icons
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { brand, mailtoHref, telHref } from "@/constants/brand";
 
 const Footer = () => {
   const [mounted, setMounted] = useState(false); // To track if the component has mounted
@@ -35,16 +36,16 @@ const Footer = () => {
                 {/* Responsive Logo */}
                 {theme === "dark" ? (
                   <Image
-                    src="/logo1-dark.png" // Dark theme logo
-                    alt="Turbo Shop Logo Dark"
+                    src={brand.logo.dark} // Dark theme logo
+                    alt={`${brand.name} logo`}
                     width={220}
                     height={50}
                     className="w-full max-w-2xl"
                   />
                 ) : (
                   <Image
-                    src="/logo1-light.png" // Light theme logo
-                    alt="Turbo Shop Logo Light"
+                    src={brand.logo.light} // Light theme logo
+                    alt={`${brand.name} logo`}
                     width={220}
                     height={50}
                     className="w-full max-w-2xl"
@@ -52,8 +53,7 @@ const Footer = () => {
                 )}
               </div>
               <p className="dark:text-white text-blackOne mt-4 text-sm md:text-lg font-sans font-normal">
-                We focus exclusively on rebuilding, replacing, and upgrading
-                turbochargers.
+                {brand.shortDescription}
               </p>
             </div>
 
@@ -90,7 +90,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/contact"
+                    href="/contact-us"
                     className="dark:text-white text-blackOne dark:hover:text-orange-500 hover:text-primary transition duration-200 flex items-center gap-2"
                   >
                     <QuickLinksSVG />
@@ -115,14 +115,14 @@ const Footer = () => {
                   <FaXTwitter className="dark:text-white text-whiteOne text-2xl" />
                 </Link>
                 <Link
-                  href="https://www.facebook.com/Turboshoptf"
+                  href={brand.social.facebook}
                   target="_blank"
                   className="dark:bg-primary bg-primaryhover p-2 rounded-lg dark:hover:bg-primaryhover hover:bg-primary transition duration-200"
                 >
                   <Facebook className="dark:text-white text-whiteOne text-lg" />
                 </Link>
                 <Link
-                  href="https://www.instagram.com/turboshoptf"
+                  href={brand.social.instagram}
                   target="_blank"
                   className="dark:bg-primary bg-primaryhover p-2 rounded-lg dark:hover:bg-primaryhover hover:bg-primary transition duration-200"
                 >
@@ -140,17 +140,17 @@ const Footer = () => {
             {/* Contact Info */}
             <div>
               <h3 className="text-2xl font-semibold mb-6">CONTACT US</h3>
-              <Link href="tel:403-993-6742">
+              <Link href={telHref}>
               <p className="dark:text-white text-blackOne md:text-base">
                 <span className="font-semibold">
                   CALL US : <br />{" "}
                 </span>{" "}
-                403-993-6742
+                {brand.contact.phone}
               </p></Link>
-              <Link href="mailto:turboshopcanada1@gmail.com">
+              <Link href={mailtoHref}>
               <p className="dark:text-white text-blackOne mt-2 md:text-base">
                 <span className="font-semibold">EMAIL US : <br /> </span>{" "}
-                turboshopcanada1@gmail.com
+                {brand.contact.email}
               </p></Link>
             </div>
           </div>
@@ -160,9 +160,9 @@ const Footer = () => {
         <div className="dark:bg-blackTwo bg-whiteTwo py-6 px-14 text-center dark:text-white text-blackOne text-sm md:text-base border-t border-gray-200 dark:border-stone-800">
           <p className="font-sans font-normal">
             <span className="font-bold dark:text-white text-blackOne">
-              Turboshop.ca
+              {brand.domain}
             </span>{" "}
-            © All rights reserved Copyrights 2025
+            © All rights reserved {new Date().getFullYear()}
           </p>
         </div>
       </div>

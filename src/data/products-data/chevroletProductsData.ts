@@ -4,10 +4,10 @@ export const chevroletProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Chevrolet",
     modelName: "Camaro 2016-2024 2.0 Ecotec",
@@ -36,10 +36,10 @@ export const chevroletProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Chevrolet",
     modelName: "Silverado 2017-Current 6.6 L5P",

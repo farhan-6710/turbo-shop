@@ -4,10 +4,10 @@ export const audiProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2006-2008 FWD 2.0 FSI",
@@ -36,10 +36,10 @@ export const audiProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2008-2013 FWD/Quattro 2.0 TFSI",
@@ -68,10 +68,10 @@ export const audiProductsData = [
   {
     id: 3,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2010-2013 2.0 TDI",
@@ -100,10 +100,10 @@ export const audiProductsData = [
   {
     id: 4,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2015-2016 2.0 TDI",
@@ -132,10 +132,10 @@ export const audiProductsData = [
   {
     id: 5,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2015-2023 FWD/Quattro 2.0TFSI",
@@ -164,10 +164,10 @@ export const audiProductsData = [
   {
     id: 6,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2015-2016 Quattro 1.8T/1.8T Gen3",
@@ -196,10 +196,10 @@ export const audiProductsData = [
   {
     id: 7,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A3 2015-2016 FWD 1.8TFSI",
@@ -228,10 +228,10 @@ export const audiProductsData = [
   {
     id: 8,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "S4 2000-2002 2.7T ",
@@ -262,10 +262,10 @@ export const audiProductsData = [
   {
     id: 9,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "RS4 2000-2002 2.7T ",
@@ -294,10 +294,10 @@ export const audiProductsData = [
   {
     id: 10,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A4 1996-2005 FWD and Quattro",
@@ -326,10 +326,10 @@ export const audiProductsData = [
   {
     id: 11,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A4 2006-2008 FWD/Quattro 2.0T",
@@ -359,10 +359,10 @@ export const audiProductsData = [
   {
     id: 12,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A4 2009-2016 FWD/Quattro 2.0TFSI",
@@ -391,10 +391,10 @@ export const audiProductsData = [
   {
     id: 13,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A4 2017-2020 FWD/Quattro 2.0TFSI",
@@ -423,10 +423,10 @@ export const audiProductsData = [
   {
     id: 14,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A4 2021-2024 FWD And Quattro",
@@ -455,10 +455,10 @@ export const audiProductsData = [
   {
     id: 15,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A5 2009-2017 2.0T FWD/Quattro",
@@ -487,10 +487,10 @@ export const audiProductsData = [
   {
     id: 16,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "A5 (2018-2024) 2.0T Quattro ",
@@ -519,10 +519,10 @@ export const audiProductsData = [
   {
     id: 17,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "S5 3.0T (2016-2024)",
@@ -551,10 +551,10 @@ export const audiProductsData = [
   {
     id: 18,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "Q3 2015-2018 FWD/Quattro",
@@ -583,10 +583,10 @@ export const audiProductsData = [
   {
     id: 19,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "Q3 2019-2022 Quattro ",
@@ -615,10 +615,10 @@ export const audiProductsData = [
   {
     id: 20,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "Q5 2009-2012",
@@ -647,10 +647,10 @@ export const audiProductsData = [
   {
     id: 21,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "Q5 2013-2017",
@@ -679,10 +679,10 @@ export const audiProductsData = [
   {
     id: 22,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "Q5 2018-2019",
@@ -711,10 +711,10 @@ export const audiProductsData = [
   {
     id: 23,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "Q5 TDI 3.0",
@@ -743,10 +743,10 @@ export const audiProductsData = [
   {
     id: 24,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT 2000-2001 W/ATC Engine Code 180hp",
@@ -775,10 +775,10 @@ export const audiProductsData = [
   {
     id: 25,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT 2000-2002 W/ AMU Engine Code 225hp",
@@ -807,10 +807,10 @@ export const audiProductsData = [
   {
     id: 26,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT 2001-2006 W/AWP Engine Code 180hp",
@@ -839,10 +839,10 @@ export const audiProductsData = [
   {
     id: 27,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT 2003-2006 W/ BEA Engine Code 225hp",
@@ -871,10 +871,10 @@ export const audiProductsData = [
   {
     id: 28,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT 2006-2008 W/BPY Engine Code 180hp",
@@ -904,10 +904,10 @@ export const audiProductsData = [
   {
     id: 29,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT MK2 2008-2014",
@@ -936,10 +936,10 @@ export const audiProductsData = [
   {
     id: 30,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT MK3 2016-2023",
@@ -968,10 +968,10 @@ export const audiProductsData = [
   {
     id: 31,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT with CCTA Engine Code ",
@@ -1000,10 +1000,10 @@ export const audiProductsData = [
   {
     id: 32,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TT 2016-2018 TTS 2.0T",
@@ -1032,10 +1032,10 @@ export const audiProductsData = [
   {
     id: 33,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TTS 2009-2015",
@@ -1064,10 +1064,10 @@ export const audiProductsData = [
   {
     id: 34,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Audi",
     modelName: "TTS 2019-2023",

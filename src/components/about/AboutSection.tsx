@@ -1,5 +1,6 @@
 import Image from "next/image";
 import AnimatedProgressBar from "./AnimatedProgressBar";
+import { IMAGES } from "@/constants/images";
 
 const AboutSection: React.FC = () => {
   return (
@@ -27,7 +28,7 @@ const AboutSection: React.FC = () => {
         <div className="lg:w-1/2 flex justify-center dark:bg-blackOne bg-whiteOne py-12">
           <div className="w-3/4">
             <Image
-              src="/hero-img.png"
+              src={IMAGES.products.placeholder}
               alt="Turbo Image"
               width={800}
               height={500}

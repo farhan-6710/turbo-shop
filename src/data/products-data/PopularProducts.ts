@@ -16,7 +16,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/actuator-gearboxes.png",
+    imgPath: "/products/actuator-gearboxes.png",
     tag: "SALE",
   },
   {
@@ -36,7 +36,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/bearing-housings.png",
+    imgPath: "/products/bearing-housings.png",
     tag: "POPULAR",
   },
   {
@@ -56,7 +56,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/compressor-wheels.png",
+    imgPath: "/products/compressor-wheels.png",
     tag: "POPULAR",
   },
   {
@@ -76,7 +76,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/core-assembly.png",
+    imgPath: "/products/core-assembly.png",
     tag: "SALE",
   },
   {
@@ -96,7 +96,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/heat-shields.png",
+    imgPath: "/products/heat-shields.png",
     tag: "SALE",
   },
   {
@@ -116,7 +116,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/journal-bearings.png",
+    imgPath: "/products/journal-bearings.png",
     tag: "SALE",
   },
   {
@@ -136,7 +136,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/mini-kits.png",
+    imgPath: "/products/mini-kits.png",
     tag: "SALE",
   },
   {
@@ -156,7 +156,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/nozzle-ring-assembly.png",
+    imgPath: "/products/nozzle-ring-assembly.png",
     tag: "SALE",
   },
   {
@@ -176,7 +176,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/nozzle-ring-kit.png",
+    imgPath: "/products/nozzle-ring-kit.png",
     tag: "SALE",
   },
   {
@@ -196,7 +196,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/nozzle-rings.png",
+    imgPath: "/products/nozzle-rings.png",
     tag: "SALE",
   },
   {
@@ -216,7 +216,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/piston-rings.png",
+    imgPath: "/products/piston-rings.png",
     tag: "SALE",
   },
   {
@@ -236,7 +236,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/piston-rings-2.png",
+    imgPath: "/products/piston-rings-2.png",
     tag: "SALE",
   },
   {
@@ -256,7 +256,7 @@ export const PopularProductsData = [
         rightOriginal: "",
       },
     },
-    imgPath: "/pneumatic-w-position.png",
+    imgPath: "/products/pneumatic-w-position.png",
     tag: "SALE",
   },
 ];

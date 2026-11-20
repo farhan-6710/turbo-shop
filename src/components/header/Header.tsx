@@ -11,6 +11,7 @@ import Link from "next/link";
 import useCurrencyStore from "@/store/useCurrencyStore"; // Assuming Zustand store is already set up
 import CustomDropdown from "./CustomDropdown";
 import CartButton from "./CartButton";
+import { brand, telHref } from "@/constants/brand";
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -61,16 +62,16 @@ const Header: React.FC = () => {
               {/* Conditionally render based on the current theme */}
               {theme === "dark" ? (
                 <Image
-                  src="/logo1-dark.png"
-                  alt="Turbo Shop Logo Dark"
+                  src={brand.logo.dark}
+                  alt={`${brand.name} logo`}
                   width={240}
                   height={50}
                   className="w-full max-w-2xl"
                 />
               ) : (
                 <Image
-                  src="/logo1-light.png"
-                  alt="Turbo Shop Logo Light"
+                  src={brand.logo.light}
+                  alt={`${brand.name} logo`}
                   width={240}
                   height={50}
                   className="w-full max-w-2xl"
@@ -101,9 +102,9 @@ const Header: React.FC = () => {
               isOpen={isOpen}
             />
             <ModeToggle />
-            <Link href="tel:403-993-6742">
+            <Link href={telHref}>
               <span className="pl-4 text-gray-900 dark:text-whiteOne font-medium">
-                403-993-6742
+                {brand.contact.phone}
               </span>
             </Link>
           </div>

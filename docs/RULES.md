@@ -1,0 +1,48 @@
+# Rules — Turbo Shop
+
+Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) · Look: [DESIGN.md](./DESIGN.md).
+
+## Non-negotiable
+
+- **Brand copy** only from `brandManifest.json`, read through `@/constants/brand`. Never type the shop name, domain, phone, email, social URLs or logo paths into a component. Use `brand.*`, `telHref`, `mailtoHref`.
+- **Images** live in the `public/` subfolder of the section that shows them (`brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/`). Reference them through `@/constants/images` (`IMAGES`) in components; product data files may hold `/products/...` paths directly.
+- **Colours** only from the Tailwind tokens in `tailwind.config.ts` (`primary`, `blackOne`, `whiteOne`, …). No new hex values in components.
+- **No backend.** No database, auth, env vars or new API routes unless asked.
+- **Never commit** secrets or `.env*` files.
+
+## Naming
+
+| Thing | Convention |
+| --- | --- |
+| Components | `PascalCase.tsx` in a feature folder |
+| shadcn UI | `kebab-case.tsx` in `components/ui/` |
+| Stores | `use*Store.ts` in `src/store/` |
+| Data | `<make>ProductsData.ts` in `src/data/products-data/` |
+| Constants | `SCREAMING_SNAKE_CASE` for values, `camelCase.ts` files in `src/constants/` |
+| Public folders and files | `kebab-case` |
+| Imports | `@/` (maps to `src/`) |
+
+## Layers
+
+| Layer | Where |
+| --- | --- |
+| Routes | `src/app/` |
+| UI | `src/components/` |
+| State | `src/store/` |
+| Content | `brandManifest.json`, `src/data/`, `src/constants/` |
+| Helpers | `src/lib/` |
+
+## Code
+
+- TypeScript strict, no `any`, no unused imports. Type component props.
+- Named constants for delays and thresholds, not magic numbers.
+- Keep UI components small (aim for 120 lines or fewer); split by responsibility when they grow.
+- Every page needs light and dark styles (`bg-whiteOne dark:bg-blackOne` pattern).
+- Internal navigation uses `TransitionLink` so the page transition plays.
+- No `console.log` in committed code.
+- Prefer editing the file that owns the behaviour. No drive-by refactors.
+
+## Working
+
+- Before finishing: `npm run lint`, `npx tsc --noEmit` and `npm run build` pass (stop `npm run dev` first). Check changed screens in light and dark, phone and desktop. Update [TASKS.md](./TASKS.md) and [MEMORY.md](./MEMORY.md) when work lands.
+- Create other markdown only when asked.

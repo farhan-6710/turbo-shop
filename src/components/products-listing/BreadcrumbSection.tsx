@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
+import { IMAGES } from "@/constants/images";
 
 interface BreadcrumbSectionProps {
   title: string;
@@ -29,7 +30,7 @@ const BreadcrumbSection: React.FC<BreadcrumbSectionProps> = ({
       <div
         className="absolute inset-0 bg-no-repeat"
         style={{
-          backgroundImage: "url('/tyre_print.svg')",
+          backgroundImage: `url(${IMAGES.patterns.tyrePrint})`,
           backgroundPosition: "right -300px bottom -50px",
           opacity: theme === "dark" ? 1 : 0.3, // Adjust opacity based on theme
         }}

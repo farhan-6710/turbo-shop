@@ -6,7 +6,7 @@ const tabsData = [
   {
     id: 1,
     name: "Turbo Chargers",
-    imgPath: "/hero-img.png",
+    imgPath: "/products/turbo-placeholder.png",
     content: `
       <h3 class="text-3xl uppercase font-bold mb-4 lg:mb-6">Turbo Chargers</h3>
       <div class="flex flex-col gap-4 lg:gap-8">
@@ -27,7 +27,7 @@ const tabsData = [
   {
     id: 2,
     name: "Wastegates",
-    imgPath: "/hero-img.png",
+    imgPath: "/products/turbo-placeholder.png",
     content: `
       <h3 class="text-3xl uppercase font-bold mb-4 lg:mb-6">Wastegates</h3>
       <div class="flex flex-col gap-4 lg:gap-8">
@@ -47,7 +47,7 @@ const tabsData = [
   {
     id: 3,
     name: "Blow Off Valves",
-    imgPath: "/hero-img.png",
+    imgPath: "/products/turbo-placeholder.png",
     content: `
       <h3 class="text-3xl uppercase font-bold mb-4 lg:mb-6">Blow Off Valves</h3>
       <div class="flex flex-col gap-4 lg:gap-8">
@@ -69,7 +69,7 @@ const tabsData = [
   {
     id: 4,
     name: "Clamp Hoses",
-    imgPath: "/hero-img.png",
+    imgPath: "/products/turbo-placeholder.png",
     content: `
       <h3 class="text-3xl uppercase font-bold mb-4 lg:mb-6">Clamp Hoses</h3>
       <div class="flex flex-col gap-4 lg:gap-8">

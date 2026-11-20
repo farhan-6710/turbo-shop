@@ -4,10 +4,10 @@ export const volkswagenProductsData = [
   {
     id: 1,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "Golf GTi 1.8T 1999-2005",
@@ -36,10 +36,10 @@ export const volkswagenProductsData = [
   {
     id: 2,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "Golf GTi 1.8T 1999-2005",
@@ -68,10 +68,10 @@ export const volkswagenProductsData = [
   {
     id: 3,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "1999-2005 Golf GTi 1.9T BEW Engine Code",
@@ -100,10 +100,10 @@ export const volkswagenProductsData = [
   {
     id: 4,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "1999-2006 Golf GTi 1.9TDI BEW Engine Code",
@@ -132,10 +132,10 @@ export const volkswagenProductsData = [
   {
     id: 5,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "Golf GTi 2.0T 2006-2009",
@@ -164,10 +164,10 @@ export const volkswagenProductsData = [
   {
     id: 6,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "Golf GTi 2006-2014 2.0T",
@@ -196,10 +196,10 @@ export const volkswagenProductsData = [
   {
     id: 7,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "Golf R 2014-2019 2.0T",
@@ -228,10 +228,10 @@ export const volkswagenProductsData = [
   {
     id: 8,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "2010-2014 Golf 2.0 TDI",
@@ -260,10 +260,10 @@ export const volkswagenProductsData = [
   {
     id: 9,
     imgPath: [
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
-      "/hero-img.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
+      "/products/turbo-placeholder.png",
     ],
     brand: "Volkswagen",
     modelName: "2015-2017 Golf 2.0 TDI CR190 GTD1449V",

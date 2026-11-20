@@ -8,6 +8,7 @@ import { useTheme } from "next-themes";
 import CartButton from "./CartButton";
 import { TransitionLink } from "@/lib/TransitionLink";
 import CustomDropdown from "./CustomDropdown";
+import { brand } from "@/constants/brand";
 
 interface MobileMenuProps {
   isSidebarOpen: boolean;
@@ -55,16 +56,16 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
           <div className="max-w-[200px]">
             {theme === "dark" ? (
               <Image
-                src="/logo1-dark.png" // Dark theme logo
-                alt="Turbo Shop Logo Dark"
+                src={brand.logo.dark} // Dark theme logo
+                alt={`${brand.name} logo`}
                 width={240}
                 height={50}
                 className="w-full max-[200px]"
               />
             ) : (
               <Image
-                src="/logo1-light.png" // Light theme logo
-                alt="Turbo Shop Logo Light"
+                src={brand.logo.light} // Light theme logo
+                alt={`${brand.name} logo`}
                 width={240}
                 height={50}
                 className="w-full max-[200px]"
@@ -72,8 +73,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
             )}
           </div>
           <p className="text-slate-900 dark:text-whiteOne">
-            We specialize in turbocharger rebuilding, replacement, upgrades, and
-            new turbochargers.
+            {brand.description}
           </p>
         </div>
 
@@ -134,7 +134,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
           {/* Second Row: ModeToggle and Phone */}
           <div className="flex items-center gap-4">
             <span className="text-slate-900 dark:text-whiteOne font-medium">
-              403-993-6742
+              {brand.contact.phone}
             </span>
           </div>
         </div>
