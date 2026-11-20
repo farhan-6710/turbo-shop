@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: "class", // Enables dark mode using a class
@@ -10,11 +11,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#d16527",
+        primary: { DEFAULT: "#d16527", foreground: "hsl(var(--primary-foreground))" },
         primaryhover: "#b3521a",
         ember: "#f2a13a",
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        // shadcn/ui tokens (values in globals.css)
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
+        popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
+        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },
+        muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
+        accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
+        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
         blackOne: "#121212",
         blackTwo: "#181818",
         whiteOne: "#ffffff",
@@ -26,6 +37,11 @@ export default {
         serif: ["var(--font-merriweather)", "ui-serif", "Georgia", "serif"],
       },
 
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
       boxShadow: {
         "dark": "0 2px 50px rgba(0, 0, 0, 0.7)", // Custom dark shadow
       },
@@ -44,5 +60,5 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [tailwindAnimate],
 } satisfies Config;

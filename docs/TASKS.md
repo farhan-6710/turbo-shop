@@ -18,8 +18,15 @@
 - [x] Hero fills the first screen from `lg` up, 6:4 copy-to-image grid, larger heading, new turbo image
 - [x] Footer "Contact us" link fixed (`/contact` → `/contact-us`)
 - [x] Docs folder, `CLAUDE.md`, README
-- [x] Favicon set, share card for WhatsApp / LinkedIn / X, Open Graph + Twitter tags, canonical, keywords, theme colour, `AutoPartsStore` JSON-LD, `robots.txt`, `sitemap.xml`; `npm run share-card` re-renders the images
+- [x] Favicons from the logo mark in light and dark variants, share card for WhatsApp / LinkedIn / X, Open Graph + Twitter tags, canonical, keywords, theme colour, `AutoPartsStore` JSON-LD, `robots.txt`, `sitemap.xml`; `npm run share-card` re-renders the images
 - [x] Fonts: Alegreya headings, Merriweather paragraphs, Barlow UI labels (replaced Chakra Petch)
+- [x] shadcn/ui across the app: make picker (`Dialog` + `Command`), quick view, mobile menu (`Sheet`), currency, year, sort and contact selects, model filter (`Popover` + `Command` + `Checkbox`), remove confirm (`AlertDialog`), Sonner toasts; brand-mapped shadcn tokens; 11 legacy custom components removed
+- [x] Make pages redesigned below the hero: live stats intro, toolbar with search, multi-model filter, year, 5 sorts and active-filter chips, spaced responsive grid, new product cards (part toggle, savings, quick view, add with undo toast), cartridge facts band, other-makes tiles, quote CTA
+- [x] Product detail page uses the shared part options
+- [x] Theme switch animates as a circular reveal from the toggle (View Transitions, from DayFlow)
+- [x] Dark surfaces: sections #181818, cards #121212; product cards back to the orange outline, 4 per row, no orange hover
+- [x] Popular products, contact section (home and contact page), about page and footer redesigned; social icons only for real links; top bar "Get a quote" is a link (was a second `h1`)
+- [x] Removed `console.log` from `useCartStore` and `UniversalProducts`
 - [x] Hero visuals: larger turbo tilted 45° and floating, animated compressor-wheel + boost-gauge backdrop, spinning text badge, client and rating trust badge, glowing "Turbo" in the heading
 
 ## Needs the owner
@@ -27,16 +34,19 @@
 - [ ] Record the live Vercel URL in README and MEMORY, and confirm `brand.siteUrl` (`https://turboshop.ca`) is the real domain.
 - [ ] After deploy, paste the URL into WhatsApp (or https://www.opengraph.xyz) to confirm the preview.
 - [ ] Pick one package manager: `package-lock.json` is tracked, `bun.lock` is untracked.
-- [ ] `SelectVehicleMake` links to makes with no pages (Honda, Jaguar, Kia, Land Rover, Mercedes, Saab, Smart, Volvo) and omits Tiguan, which has pages. Add pages or trim the list.
-- [ ] Header top-bar social icons and footer X / YouTube buttons have no links. Add the URLs to `brand.social` or remove the icons.
+- [ ] The make picker now lists only the 12 makes with pages. Honda, Jaguar, Kia, Land Rover, Mercedes, Saab, Smart and Volvo were in the old list with no pages; add product data if they should come back.
+- [ ] Only Facebook and Instagram show in the top bar and footer. Add X or YouTube URLs to `brand.social` to show them.
 - [ ] Confirm the hero trust numbers in `brandManifest.json` (`trust.clients` "1,200+", `trust.rating` "4.9"). They are placeholders, not real figures.
 - [ ] `public/hero/turbo-img.jpg` and `public/about/about-img.png` are not used. Keep or delete.
 
 ## Later
 
+- [ ] A vector or 512px logo mark: the current mark is 117×100, so the 180px apple icon is upscaled
+- [ ] Wishlist: there is no wishlist store yet, so cards have none
+- [ ] Contact form has no submit handler; it reloads the page
+- [ ] Universal products page tabs still use custom markup
 - [ ] Real product photos (most products use `/products/turbo-placeholder.png`)
 - [ ] Contact form backend (form is client-side only)
-- [ ] Remove `console.log` in `UniversalProducts.tsx` and `useCartStore.ts`
 - [ ] Unused code: `src/data/tabsSectionData.tsx` (the API route duplicates it), `src/components/ShippingSection.tsx`
 - [ ] Split large files: `extension/Carousel.tsx` (430 lines), `Footer.tsx`, `MobileMenu.tsx`, `CartItem.tsx`, `Header.tsx`; share one logo component between header, mobile menu and footer
 - [ ] The 24 make pages repeat the same shell; one dynamic `[make]` route would remove the copies

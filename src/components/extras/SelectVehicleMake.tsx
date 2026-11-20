@@ -1,120 +1,122 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
-import { TransitionLink } from "@/lib/TransitionLink";
-import { usePathname } from "next/navigation"; // Import usePathname
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { CarFront, Check, ChevronRight, Search } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { VEHICLE_MAKES } from "@/data/vehicleMakes";
+import { IMAGES } from "@/constants/images";
+import { useTransitionNavigate } from "@/lib/TransitionLink";
+import { cn } from "@/lib/utils";
 
+const TOTAL_PRODUCTS = VEHICLE_MAKES.reduce((sum, make) => sum + make.products.length, 0);
+
+/** Floating "Select vehicle make" tab that opens a searchable make picker. */
 export function SelectVehicleMake() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);  // Track mount state
-  const pathname = usePathname(); // Get the current pathname from the hook
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const navigate = useTransitionNavigate();
 
-  // List of vehicle makes
-  const vehicleMakes = [
-    { name: "AUDI", path: "/audi-products" },
-    { name: "BMW", path: "/bmw-products" },
-    { name: "CHEVROLET", path: "/chevrolet-products" },
-    { name: "CADILLAC", path: "/cadillac-products" },
-    { name: "GMC", path: "/gmc-products" },
-    { name: "FORD", path: "/ford-products" },
-    { name: "FIAT", path: "/fiat-products" },
-    { name: "HONDA", path: "/honda-products" },
-    { name: "JAGUAR", path: "/jaguar-products" },
-    { name: "KIA", path: "/kia-products" },
-    { name: "LAND ROVER", path: "/land-rover-products" },
-    { name: "LINCOLN", path: "/lincoln-products" },
-    { name: "MERCEDES", path: "/mercedes-products" },
-    { name: "MINI", path: "/mini-products" },
-    { name: "SAAB", path: "/saab-products" },
-    { name: "SMART", path: "/smart-products" },
-    { name: "SUBARU", path: "/subaru-products" },
-    { name: "VOLKSWAGEN", path: "/volkswagen-products" },
-    { name: "VOLVO", path: "/volvo-products" },
-  ];
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
 
-  // Use effect to ensure the component is mounted
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const tabTop = pathname === "/" ? "top-[155px]" : "top-[265px]";
 
-  // Dynamically set the top position based on the current path
-  const buttonTopPosition = isMounted ? (pathname === "/" ? "top-[155px]" : "top-[265px]") : "top-[155px]";  // Default to a valid position before mount
-
-  if (!isMounted) {
-    return null; // Render nothing until the component is loaded
-  }
+  const selectMake = (path: string) => {
+    setOpen(false);
+    if (path !== pathname) void navigate(path);
+  };
 
   return (
-    <>
-      {/* Conditionally render the button to avoid scroll issues */}
-      {!isOpen && (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
         <button
-          className={`fixed right-0 ${buttonTopPosition} md:top-[200px] z-20 btn_hotline`}
-          onClick={() => setIsOpen(true)}
+          className={cn("fixed right-0 md:top-[200px] z-20 btn_hotline", tabTop, open && "invisible")}
+          aria-haspopup="dialog"
         >
-          <div className="px-5 py-3 bg-primary text-whiteOne uppercase font-semibold">
+          <span className="flex items-center gap-2 px-5 py-3 bg-primary text-whiteOne uppercase font-semibold">
+            <CarFront className="size-5" aria-hidden="true" />
             Select Vehicle Make
-          </div>
+          </span>
         </button>
-      )}
+      </DialogTrigger>
 
-      {/* AnimatePresence ensures proper exit animations */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="fixed z-20 inset-0 bg-black/80 cursor-pointer dark:bg-black/85"
-              onClick={() => setIsOpen(false)} // Close on overlay click
-            ></motion.div>
+      <DialogContent className="max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-2xl [&>button:last-child]:text-whiteOne [&>button:last-child]:opacity-80">
+        <DialogHeader className="relative overflow-hidden border-b bg-blackOne px-6 py-7 text-left text-whiteOne">
+          <div
+            className="absolute inset-0 bg-no-repeat opacity-60"
+            style={{ backgroundImage: `url(${IMAGES.patterns.tyrePrint})`, backgroundPosition: "right -220px center" }}
+            aria-hidden="true"
+          />
+          <div className="absolute -right-16 -top-16 size-48 rounded-full bg-primary/30 blur-3xl" aria-hidden="true" />
+          <p className="relative font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            {VEHICLE_MAKES.length} makes · {TOTAL_PRODUCTS} turbos
+          </p>
+          <DialogTitle className="relative text-3xl font-extrabold">Select your vehicle make</DialogTitle>
+          <DialogDescription className="relative text-sm text-stone-300">
+            Pick a make to see the turbochargers and cartridges that fit it.
+          </DialogDescription>
+        </DialogHeader>
 
-            {/* Modal */}
-            <motion.div
-              initial={{ y: -300, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -300, opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="fixed z-30 inset-0 flex items-center justify-center mx-4"
-            >
-              <div className="bg-white dark:bg-blackTwo border dark:border-white/20 rounded-lg p-6 max-w-xl w-full shadow-lg relative">
-                <h2 className="pl-4 text-xl font-bold mb-4 dark:text-white">
-                  Select Vehicle Make
-                </h2>
-                {/* Two-column grid container */}
-                <div className="grid grid-cols-2 overflow-y-auto">
-                  {vehicleMakes.map((vehicle, index) => (
-                    <TransitionLink href={vehicle.path} key={index}>
-                      <div
-                        className="p-2 pl-4 hover:bg-gray-100 dark:hover:bg-blackOne cursor-pointer text-blackTwo dark:text-gray-200"
-                        onClick={() => {
-                          setIsOpen(false); // Close modal after selection
-                        }}
-                      >
-                        {vehicle.name}
-                      </div>
-                    </TransitionLink>
-                  ))}
-                </div>
-                <div className="absolute top-4 right-4">
-                  {/* Close button */}
-                  <button
-                    onClick={() => setIsOpen(false)}
-                    className="p-2 rounded-full bg-gray-200 dark:bg-blackOne"
+        <Command className="rounded-none bg-background">
+          <div className="border-b px-2 [&_[cmdk-input-wrapper]]:border-0">
+            <CommandInput placeholder="Search makes, e.g. BMW" className="h-12 text-base" />
+          </div>
+          <CommandList className="max-h-[min(60vh,26rem)] p-2">
+            <CommandEmpty className="flex flex-col items-center gap-2 py-10 text-sm text-muted-foreground">
+              <Search className="size-5" aria-hidden="true" />
+              No make matches that search.
+            </CommandEmpty>
+            <CommandGroup className="[&_[cmdk-group-items]]:grid [&_[cmdk-group-items]]:gap-1.5 sm:[&_[cmdk-group-items]]:grid-cols-2">
+              {VEHICLE_MAKES.map((make) => {
+                const isCurrent = pathname.startsWith(make.path);
+                return (
+                  <CommandItem
+                    key={make.slug}
+                    value={make.name}
+                    onSelect={() => selectMake(make.path)}
+                    className={cn(
+                      "group cursor-pointer gap-3 rounded-xl border border-transparent px-3 py-2.5 data-[selected=true]:border-primary/40",
+                      isCurrent && "border-primary/60 bg-accent"
+                    )}
                   >
-                    <X className="w-5 h-5 text-black dark:text-white" />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted font-display text-lg font-bold text-primary group-data-[selected=true]:bg-primary group-data-[selected=true]:text-primary-foreground">
+                      {make.name.slice(0, 2)}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-base font-semibold">{make.name}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {make.products.length} {make.products.length === 1 ? "product" : "products"}
+                      </span>
+                    </span>
+                    {isCurrent ? (
+                      <Check className="size-4 text-primary" aria-label="Current make" />
+                    ) : (
+                      <ChevronRight className="size-4 text-muted-foreground transition-transform group-data-[selected=true]:translate-x-0.5 group-data-[selected=true]:text-primary" aria-hidden="true" />
+                    )}
+                  </CommandItem>
+                );
+              })}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -91,7 +91,6 @@ const useCartStore = create<CartState>((set, get) => {
           item.product.modelName === product.modelName &&
           item.part === part
       );
-      console.log("item", item);
       return item ? item.quantity : 0;
     },
   };

@@ -14,10 +14,7 @@ const UniversalProducts: React.FC = () => {
       try {
         const response = await fetch("/api/tabsData"); // Fetching data from API endpoint
         const data = await response.json(); // Parsing JSON data
-        console.log("response:", response);
-        console.log("Fetched tabs data:", data); // Logging fetched data
         setTabsData(data); // Storing data in state
-        console.log(data); // Console logging the data
       } catch (error) {
         console.error("Failed to fetch tabs data:", error);
       } finally {

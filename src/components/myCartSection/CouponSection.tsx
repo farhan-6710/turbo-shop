@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import useCurrencyStore from "@/store/useCurrencyStore";
 import { Skeleton } from "../ui/skeleton";
 import useCartStore from "@/store/useCartStore"; // Import the cart store
+import { Input } from "@/components/ui/input";
 
 interface CouponSectionProps {
   isCouponApplied: boolean;
@@ -63,13 +64,14 @@ const CouponSection: React.FC<CouponSectionProps> = ({
 
   return (
     <>
-      <input
+      <Input
         type="text"
         id="coupon-code-input"
+        aria-label="Coupon code"
         placeholder="Enter Coupon Code"
         value={couponCode}
         onChange={(e) => setCouponCode(e.target.value)}
-        className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded mb-4 transition-transform duration-300 focus:ring-1 focus:ring-primary"
+        className="mb-4 h-11 font-sans text-base"
       />
       <p className="text-lg font-medium mb-3 dark:text-gray-400 text-gray-500">
         Enter Coupon code <br />

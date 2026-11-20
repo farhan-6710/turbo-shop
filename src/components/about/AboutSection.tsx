@@ -1,44 +1,60 @@
 import Image from "next/image";
-import AnimatedProgressBar from "./AnimatedProgressBar";
+import { CheckCircle2 } from "lucide-react";
+import HeroBackdrop from "@/components/hero/HeroBackdrop";
+import StatGauge from "@/components/contact-us/StatGauge";
+import { brand } from "@/constants/brand";
 import { IMAGES } from "@/constants/images";
 
-const AboutSection: React.FC = () => {
-  return (
-    <section className="dark:bg-blackTwo bg-whiteTwo">
-      <div className="container mx-auto py-8 sm:py-12 flex flex-col lg:flex-row gap-4 lg:gap-16 items-center justify-between px-4 md:px-0">
-        
-        {/* Content Div */}
-        <div className="lg:w-1/2 sm:text-justify sm:px-24 lg:pr-14">
-          <h2 className="text-4xl font-extrabold dark:text-gray-50 text-blackOne mb-4">
-            ABOUT TURBOSHOP
-          </h2>
-          <p className="text-lg dark:text-gray-200 text-blackOne mb-6 font-sans font-normal">
-            At TurboShop, we specialize in providing high-performance turbochargers, cartridges, and components for all vehicle makes and models. With our expert team and commitment to quality, we deliver solutions that enhance your vehicle&apos;s efficiency and power.
-          </p>
+const STATS = [
+  { label: "Quality assurance", percentage: 96 },
+  { label: "Customer satisfaction", percentage: 90 },
+] as const;
 
-          <div className="mt-8">
-            {/* First Progress Bar */}
-            <AnimatedProgressBar label="Quality Assurance" percentage={96} />
-            {/* Second Progress Bar */}
-            <AnimatedProgressBar label="Customer Satisfaction" percentage={90} />
-          </div>
+/** About page body: story, services and gauges beside the hero's turbo visual. */
+const AboutSection = () => (
+  <section className="bg-whiteTwo py-16 dark:bg-blackTwo sm:py-24">
+    <div className="container mx-auto grid items-center gap-10 px-4 lg:grid-cols-2">
+      <div className="space-y-6">
+        <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+          <span className="h-px w-8 bg-primary" aria-hidden="true" />
+          About us
+        </p>
+        <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">
+          About <span className="text-glow">{brand.name}</span>
+        </h2>
+        <p className="text-lg leading-relaxed text-muted-foreground">
+          At {brand.name}, we specialize in providing high-performance turbochargers, cartridges, and components for all vehicle makes and models. With our expert team and commitment to quality, we deliver solutions that enhance your vehicle&apos;s efficiency and power.
+        </p>
+        <ul className="flex flex-wrap gap-2">
+          {brand.services.map((service) => (
+            <li key={service} className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 font-sans text-sm font-medium">
+              <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
+              {service}
+            </li>
+          ))}
+        </ul>
+        <div className="grid gap-6 rounded-2xl bg-blackOne p-6 text-whiteOne ring-1 ring-stone-800 sm:grid-cols-2">
+          {STATS.map((stat) => (
+            <StatGauge key={stat.label} {...stat} />
+          ))}
         </div>
+      </div>
 
-        {/* Image Div */}
-        <div className="lg:w-1/2 flex justify-center dark:bg-blackOne bg-whiteOne py-12">
-          <div className="w-3/4">
-            <Image
-              src={IMAGES.products.placeholder}
-              alt="Turbo Image"
-              width={800}
-              height={500}
-              className="w-full max-w-2xl"
-            />
+      <div className="relative overflow-hidden rounded-3xl bg-blackOne p-8 ring-1 ring-stone-800">
+        <div
+          className="absolute inset-0 bg-no-repeat opacity-60"
+          style={{ backgroundImage: `url(${IMAGES.patterns.tyrePrint})`, backgroundPosition: "right -200px center" }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto aspect-square w-full max-w-md" aria-hidden="true">
+          <HeroBackdrop />
+          <div className="absolute inset-0 grid place-items-center">
+            <Image src={IMAGES.hero.turbo} alt="" width={418} height={387} className="w-[72%] rotate-45 drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]" />
           </div>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default AboutSection;

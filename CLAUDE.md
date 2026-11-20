@@ -17,11 +17,11 @@ This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs
 | --- | --- |
 | `brandManifest.json` | Brand copy, contact, social links, logo paths (repo root) |
 | `src/app/` | Routes: `/`, `/about`, `/contact-us`, `/my-cart`, `/universal-products`, `/<make>-products` and `/<make>-products/[id]`; `api/tabsData` |
-| `src/components/` | Feature folders (`header/`, `hero/`, `footer/`, `products-listing/`, `product-details/`, `myCartSection/`, …) and `ui/` (shadcn) |
-| `src/constants/` | `brand.ts` (reads the manifest), `images.ts` (static image paths) |
-| `src/data/` | Product data per make, popular products, shared description |
+| `src/components/` | Feature folders (`header/`, `hero/`, `footer/`, `products-listing/`, `product/`, `product-details/`, `myCartSection/`, …) and `ui/` (shadcn: all dialogs, menus, selects, popovers, toasts) |
+| `src/constants/` | `brand.ts` (reads the manifest), `images.ts` (static image paths), `navigation.ts` |
+| `src/data/` | Product data per make, `vehicleMakes.ts` (make registry), popular products, shared description |
 | `src/store/` | Zustand stores: cart, currency |
-| `src/lib/` | `seo.ts` (metadata, JSON-LD), `TransitionLink`, `usePreLoaderAnimation`, `productTypes`, `cn()` |
+| `src/lib/` | `seo.ts` (metadata, JSON-LD), `pricing.ts` (price parsing, part offers), `TransitionLink`, `usePreLoaderAnimation`, `productTypes`, `cn()` |
 | `scripts/share-card/` | Share card and icon templates, `render.sh` |
 | `public/` | Images, one folder per section: `brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/` |
 
@@ -47,7 +47,7 @@ npm run dev
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run share-card   # re-render share card + icons after tagline, phone, logo or hero image changes
+npm run share-card   # re-render share card + favicons after tagline, phone, logo or hero image changes
 ```
 
 There is no test suite. Do not run `npm run build` while `npm run dev` is running: both write `.next/`.

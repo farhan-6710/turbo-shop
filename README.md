@@ -10,7 +10,7 @@ This repo is a single Next.js app. There is no `server/` package and no database
 
 ## Stack
 
-Next.js 15 (App Router, Turbopack dev), React 19, TypeScript 5 (strict), Tailwind CSS 3, shadcn/ui (new-york, Radix), Framer Motion 12, Embla Carousel 8, Zustand 5, `next-themes`, `sonner`, `lucide-react` and `react-icons`. Fonts: Alegreya (headings), Merriweather (paragraphs) and Barlow (UI labels) via `next/font/google`.
+Next.js 15 (App Router, Turbopack dev), React 19, TypeScript 5 (strict), Tailwind CSS 3, shadcn/ui (new-york, Radix, `cmdk`) for every dialog, menu, select, popover and toast, Framer Motion 12, Embla Carousel 8, Zustand 5, `next-themes`, `sonner`, `lucide-react` and `react-icons`. Fonts: Alegreya (headings), Merriweather (paragraphs) and Barlow (UI labels) via `next/font/google`.
 
 No project env vars. The only API route (`/api/tabsData`) returns static data. Cart and currency persist in `localStorage`.
 
@@ -23,9 +23,9 @@ brandManifest.json      Brand copy, contact, logos (single source)
 docs/                   PRD, ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY
 src/
   app/                  Routes, layout, globals.css, api/tabsData
-  components/           Feature folders + ui/ (shadcn)
-  constants/            brand.ts, images.ts
-  data/                 Static product data per vehicle make
+  components/           Feature folders, product/ (shared product card and cart UI), ui/ (shadcn)
+  constants/            brand.ts, images.ts, navigation.ts
+  data/                 Static product data per make, vehicleMakes.ts registry
   lib/                  TransitionLink, usePreLoaderAnimation, productTypes, utils
   store/                useCartStore, useCurrencyStore
 scripts/share-card/     HTML templates + render.sh for the share card and icons

@@ -36,9 +36,13 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 | `whiteTwo` | `#f9f9f9` | Light raised surface |
 | `orange-500` | Tailwind default | Some hover states (footer links) |
 
-`globals.css` also holds the default shadcn slate HSL variables (`--background`, `--primary`, …) for the `ui/` primitives; the site's own surfaces use the tokens above. Borders: `gray-200` light, `stone-800` dark.
+`globals.css` holds the shadcn HSL tokens (`--background`, `--card`, `--muted`, `--accent`, `--border`, `--ring`, …) mapped to this palette: background = `whiteOne` / `blackOne`, card = `whiteOne` / `blackOne` (#121212), primary and ring = `#d16527`, accent = a warm orange tint, border ≈ `gray-200` / `stone-800`. `tailwind.config.ts` exposes them as `bg-card`, `text-muted-foreground`, `border-border` and so on, and `* { border-color: hsl(var(--border)) }` is the default border. `primary` is an object (`DEFAULT` + `foreground`), so CSS must use `theme("colors.primary.DEFAULT")`.
 
 ## Themes
+
+**Surfaces in dark:** sections `#181818` (`bg-whiteTwo dark:bg-blackTwo`), cards and panels `#121212` (`bg-card`). Product cards keep the original orange outline (`border-primary`) with an inner image panel on the section colour; hover only lifts the card with a neutral shadow, never an orange glow.
+
+**Theme switch:** `ModeToggle` uses the View Transitions API (ported from DayFlow): the new theme grows as a circle from the toggle over 850ms (`theme-reveal` in `globals.css`). Falls back to an instant switch without the API or under reduced motion.
 
 `next-themes` with `attribute="class"`, default `dark`. Every section sets both: `bg-whiteOne dark:bg-blackOne`, `text-blackTwo dark:text-whiteOne`. The tyre-print pattern is at full opacity in dark and 0.3 in light. Logos swap between `brand.logo.dark` and `brand.logo.light`.
 
@@ -62,15 +66,36 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 
 ## Icon and share card
 
-- **Icon:** charcoal rounded square, orange Alegreya Black "T" with an ember glow, ringed by the hero's 270° boost gauge lit to 82%. Readable at 16px.
+- **Favicon:** the logo mark (orange "TS" with the turbo), cut from the left 117px of the wordmark, no glow. `favicon-light.png` (from `logo-light.png`) shows on light browser UI, `favicon-dark.png` (from `logo-dark.png`, white turbo) on dark UI. The apple-touch icon sets the dark mark on charcoal. The source mark is only 100px tall; a vector or 512px mark would sharpen the 180px apple icon.
 - **Share card (1200×630):** charcoal with the tyre pattern; left: logo, the hero heading with glowing "Turbo", one Merriweather line; right: the tilted turbo on the compressor wheel and gauge; bottom: orange bar with the domain and phone. Same fonts and colours as the site.
-- Templates in `scripts/share-card/`; render with `npm run share-card`.
+- Sources in `scripts/share-card/`; render with `npm run share-card`.
+
+## Interactive components
+
+All modals, menus and pickers are shadcn/ui: make picker `Dialog` + `Command`, quick view `Dialog`, mobile menu `Sheet`, currency, year, sort and contact-form product `Select`, model filter `Popover` + `Command` + `Checkbox`, part switch `ToggleGroup`, remove-from-cart `AlertDialog`, hints `Tooltip`, notices `Sonner` toasts (add, remove with undo, shipping notice). Don't build custom versions of these.
+
+## Make pages (`/<make>-products`)
+
+The hero (`BreadcrumbSection`) stays as it is. Below it:
+
+1. **Catalogue** (`whiteTwo` / `blackTwo`, orange hairline on top): `ListingIntro` (eyebrow, "Turbos & cartridges built for your **{make}**" with the make in `.text-glow`, a 4-tile stat grid: products, models, starting price, best saving, all computed from the data), `ListingToolbar` (search across model, engine, year and part numbers; model multi-select with counts; year; sort; result count and removable chips with "Clear all"), `ProductGrid` (1 / 2 / 3 columns, 24–32px gaps, cards fade and reflow on filter changes; empty state with "Clear filters").
+2. **Product card** (`grid` 1 / 2 / 3 / 4 columns, 24px gaps): orange outline, 4:3 image in an inner panel that zooms 5% on hover; discount and tag badges; quick-view button (fades in on hover from `sm`); eyebrow `brand · model`; Alegreya title (2 lines max); year and OEM part number; dashed divider; Left/Right `ToggleGroup` when there are two parts; price with strike-through and "Save n%"; full-width Add to cart (turns into "In cart · View" plus a remove button) and a details button. The card lifts 4px with a neutral shadow on hover. The same card is used for popular products, without detail links (those parts have no detail page).
+3. **Cartridge facts** (always dark, tyre pattern, orange glow): four numbered spec-sheet tiles.
+4. **Shop another make:** tiles with a large faint monogram, product count and arrow.
+5. **Quote CTA:** dark rounded panel reusing `HeroBackdrop` with the tilted turbo, call and quote buttons.
+
+## Home and other sections
+
+- **Popular products:** eyebrow "Universal parts", "Popular **turbo parts**", slide counter (`05 / 13`), round prev/next, Embla carousel of shared product cards (1 / 2 / 3 / 4 per view, autoplay 4s, pauses on hover, focus and reduced motion), progress bar, link to `/universal-products`.
+- **Contact section** (home and `/contact-us`): dark panel with the pitch, phone and email tiles and two `StatGauge` dials (270° like the hero gauge, fill on scroll); form card with shadcn `Input`, `Select`, `Textarea`, `Label`.
+- **About:** story, service chips, gauges, and the hero wheel + gauge + tilted turbo in a dark panel.
+- **Footer:** orange hairline, brand column with `SocialLinks` (only networks present in `brand.social`), Explore, Shop by make (first 6), Get in touch with a quote button, copyright bar. The top bar uses the same `SocialLinks` and links "Get a quote" to `/contact-us`.
 
 ## Component hierarchy
 
 1. **Pages** — `src/app/**/page.tsx`. Each page renders `HeaderTop`, `Header`, `SelectVehicleMake`, `ShippingFeeToast`, its sections, `ScrollToTop`, `Footer`.
 2. **Sections** — `HeroSection`, `PopularProductsSection`, `ContactUsSection`, `AboutSection`, `ProductsSection`, `ProductDetails`, `MyCart`, `UniversalProducts`.
-3. **Composites** — carousels, filters, cart rows, `CustomDropdown`, `MobileMenu`.
+3. **Composites** — `components/product/*` (card, quick view, part options), carousels, toolbar and filters, cart rows, `CurrencySelect`, `MobileMenu`.
 4. **Primitives** — `components/ui/*` (shadcn), `.btn-primary` / `.btn-secondary` in `globals.css`.
 
 ## Screens
@@ -85,7 +110,7 @@ Home
 ├── ContactUsSection (pitch card, form, progress bars, image)
 └── Footer (logo, quick links, socials, contact, copyright)
 
-/<make>-products → BreadcrumbSection + ProductsSection (search, filter, list)
-/<make>-products/[id] → ProductDetails (SpecialCarousel, left/right pricing, add to cart)
+/<make>-products → BreadcrumbSection + ProductsSection (intro + toolbar + grid, cartridge facts, other makes, quote CTA)
+/<make>-products/[id] → ProductDetails (SpecialCarousel, PartOptions)
 /my-cart → MyCart (CartItemList | OrderSummary, coupon, payment methods)
 ```

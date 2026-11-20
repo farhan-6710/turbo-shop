@@ -1,169 +1,99 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import QuickLinksSVG from "./QuickLinksSVG";
-import { FaXTwitter } from "react-icons/fa6";
-import { Facebook, Instagram, Youtube } from "lucide-react"; // Import Lucide icons
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight, Mail, MessageSquareText, Phone } from "lucide-react";
 import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
 import { brand, mailtoHref, telHref } from "@/constants/brand";
+import { NAV_LINKS } from "@/constants/navigation";
+import { VEHICLE_MAKES } from "@/data/vehicleMakes";
+import { TransitionLink } from "@/lib/TransitionLink";
+import SocialLinks from "./SocialLinks";
 
+const FOOTER_MAKES = 6;
+const HEADING = "font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary";
+const LINK = "font-sans text-base text-muted-foreground transition hover:text-foreground dark:hover:text-whiteOne";
+
+const toTitle = (label: string) => label.charAt(0) + label.slice(1).toLowerCase();
+
+/** Site footer: brand and socials, navigation, makes, contact, and the copyright bar. */
 const Footer = () => {
-  const [mounted, setMounted] = useState(false); // To track if the component has mounted
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
 
-  const { theme } = useTheme(); // Get the current theme
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
 
-  useEffect(() => {
-    // Once mounted, set mounted state to true
-    setMounted(true);
-  }, []);
-
-  // Prevent rendering of theme-dependent content on the server-side
-  if (!mounted) {
-    return null;
-  }
   return (
-    <footer className="dark:bg-blackOne bg-whiteOne dark:text-white text-blackOne border-t border-gray-200 dark:border-stone-800">
-      <div className="">
-        {/* Footer Grid */}
-        <div className="container mx-auto py-10 md:py-16 pb-6 sm:pb-12 px-6 sm:px-2 md:px-2 lg:px-2">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Logo & Description */}
-            <div>
-              <div className="relative max-w-[200px]">
-                {" "}
-                {/* Responsive Logo */}
-                {theme === "dark" ? (
-                  <Image
-                    src={brand.logo.dark} // Dark theme logo
-                    alt={`${brand.name} logo`}
-                    width={220}
-                    height={50}
-                    className="w-full max-w-2xl"
-                  />
-                ) : (
-                  <Image
-                    src={brand.logo.light} // Light theme logo
-                    alt={`${brand.name} logo`}
-                    width={220}
-                    height={50}
-                    className="w-full max-w-2xl"
-                  />
-                )}
-              </div>
-              <p className="dark:text-white text-blackOne mt-4 text-sm md:text-lg font-sans font-normal">
-                {brand.shortDescription}
-              </p>
-            </div>
+    <footer className="relative border-t bg-whiteOne dark:bg-blackOne">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" aria-hidden="true" />
 
-            {/* Quick Links */}
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">QUICK LINKS</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link
-                    href="/"
-                    className="dark:text-white text-blackOne dark:hover:text-orange-500 hover:text-primary transition duration-200 flex items-center gap-2"
-                  >
-                    <QuickLinksSVG />
-                    HOME
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/universal-products"
-                    className="dark:text-white text-blackOne dark:hover:text-orange-500 hover:text-primary transition duration-200 flex items-center gap-2"
-                  >
-                    <QuickLinksSVG />
-                    UNIVERSAL PRODUCT
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className="dark:text-white text-blackOne dark:hover:text-orange-500 hover:text-primary transition duration-200 flex items-center gap-2"
-                  >
-                    <QuickLinksSVG />
-                    ABOUT US
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact-us"
-                    className="dark:text-white text-blackOne dark:hover:text-orange-500 hover:text-primary transition duration-200 flex items-center gap-2"
-                  >
-                    <QuickLinksSVG />
-                    CONTACT US
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Social Media */}
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">FOLLOW US</h3>
-              <p className="dark:text-white text-blackOne text-sm md:text-lg font-normal font-sans">
-                Stay connected with us on social media for the latest updates
-                and offers.
-              </p>
-              <div className="flex space-x-4 mt-4">
-                <Link
-                  href="#"
-                  className="dark:bg-primary bg-primaryhover p-2 rounded-lg dark:hover:bg-primaryhover hover:bg-primary transition duration-200"
-                >
-                  <FaXTwitter className="dark:text-white text-whiteOne text-2xl" />
-                </Link>
-                <Link
-                  href={brand.social.facebook}
-                  target="_blank"
-                  className="dark:bg-primary bg-primaryhover p-2 rounded-lg dark:hover:bg-primaryhover hover:bg-primary transition duration-200"
-                >
-                  <Facebook className="dark:text-white text-whiteOne text-lg" />
-                </Link>
-                <Link
-                  href={brand.social.instagram}
-                  target="_blank"
-                  className="dark:bg-primary bg-primaryhover p-2 rounded-lg dark:hover:bg-primaryhover hover:bg-primary transition duration-200"
-                >
-                  <Instagram className="dark:text-white text-whiteOne text-lg" />
-                </Link>
-                <Link
-                  href="#"
-                  className="dark:bg-primary bg-primaryhover p-2 rounded-lg dark:hover:bg-primaryhover hover:bg-primary transition duration-200"
-                >
-                  <Youtube className="dark:text-white text-whiteOne text-lg" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Contact Info */}
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">CONTACT US</h3>
-              <Link href={telHref}>
-              <p className="dark:text-white text-blackOne md:text-base">
-                <span className="font-semibold">
-                  CALL US : <br />{" "}
-                </span>{" "}
-                {brand.contact.phone}
-              </p></Link>
-              <Link href={mailtoHref}>
-              <p className="dark:text-white text-blackOne mt-2 md:text-base">
-                <span className="font-semibold">EMAIL US : <br /> </span>{" "}
-                {brand.contact.email}
-              </p></Link>
-            </div>
-          </div>
+      <div className="container mx-auto grid gap-12 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-20">
+        <div className="space-y-5">
+          <Image src={resolvedTheme === "dark" ? brand.logo.dark : brand.logo.light} alt={`${brand.name} logo`} width={220} height={58} />
+          <p className="max-w-xs text-muted-foreground">{brand.shortDescription}</p>
+          <SocialLinks />
         </div>
 
-        {/* Copyright */}
-        <div className="dark:bg-blackTwo bg-whiteTwo py-6 px-14 text-center dark:text-white text-blackOne text-sm md:text-base border-t border-gray-200 dark:border-stone-800">
-          <p className="font-sans font-normal">
-            <span className="font-bold dark:text-white text-blackOne">
-              {brand.domain}
-            </span>{" "}
-            © All rights reserved {new Date().getFullYear()}
+        <nav aria-label="Footer" className="space-y-5">
+          <h3 className={HEADING}>Explore</h3>
+          <ul className="space-y-3">
+            {[...NAV_LINKS, { href: "/my-cart", label: "MY CART" }].map((link) => (
+              <li key={link.href}>
+                <TransitionLink href={link.href} className={LINK}>
+                  {toTitle(link.label)}
+                </TransitionLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-5">
+          <h3 className={HEADING}>Shop by make</h3>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1">
+            {VEHICLE_MAKES.slice(0, FOOTER_MAKES).map((make) => (
+              <li key={make.slug}>
+                <TransitionLink href={make.path} className={LINK}>
+                  {make.name}
+                </TransitionLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-5">
+          <h3 className={HEADING}>Get in touch</h3>
+          <ul className="space-y-3 font-sans">
+            <li>
+              <a href={telHref} className="group inline-flex items-center gap-3 text-lg font-semibold">
+                <Phone className="size-4 text-primary" aria-hidden="true" />
+                {brand.contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={mailtoHref} className="group inline-flex items-center gap-3 break-all text-muted-foreground hover:text-foreground">
+                <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                {brand.contact.email}
+              </a>
+            </li>
+          </ul>
+          <Button asChild className="h-11 gap-2 font-sans">
+            <TransitionLink href="/contact-us" className="text-primary-foreground hover:text-primary-foreground dark:hover:text-primary-foreground">
+              <MessageSquareText aria-hidden="true" />
+              Get a quote
+              <ArrowUpRight aria-hidden="true" />
+            </TransitionLink>
+          </Button>
+        </div>
+      </div>
+
+      <div className="border-t bg-whiteTwo dark:bg-blackTwo">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 py-5 font-sans text-sm text-muted-foreground sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} <span className="font-semibold text-foreground">{brand.domain}</span>. All rights reserved.
           </p>
+          <p>Prices in USD and CAD</p>
         </div>
       </div>
     </footer>

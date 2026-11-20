@@ -1,155 +1,75 @@
-// components/MobileMenu.tsx
+"use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ModeToggle } from "./ModeToggle";
-import { useEffect, useState } from "react";
+import { Menu, Phone } from "lucide-react";
 import { useTheme } from "next-themes";
-import CartButton from "./CartButton";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Separator } from "@/components/ui/separator";
 import { TransitionLink } from "@/lib/TransitionLink";
-import CustomDropdown from "./CustomDropdown";
-import { brand } from "@/constants/brand";
+import { brand, telHref } from "@/constants/brand";
+import { NAV_LINKS } from "@/constants/navigation";
+import { ModeToggle } from "./ModeToggle";
+import CartButton from "./CartButton";
+import CurrencySelect from "./CurrencySelect";
 
-interface MobileMenuProps {
-  isSidebarOpen: boolean;
-  setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  handleCurrencyChange: (value: string) => void;
-  currency: string;
-  setIsOpen: (isOpen: boolean) => void;
-  isOpen: boolean;
-}
-
-const MobileMenu: React.FC<MobileMenuProps> = ({
-  isSidebarOpen,
-  setIsSidebarOpen,
-  handleCurrencyChange,
-  currency,
-  setIsOpen,
-  isOpen
-}) => {
-  const [mounted, setMounted] = useState(false); // To track if the component has mounted
-
-  const { theme } = useTheme(); // Get the current theme
-
-  useEffect(() => {
-    // Once mounted, set mounted state to true
-    setMounted(true);
-  }, []);
-
-  // Prevent rendering of theme-dependent content on the server-side
-  if (!mounted) {
-    return null;
-  }
+/** Slide-in navigation below `xl`, with cart, currency, theme and phone. */
+const MobileMenu = () => {
+  const [open, setOpen] = useState(false);
+  const { theme } = useTheme();
+  const close = () => setOpen(false);
 
   return (
-    <>
-      {/* Sidebar for Mobile Navigation */}
-      <div
-        className={`fixed top-0 left-0 w-[85%] h-full bg-white dark:bg-blackTwo shadow-lg transform ${
-          isSidebarOpen
-            ? "translate-x-0 duration-300 sm:duration-500 transform"
-            : "-translate-x-full duration-300 transform"
-        } z-40`}
-      >
-        {/* Sidebar Header */}
-        <div className="flex flex-col gap-6 pt-6 items-start justify-between px-5 py-4 border-b border-gray-200 dark:border-stone-800">
-          <div className="max-w-[200px]">
-            {theme === "dark" ? (
-              <Image
-                src={brand.logo.dark} // Dark theme logo
-                alt={`${brand.name} logo`}
-                width={240}
-                height={50}
-                className="w-full max-[200px]"
-              />
-            ) : (
-              <Image
-                src={brand.logo.light} // Light theme logo
-                alt={`${brand.name} logo`}
-                width={240}
-                height={50}
-                className="w-full max-[200px]"
-              />
-            )}
-          </div>
-          <p className="text-slate-900 dark:text-whiteOne">
-            {brand.description}
-          </p>
-        </div>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button className="xl:hidden text-black dark:text-white hover:text-primary dark:hover:text-primaryhover transition" aria-label="Open menu">
+          <Menu className="h-8 w-8" />
+        </button>
+      </SheetTrigger>
 
-        {/* Sidebar Navigation Links */}
-        <nav className="flex flex-col p-6 space-y-6 font-medium text-lg">
-          <Link
-            href="/"
-            className="text-slate-900 dark:text-whiteOne hover:text-primary dark:hover:text-primaryhover transition"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            HOME
-          </Link>
-          <Link
-            href="/universal-products"
-            className="text-slate-900 dark:text-whiteOne hover:text-primary dark:hover:text-primaryhover transition"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            UNIVERSAL PRODUCTS
-          </Link>
-          <Link
-            href="/about"
-            className="text-slate-900 dark:text-whiteOne hover:text-primary dark:hover:text-primaryhover transition"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            ABOUT US
-          </Link>
-          <Link
-            href="/contact-us"
-            className="text-slate-900 dark:text-whiteOne hover:text-primary dark:hover:text-primaryhover transition"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            CONTACT US
-          </Link>
+      <SheetContent side="left" className="flex w-[85%] max-w-sm flex-col gap-0 p-0">
+        <SheetHeader className="gap-4 border-b p-6 text-left">
+          <SheetTitle className="sr-only">{brand.name} menu</SheetTitle>
+          <Image src={theme === "dark" ? brand.logo.dark : brand.logo.light} alt={`${brand.name} logo`} width={200} height={50} />
+          <SheetDescription className="font-serif text-sm text-muted-foreground">{brand.description}</SheetDescription>
+        </SheetHeader>
+
+        <nav className="flex flex-col gap-1 p-4 font-sans text-lg font-medium">
+          {NAV_LINKS.map((link) => (
+            <span key={link.href} onClick={close}>
+              <TransitionLink href={link.href} className="block rounded-lg px-3 py-2.5 hover:bg-accent">
+                {link.label}
+              </TransitionLink>
+            </span>
+          ))}
         </nav>
 
-        {/* Sidebar Footer (Cart, Theme Toggle, Phone) */}
-        <div className="p-6 flex flex-col gap-4 border-t border-gray-200 dark:border-stone-800">
-          {/* First Row: Icon and My Cart */}
-          <div className="flex justify-between items-center font-medium text-slate-900 dark:text-whiteOne">
-            
-            <TransitionLink href="/my-cart">
-              <div className="flex items-center gap-2">
+        <div className="mt-auto space-y-4 border-t p-6">
+          <div className="flex items-center justify-between font-sans font-medium">
+            <span onClick={close}>
+              <TransitionLink href="/my-cart" className="flex items-center gap-2">
                 <CartButton />
                 <span className="text-lg">My Cart</span>
-              </div>
-            </TransitionLink>
-
+              </TransitionLink>
+            </span>
             <ModeToggle />
           </div>
-          {/* Cart Button */}
-          <CustomDropdown
-              handleCurrencyChange={handleCurrencyChange}
-              currency={currency}
-              setIsOpen={setIsOpen}
-              isOpen={isOpen}
-            />
-
-          {/* Second Row: ModeToggle and Phone */}
-          <div className="flex items-center gap-4">
-            <span className="text-slate-900 dark:text-whiteOne font-medium">
-              {brand.contact.phone}
-            </span>
-          </div>
+          <CurrencySelect className="w-full" />
+          <Separator />
+          <a href={telHref} className="flex items-center gap-2 font-sans font-medium hover:text-primary">
+            <Phone className="size-4 text-primary" aria-hidden="true" />
+            {brand.contact.phone}
+          </a>
         </div>
-      </div>
-
-      {/* Overlay (Click to close sidebar) */}
-      <div
-        className={`fixed inset-0 bg-black/80 backdrop-blur-sm z-30 transition-opacity duration-300 ${
-          isSidebarOpen
-            ? "opacity-100 cursor-pointer"
-            : "opacity-0 pointer-events-none"
-        }`}
-        onClick={() => setIsSidebarOpen(false)}
-      ></div>
-    </>
+      </SheetContent>
+    </Sheet>
   );
 };
 

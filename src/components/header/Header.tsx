@@ -1,26 +1,22 @@
 "use client"; // Ensure this runs in a client component
 
 import React, { useState, useEffect } from "react";
-import { Menu } from "lucide-react"; // Removed X, as it's now in MobileMenu
 import { ModeToggle } from "./ModeToggle";
 import Image from "next/image";
 import MobileMenu from "./MobileMenu"; // Import the MobileMenu component
 import { useTheme } from "next-themes";
 import { TransitionLink } from "@/lib/TransitionLink";
 import Link from "next/link";
-import useCurrencyStore from "@/store/useCurrencyStore"; // Assuming Zustand store is already set up
-import CustomDropdown from "./CustomDropdown";
+import CurrencySelect from "./CurrencySelect";
+import { NAV_LINKS } from "@/constants/navigation";
 import CartButton from "./CartButton";
 import { brand, telHref } from "@/constants/brand";
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false); // To track if the component has mounted
   const { theme } = useTheme(); // Get the current theme
 
-  const { currency, setCurrency } = useCurrencyStore(); // Zustand currency state
  
   useEffect(() => {
     // Once mounted, set mounted state to true
@@ -38,12 +34,6 @@ const Header: React.FC = () => {
   if (!mounted) {
     return null;
   }
-
-  // Custom Dropdown for Currency Selection
-  const handleCurrencyChange = (value: string) => {
-    setCurrency(value); // Update global currency state via Zustand
-    setIsOpen(false); // Close dropdown after selection
-  };
 
   return (
     <>
@@ -82,12 +72,11 @@ const Header: React.FC = () => {
 
           {/* Desktop Navigation - Hidden on small screens */}
           <nav className="hidden xl:flex space-x-8 font-medium xl:text-lg 2xl:text-xl">
-            <TransitionLink href="/">HOME</TransitionLink>
-            <TransitionLink href="/universal-products">
-              UNIVERSAL PRODUCTS
-            </TransitionLink>
-            <TransitionLink href="/about">ABOUT US</TransitionLink>
-            <TransitionLink href="/contact-us">CONTACT US</TransitionLink>
+            {NAV_LINKS.map((link) => (
+              <TransitionLink key={link.href} href={link.href}>
+                {link.label}
+              </TransitionLink>
+            ))}
           </nav>
 
           {/* Right Side (Cart, Currency, Theme, Phone) - Hidden on small screens */}
@@ -95,12 +84,7 @@ const Header: React.FC = () => {
             <TransitionLink href="/my-cart">
               <CartButton />
             </TransitionLink>
-            <CustomDropdown
-              handleCurrencyChange={handleCurrencyChange}
-              currency={currency}
-              setIsOpen={setIsOpen}
-              isOpen={isOpen}
-            />
+            <CurrencySelect />
             <ModeToggle />
             <Link href={telHref}>
               <span className="pl-4 text-gray-900 dark:text-whiteOne font-medium">
@@ -109,25 +93,10 @@ const Header: React.FC = () => {
             </Link>
           </div>
 
-          {/* Mobile Menu Button (Visible on <xl screens) */}
-          <button
-            onClick={() => setIsSidebarOpen(true)}
-            className="xl:hidden text-black dark:text-white hover:text-primary dark:hover:text-primaryhover transition"
-          >
-            <Menu className="h-8 w-8" />
-          </button>
+          <MobileMenu />
         </div>
       </header>
 
-      {/* MobileMenu Component */}
-      <MobileMenu
-        handleCurrencyChange={handleCurrencyChange}
-        currency={currency}
-        setIsOpen={setIsOpen}
-        isOpen={isOpen}
-        isSidebarOpen={isSidebarOpen}
-        setIsSidebarOpen={setIsSidebarOpen}
-      />
     </>
   );
 };

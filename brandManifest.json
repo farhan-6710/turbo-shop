@@ -47,7 +47,12 @@
   "logo": {
     "icon": "/brand/logo-icon.png",
     "dark": "/brand/logo-dark.png",
-    "light": "/brand/logo-light.png"
+    "light": "/brand/logo-light.png",
+    "favicon": {
+      "light": "/brand/favicon-light.png",
+      "dark": "/brand/favicon-dark.png"
+    },
+    "appleTouch": "/brand/apple-icon.png"
   },
   "contact": {
     "phone": "403-993-6742",

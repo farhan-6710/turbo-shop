@@ -1,6 +1,8 @@
 import { Alegreya, Barlow, Merriweather } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/extras/ThemeProvider";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { rootMetadata, rootViewport, storeJsonLd } from "@/lib/seo";
 
 /** UI labels (nav, buttons, prices): Barlow, drawn from highway signage. */
@@ -46,7 +48,8 @@ export default function RootLayout({
           defaultTheme="dark"
           disableTransitionOnChange
         >
-          {children}
+          <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+          <Toaster position="bottom-right" closeButton />
         </ThemeProvider>
       </body>
     </html>

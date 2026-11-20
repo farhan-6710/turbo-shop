@@ -1,91 +1,80 @@
-import React from "react";
+"use client";
 
-const FormComponent = () => {
-  return (
-    <>
-      <form className="flex flex-col gap-4 px-4">
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="flex flex-col sm:w-1/2">
-            <label htmlFor="fullName" className="mb-1 text-xl font-semibold">
-              Full Name <span className="text-primary">*</span>
-            </label>
-            <input
-              type="text"
-              id="fullName"
-              placeholder="Enter your full name"
-              className="border-b text-lg border-gray-300 dark:border-stone-700/50 bg-transparent p-2 pl-0 text-blackOne dark:text-whiteTwo no-focus-ring no-focus-ring"
-            />
-          </div>
+import { Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-          <div className="flex flex-col sm:w-1/2">
-            <label htmlFor="email" className="mb-1 text-xl font-semibold">
-              Email Address <span className="text-primary">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              placeholder="Enter your email address"
-              className="border-b text-lg border-gray-300 dark:border-stone-700/50 bg-transparent p-2 pl-0 text-blackOne dark:text-whiteTwo no-focus-ring"
-            />
-          </div>
-        </div>
+const PRODUCT_INTERESTS = [
+  "Turbochargers",
+  "Turbo Parts",
+  "Custom Turbo Solution",
+  "Turbo Repair with Shipping",
+  "Others",
+] as const;
 
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="flex flex-col sm:w-1/2">
-            <label htmlFor="phone" className="mb-1 text-xl font-semibold">
-              Phone Number <span className="text-primary">*</span>
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              placeholder="Enter your phone number"
-              className="border-b text-lg border-gray-300 dark:border-stone-700/50 bg-transparent p-2 pl-0 text-blackOne dark:text-whiteTwo no-focus-ring"
-            />
-          </div>
+const FIELDS = [
+  { id: "fullName", label: "Full name", type: "text", autoComplete: "name", placeholder: "Your name" },
+  { id: "email", label: "Email address", type: "email", autoComplete: "email", placeholder: "you@example.com" },
+  { id: "phone", label: "Phone number", type: "tel", autoComplete: "tel", placeholder: "Best number to reach you" },
+] as const;
 
-          <div className="flex flex-col sm:w-1/2">
-            <label htmlFor="product" className="mb-1 text-xl font-semibold">
-              Product of Interest <span className="text-primary">*</span>
-            </label>
-            <select
-              id="product"
-              className="border-b text-lg border-gray-300 dark:border-stone-700/50 bg-transparent p-2 pl-0 text-blackOne dark:text-whiteTwo no-focus-ring"
-            >
-              <option className="dark:bg-blackOne">Select a product</option>
-              <option className="dark:bg-blackOne">Turbochargers</option>
-              <option className="dark:bg-blackOne">Turbo Parts</option>
-              <option className="dark:bg-blackOne">
-                Custom Turbo Solution
-              </option>
-              <option className="dark:bg-blackOne">
-                Turbo Repair with Shipping
-              </option>
-              <option className="dark:bg-blackOne">Others</option>
-            </select>
-          </div>
-        </div>
+const FIELD = "h-12 rounded-xl bg-background font-sans text-base";
+const LABEL = "font-sans text-sm font-semibold uppercase tracking-wider text-muted-foreground";
 
-        <div className="flex flex-col w-full">
-          <label htmlFor="details" className="mb-1 text-xl font-semibold">
-            Details or Inquiry <span className="text-primary">*</span>
-          </label>
-          <textarea
-            id="details"
-            rows={4}
-            placeholder="Provide details about your inquiry or order"
-            className="border-b text-lg border-gray-300 dark:border-stone-700/50 bg-transparent p-2 pl-0 text-blackOne dark:text-whiteTwo no-focus-ring"
-          />
-        </div>
+const Required = () => <span className="text-primary">*</span>;
 
-        <button
-          type="submit"
-          className="btn-primary bg-primary text-whiteOne py-4 px-12 hover:bg-opacity-90 w-fit text-xl font-semibold"
-        >
-          SUBMIT FORM
-        </button>
-      </form>
-    </>
-  );
-};
+/** Quote / enquiry form. It has no submit handler yet (see TASKS). */
+const FormComponent = () => (
+  <form className="grid gap-5 sm:grid-cols-2">
+    {FIELDS.map((field) => (
+      <div key={field.id} className="space-y-2">
+        <Label htmlFor={field.id} className={LABEL}>
+          {field.label} <Required />
+        </Label>
+        <Input id={field.id} name={field.id} type={field.type} autoComplete={field.autoComplete} placeholder={field.placeholder} required className={FIELD} />
+      </div>
+    ))}
+
+    <div className="space-y-2">
+      <Label htmlFor="product" className={LABEL}>
+        Product of interest <Required />
+      </Label>
+      <Select name="product">
+        <SelectTrigger id="product" className={FIELD}>
+          <SelectValue placeholder="Select a product" />
+        </SelectTrigger>
+        <SelectContent>
+          {PRODUCT_INTERESTS.map((interest) => (
+            <SelectItem key={interest} value={interest}>
+              {interest}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+
+    <div className="space-y-2 sm:col-span-2">
+      <Label htmlFor="details" className={LABEL}>
+        Details or enquiry <Required />
+      </Label>
+      <Textarea
+        id="details"
+        name="details"
+        rows={5}
+        required
+        placeholder="Vehicle, engine code or OEM part number, and what you need"
+        className="rounded-xl bg-background font-sans text-base"
+      />
+    </div>
+
+    <Button type="submit" size="lg" className="h-12 gap-2 font-sans text-base sm:col-span-2 sm:w-fit sm:px-10">
+      <Send aria-hidden="true" />
+      Send enquiry
+    </Button>
+  </form>
+);
 
 export default FormComponent;

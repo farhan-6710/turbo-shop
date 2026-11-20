@@ -1,55 +1,110 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import PopularProductsCarousel from "./PopularProductsCarousel";
+import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import PopularProductsNavigation from "./PopularProductsNavigation";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import ProductCard from "@/components/product/ProductCard";
+import { PopularProductsData } from "@/data/products-data/PopularProducts";
+import { TransitionLink } from "@/lib/TransitionLink";
 
+const AUTOPLAY_MS = 4000;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+const pad = (value: number) => String(value).padStart(2, "0");
+
+/** Home carousel of universal parts, using the shared product card. */
 const PopularProductsSection = () => {
-  // Mount state to track if the component is mounted
-  const [isMounted, setIsMounted] = useState(false);
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    align: "start",
-    skipSnaps: false,
-    dragFree: false,
-  });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
+  const [selected, setSelected] = useState(0);
+  const [snapCount, setSnapCount] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
-  // Autoplay functionality
   useEffect(() => {
     if (!emblaApi) return;
-    const autoplay = setInterval(() => emblaApi.scrollNext(), 3000);
-    return () => clearInterval(autoplay);
+    const sync = () => {
+      setSelected(emblaApi.selectedScrollSnap());
+      setSnapCount(emblaApi.scrollSnapList().length);
+    };
+    sync();
+    emblaApi.on("select", sync).on("reInit", sync);
+    return () => {
+      emblaApi.off("select", sync).off("reInit", sync);
+    };
   }, [emblaApi]);
 
   useEffect(() => {
-    // Set isMounted to true once the component is mounted
-    setIsMounted(true);
-  }, []);
+    if (!emblaApi || paused || window.matchMedia(REDUCED_MOTION).matches) return;
+    const timer = setInterval(() => emblaApi.scrollNext(), AUTOPLAY_MS);
+    return () => clearInterval(timer);
+  }, [emblaApi, paused]);
 
-  // Render nothing or a fallback (like a loader) before mounting
-  if (!isMounted) {
-    return null; // Or you can return a loader like <div>Loading...</div>
-  }
+  const progress = snapCount > 0 ? ((selected + 1) / snapCount) * 100 : 0;
 
   return (
-    <section className="bg-whiteTwo dark:bg-blackTwo mx-auto py-10 sm:py-16 pt-12 px-4 border-t border-gray-200 dark:border-stone-800">
-      <div className="container mx-auto flex justify-between items-center px-2">
-        <h2 className="text-blackTwo dark:text-white text-4xl uppercase font-bold">
-          Popular Products
-        </h2>
-        <div className="hidden sm:flex">
-          <PopularProductsNavigation  scrollPrev={scrollPrev} scrollNext={scrollNext} />
+    <section className="relative overflow-hidden border-t bg-whiteTwo py-16 dark:bg-blackTwo sm:py-20">
+      <div className="absolute -left-32 top-10 size-80 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+
+      <div className="container relative mx-auto space-y-10 px-4">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              <span className="h-px w-8 bg-primary" aria-hidden="true" />
+              Universal parts
+            </p>
+            <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">
+              Popular <span className="text-glow">turbo parts</span>
+            </h2>
+            <p className="text-muted-foreground">Wheels, housings, bearings and kits that fit across makes, ready to order.</p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="font-display text-2xl font-bold tabular-nums">
+              {pad(selected + 1)}
+              <span className="text-muted-foreground"> / {pad(snapCount)}</span>
+            </span>
+            <div className="flex gap-2">
+              <Button variant="outline" size="icon" onClick={scrollPrev} aria-label="Previous products" className="size-11 rounded-full">
+                <ChevronLeft aria-hidden="true" />
+              </Button>
+              <Button size="icon" onClick={scrollNext} aria-label="Next products" className="size-11 rounded-full">
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
         </div>
-      </div>
-      <div>
-        <PopularProductsCarousel emblaRef={emblaRef} />
-      </div>
-      <div className="flex sm:hidden justify-center items-center pt-6">
-        <PopularProductsNavigation scrollPrev={scrollPrev} scrollNext={scrollNext} />
+
+        <div
+          className="-mx-3 overflow-hidden px-0 py-2"
+          ref={emblaRef}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
+          <ul className="flex">
+            {PopularProductsData.map((product) => (
+              <li key={product.id} className="flex min-w-0 flex-none basis-full px-3 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                <div className="w-full [&>article]:h-full">
+                  <ProductCard product={product} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="h-1 min-w-[12rem] flex-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
+            <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress}%` }} />
+          </div>
+          <TransitionLink href="/universal-products" className="inline-flex items-center gap-2 font-sans font-semibold">
+            Browse all universal products
+            <ArrowRight className="size-4 text-primary" aria-hidden="true" />
+          </TransitionLink>
+        </div>
       </div>
     </section>
   );

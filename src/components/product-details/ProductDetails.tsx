@@ -1,8 +1,6 @@
 import { Product } from "@/lib/productTypes";
 import SpecialCarousel from "./SpecialCarousel";
-import useCurrencyStore from "@/store/useCurrencyStore";
-import LeftPricingSection from "../products-listing/LeftPricingSection";
-import RightPricingSection from "../products-listing/RightPricingSection";
+import PartOptions from "@/components/product/PartOptions";
 
 interface ProductDetailsProps {
   product: Product;
@@ -10,9 +8,6 @@ interface ProductDetailsProps {
 }
 
 const ProductDetails: React.FC<ProductDetailsProps> = ({ product, images }) => {
-  const { currency } = useCurrencyStore();
-  const prices = product.prices[currency.toLowerCase() as "usd" | "cad"];
-
   return (
     <div className="bg-white dark:bg-blackOne text-blackOne dark:text-white">
       <div className="container mx-auto py-10 2xl:py-20 flex flex-col xl:flex-row gap-8 items-center justify-center pl-4">
@@ -39,10 +34,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({ product, images }) => {
               <p>Year: <span className="font-semibold">{product.year}</span></p>
             </div>
 
-            <div className="flex flex-col xl:flex-row xl:w-full gap-2 xl:gap-4 mt-6">
-              <LeftPricingSection prices={prices} product={product} />
-              <RightPricingSection prices={prices} product={product} />
-            </div>
+            <PartOptions product={product} className="mt-6" />
           </div>
         </div>
       </div>

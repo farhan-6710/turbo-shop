@@ -8,6 +8,8 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 - **Images** live in the `public/` subfolder of the section that shows them (`brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/`). Reference them through `@/constants/images` (`IMAGES`) in components; product data files may hold `/products/...` paths directly.
 - **Colours** only from the Tailwind tokens in `tailwind.config.ts` (`primary`, `blackOne`, `whiteOne`, …). No new hex values in components.
 - **No backend.** No database, auth, env vars or new API routes unless asked. The only env read is Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` in `lib/seo.ts`.
+- **Interactive UI is shadcn/ui** (`components/ui/`): `Dialog`, `AlertDialog`, `Sheet`, `Select`, `DropdownMenu`, `Popover`, `Command`, `Checkbox`, `ToggleGroup`, `Tooltip`, Sonner toasts. Add missing ones with `npx shadcn@2.3.0 add <name>` (the project is on Tailwind 3; answer the React 19 prompt with `--force`). No hand-rolled modals, dropdowns or popups.
+- **Product data and prices** go through `@/data/vehicleMakes` and `@/lib/pricing`; don't parse price strings in components.
 - **SEO** lives in `brand.seo` and `src/lib/seo.ts`. Pages are client components, so they cannot export `metadata`; give a page its own title by moving its client code into a component and exporting `metadata` from a server `page.tsx`.
 - **Never commit** secrets or `.env*` files.
 

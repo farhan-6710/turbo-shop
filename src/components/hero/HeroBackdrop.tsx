@@ -13,9 +13,12 @@ const GAUGE_FILL = 0.82;
 const TICK_COUNT = 41;
 const MAJOR_TICK_EVERY = 5;
 
+/** Rounded so server and client render identical attributes (avoids hydration mismatches). */
+const round = (value: number) => Math.round(value * 100) / 100;
+
 const toPoint = (radius: number, deg: number) => {
   const rad = (deg * Math.PI) / 180;
-  return { x: CENTER + radius * Math.cos(rad), y: CENTER + radius * Math.sin(rad) };
+  return { x: round(CENTER + radius * Math.cos(rad)), y: round(CENTER + radius * Math.sin(rad)) };
 };
 
 /** One curved compressor blade from the hub out to the rim. */

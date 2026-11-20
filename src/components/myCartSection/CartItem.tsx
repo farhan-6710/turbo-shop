@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { FaTrashAlt } from "react-icons/fa";
 import { Product } from "@/lib/productTypes";
 import useCartStore from "@/store/useCartStore"; // Import the cart store
-import NotificationPopup from "@/components/extras/NotificationPopup"; // Import the NotificationPopup component
+import ConfirmRemoveDialog from "./ConfirmRemoveDialog";
 import QuantityManagement from "./QuantityManegement"; // Import the QuantityManagement child component
 import Link from "next/link";
 import { IMAGES } from "@/constants/images";
@@ -23,10 +22,6 @@ const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
   const { product } = cartItem;
   const { removeFromCart, getProductQuantity } = useCartStore(); // Use the store for remove and getQuantity functionality
 
-  const [notification, setNotification] = useState<{
-    message: string;
-    visible: boolean;
-  }>({ message: "", visible: false });
 
   let partNumber = "";
   let currentPrice = "";
@@ -47,25 +42,6 @@ const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
     currentPrice = prices.rightCurrent;
     originalPrice = prices.rightOriginal;
   }
-
-  // Show the notification asking for removal confirmation
-  const showNotification = () => {
-    setNotification({
-      message: `Are you sure you want to remove '${product.modelName}' from the cart?`,
-      visible: true,
-    });
-  };
-
-  // Handle item removal after confirmation
-  const handleConfirmRemove = () => {
-    removeFromCart(product, cartItem.part);
-    setNotification({ message: "", visible: false }); // Hide notification
-  };
-
-  // Handle cancellation of removal
-  const handleCancelRemove = () => {
-    setNotification({ message: "", visible: false }); // Hide notification
-  };
 
   // Get quantity of product in cart
   const quantity = getProductQuantity(product, cartItem.part);
@@ -126,20 +102,7 @@ const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
             part={cartItem.part}
             quantity={quantity}
           />
-          <button
-            className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 mt-5 xs:mt-0"
-            onClick={showNotification} // Show the confirmation notification on click
-          >
-            <FaTrashAlt />
-          </button>
-          {notification.visible && (
-            <NotificationPopup
-              message={notification.message}
-              onClose={() => setNotification({ message: "", visible: false })}
-              handleConfirmRemove={handleConfirmRemove}
-              handleCancelRemove={handleCancelRemove}
-            />
-          )}
+          <ConfirmRemoveDialog itemName={product.modelName} onConfirm={() => removeFromCart(product, cartItem.part)} />
         </div>
       </div>
     </>

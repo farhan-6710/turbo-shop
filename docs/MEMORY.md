@@ -11,6 +11,14 @@ Short durable facts. Work left: [TASKS.md](./TASKS.md).
 - Hero trust figures, the badge ring text and the glowing heading word live in the manifest (`trust`, `badgeRing`, `taglineHighlight`). The figures are placeholders until the owner confirms them.
 - Share card is a static JPG in `public/brand/` declared in metadata, not the `opengraph-image` file convention: the dev server ignored a new `opengraph-image.alt.txt` until restart, and explicit metadata keeps alt, size and type deterministic. Keep it under ~300 KB for WhatsApp.
 - `siteUrl` prefers Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, so previews and canonicals use the real production domain without config; `brand.siteUrl` (`https://turboshop.ca`) is the local and non-Vercel fallback.
+- Favicons come from the logo mark, not a drawn monogram: a glowing "T" was tried and was hard to read at tab size. Light and dark variants switch with `prefers-color-scheme`. Once `metadata.icons` is set, Next drops file-convention icons (`app/apple-icon.png`), so every icon is declared in `lib/seo.ts`.
+- shadcn/ui is installed with CLI `shadcn@2.3.0` (Tailwind 3). The CLI asks about React 19 peer deps; pipe a newline to pick `--force`. It may pick bun because of `bun.lock`; move `bun.lock` aside while it runs to keep npm.
+- `colors.primary` in `tailwind.config.ts` is `{ DEFAULT, foreground }` for shadcn. `theme("colors.primary")` in CSS then fails silently and drops the whole rule (it hid `.text-glow` once); use `theme("colors.primary.DEFAULT")`.
+- `HeroBackdrop` rounds its SVG coordinates to 2 decimals: server and client `Math.cos` differ in the last digits and caused a hydration error once it rendered server-side in the make-page CTA.
+- `TransitionLink` now honours `className` (it used to drop it) and `useTransitionNavigate()` gives the same fade for programmatic navigation (make picker, toasts).
+- Make pages list only makes that have pages (`VEHICLE_MAKES`); the old picker linked to 8 makes with no page.
+- `body` sets `text-foreground`; before that, text without an explicit colour rendered black in dark mode.
+- The theme toggle sets the `dark`/`light` class itself before `setTheme`, inside `document.startViewTransition`, so the snapshot shows the new theme. During the transition the browser routes clicks to `<html>`, so a capturing `pointerdown` listener keeps the toggle clickable.
 - Dark is the default theme.
 - Cart and currency use hand-written `localStorage` writes, not zustand `persist`. Keys: `cart`, `currency`.
 - Delivery charge in the order summary: USD 5, CAD 8 (no exchange rate applied to prices).
