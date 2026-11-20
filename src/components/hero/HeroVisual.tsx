@@ -38,7 +38,7 @@ const HeroVisual = () => (
       </motion.div>
     </div>
 
-    <div className="absolute inset-x-0 -bottom-4 flex justify-center">
+    <div className="absolute inset-x-0 bottom-0 left-5">
       <motion.div
         initial={{ opacity: 0, scale: 0.6 }}
         animate={{ opacity: 1, scale: 1 }}
