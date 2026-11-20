@@ -38,7 +38,7 @@ Navigation → TransitionLink → body.page-transition (500 ms fade) → router.
 | `src/app/universal-products/`, `about/`, `contact-us/`, `my-cart/` | Other pages |
 | `src/app/api/tabsData/route.ts` | `GET` returns the universal products tabs |
 | `src/components/header/` | `HeaderTop`, `Header`, `MobileMenu`, `CartButton`, `CustomDropdown` (currency), `ModeToggle` |
-| `src/components/hero/` | `HeroSection`, `HeroVisual`, `HeroBackdrop`, `HeroSpinBadge`, `HeroTrustBadge` |
+| `src/components/hero/` | `HeroSection`, `HeroHeading`, `HeroVisual`, `HeroBackdrop`, `HeroSpinBadge`, `HeroTrustBadge` |
 | `src/components/popular-products/` | Home carousel |
 | `src/components/products-listing/` | Breadcrumb, search, filters, list, pricing |
 | `src/components/product-details/` | Detail page and `SpecialCarousel` (uses `extension/Carousel`) |

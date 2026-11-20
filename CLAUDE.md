@@ -26,7 +26,7 @@ This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs
 
 ## Brand
 
-Brand copy (name, domain, tagline, descriptions, services, hero trust figures, badge ring text, SEO title and description, logo paths, phone, email, social links) comes only from `brandManifest.json`. Code reads it through `@/constants/brand` (`brand`, `telHref`, `mailtoHref`). Never type the shop name, phone, email or a social URL into a component. Nothing is generated from the manifest: edit the JSON and rebuild. Colours stay in `tailwind.config.ts`; image paths in `src/constants/images.ts`.
+Brand copy (name, domain, tagline, descriptions, services, hero highlight word, trust figures, badge ring text, SEO title and description, logo paths, phone, email, social links) comes only from `brandManifest.json`. Code reads it through `@/constants/brand` (`brand`, `telHref`, `mailtoHref`). Never type the shop name, phone, email or a social URL into a component. Nothing is generated from the manifest: edit the JSON and rebuild. Colours stay in `tailwind.config.ts`; image paths in `src/constants/images.ts`.
 
 ## Conventions
 

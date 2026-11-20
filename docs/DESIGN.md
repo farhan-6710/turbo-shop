@@ -19,7 +19,7 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 
 All three load in `src/app/layout.tsx` with `next/font/google` (`display: swap`). `globals.css` `@layer base` applies `font-display` to `h1`–`h4` and `font-serif` to `p`, so no class is needed for either.
 
-Hero `h1`: title case, extra-bold, 48px → 60px (`sm`) → 72px (`xl`) → 96px (`2xl`), line-height 1.05. Hero description: Merriweather Light, 16 → 18px, relaxed leading.
+Hero `h1` (`HeroHeading`): title case, extra-bold, with every word matching `brand.taglineHighlight` ("Turbo") in `.text-glow` — `primary` text with a soft three-layer `ember`/`primary` text-shadow (8 / 20 / 38px, 45–16% opacity) that pulses every 3.2s (off under reduced motion). The rest of the heading carries `.text-soft-glow`: a 14px halo of its own colour at 16%, so white text glows faintly on dark and dark text gets a soft shadow on light. Both live in `globals.css` `@layer utilities`. Sizes 48px → 60px (`sm`) → 72px (`xl`) → 96px (`2xl`), line-height 1.05. Hero description: Merriweather Light, 16 → 18px, relaxed leading.
 
 ## Colour
 
@@ -55,7 +55,7 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 ## Motion
 
 - Page transitions: `TransitionLink` adds `.page-transition` to `<body>` (opacity 0, `translateY(40px)`, 12px blur) for 500 ms, then navigates; `usePreLoaderAnimation` plays it in reverse on arrival.
-- Hero: heading letters rise one by one (0.02s stagger after 0.75s), description un-blurs, trust badge rises, service lines slide in from the right, turbo swings from 15° to 45° and then floats, gauge sweeps up over 2.2s, spin badge pops in.
+- Hero: heading letters (`inline-block`, so the rise actually moves them) rise one by one (0.02s stagger after 0.75s), description un-blurs, trust badge rises, service lines slide in from the right, turbo swings from 15° to 45° and then floats, gauge sweeps up over 2.2s, spin badge pops in.
 - Spins are named Tailwind animations (`animate-spin-wheel` 24s, `animate-spin-orbit` 60s reverse, `animate-spin-badge` 18s, `animate-spin-fan` 3s); all carry `motion-reduce:animate-none`. Dynamic `animate-[…]` strings built at runtime do not work with Tailwind JIT.
 - Universal products tabs and popular products carousel animate with framer-motion and Embla.
 - `.btn_hotline` ("Select vehicle make") floats up and down (2s loop).

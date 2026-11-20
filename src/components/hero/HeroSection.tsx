@@ -5,30 +5,12 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { brand } from "@/constants/brand";
 import { IMAGES } from "@/constants/images";
+import HeroHeading from "./HeroHeading";
 import HeroTrustBadge from "./HeroTrustBadge";
 import HeroVisual from "./HeroVisual";
 
-const HEADING_DELAY = 0.75;
-const LETTER_STAGGER = 0.02;
 const SERVICE_DELAY = 1.7;
 const SERVICE_STAGGER = 0.2;
-
-/** Splits text into per-letter spans that rise in one after another. */
-const splitText = (text: string) =>
-  text.split("").map((char, index) => (
-    <motion.span
-      key={index}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        transition: { delay: HEADING_DELAY + index * LETTER_STAGGER },
-      }}
-      viewport={{ once: true }}
-    >
-      {char}
-    </motion.span>
-  ));
 
 const HeroSection = () => {
   const [mounted, setMounted] = useState(false);
@@ -55,9 +37,7 @@ const HeroSection = () => {
       <div className="relative z-10 w-full max-w-7xl 2xl:max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-10 items-center gap-10 lg:gap-12">
         <div className="lg:col-span-6 flex flex-col gap-8 lg:gap-10">
           <div>
-            <h1 className="text-5xl sm:text-6xl xl:text-7xl 2xl:text-8xl font-extrabold leading-[1.05]">
-              {splitText(brand.tagline)}
-            </h1>
+            <HeroHeading />
 
             <motion.p
               className="text-base md:text-lg font-light leading-relaxed text-stone-700 dark:text-gray-300 mt-6 max-w-2xl"

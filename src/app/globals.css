@@ -15,6 +15,44 @@
   }
 }
 
+@layer utilities {
+  /* Subtle halo in the text's own colour (rest of the hero heading). */
+  .text-soft-glow {
+    text-shadow: 0 0 14px color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  /* Glowing accent word (hero heading highlight). Pulses unless reduced motion is on. */
+  .text-glow {
+    --glow-peak:
+      0 0 8px color-mix(in srgb, theme("colors.ember") 45%, transparent),
+      0 0 20px color-mix(in srgb, theme("colors.primary") 30%, transparent),
+      0 0 38px color-mix(in srgb, theme("colors.primary") 16%, transparent);
+    --glow-low:
+      0 0 5px color-mix(in srgb, theme("colors.ember") 30%, transparent),
+      0 0 12px color-mix(in srgb, theme("colors.primary") 18%, transparent),
+      0 0 24px color-mix(in srgb, theme("colors.primary") 8%, transparent);
+    @apply text-primary;
+    text-shadow: var(--glow-peak);
+    animation: text-glow-pulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes text-glow-pulse {
+    0%,
+    100% {
+      text-shadow: var(--glow-peak);
+    }
+    50% {
+      text-shadow: var(--glow-low);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-glow {
+      animation: none;
+    }
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

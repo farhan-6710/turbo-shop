@@ -19,7 +19,7 @@
 - [x] Footer "Contact us" link fixed (`/contact` → `/contact-us`)
 - [x] Docs folder, `CLAUDE.md`, README
 - [x] Fonts: Alegreya headings, Merriweather paragraphs, Barlow UI labels (replaced Chakra Petch)
-- [x] Hero visuals: larger turbo tilted 45° and floating, animated compressor-wheel + boost-gauge backdrop, spinning text badge, client and rating trust badge
+- [x] Hero visuals: larger turbo tilted 45° and floating, animated compressor-wheel + boost-gauge backdrop, spinning text badge, client and rating trust badge, glowing "Turbo" in the heading
 
 ## Needs the owner
 
