@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import { useMounted } from "@/hooks/useMounted";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -14,12 +15,10 @@ const isInside = (rect: DOMRect, x: number, y: number): boolean =>
 /** Light/dark switch. The new theme grows as a circle from the button (see `theme-reveal` in globals.css). */
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [animating, setAnimating] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const transitionRef = useRef<ViewTransition | null>(null);
-
-  useEffect(() => setMounted(true), []);
 
   // Applies the class now as well as through next-themes, so the view transition captures the new theme.
   const applyTheme = (dark: boolean) => {

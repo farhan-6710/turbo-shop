@@ -38,7 +38,7 @@ const ActiveFilters = ({ filters, total }: ActiveFiltersProps) => {
         <button
           key={chip.key}
           onClick={chip.onRemove}
-          className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-accent px-3 py-1 text-accent-foreground transition hover:border-primary"
+          className="inline-flex items-center gap-1.5 rounded-full border bg-muted px-3 py-1 text-foreground transition hover:border-foreground/30"
           aria-label={`Remove filter ${chip.label}`}
         >
           {chip.label}

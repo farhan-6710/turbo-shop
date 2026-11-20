@@ -10,7 +10,11 @@ interface CartState {
   increaseQuantity: (product: Product, part: "left" | "right") => void;
   decreaseQuantity: (product: Product, part: "left" | "right") => void;
   getProductQuantity: (product: Product, part: "left" | "right") => number;
+  /** Replaces the whole cart, e.g. with the signed-in user's saved cart. */
+  replaceCart: (cart: CartLine[]) => void;
 }
+
+export type CartLine = { product: Product; part: "left" | "right"; quantity: number };
 
 // Helper function to persist the cart in localStorage
 const persistCartInLocalStorage = (
@@ -29,6 +33,10 @@ const useCartStore = create<CartState>((set, get) => {
 
   return {
     cart: initialCart,
+    replaceCart: (cart: CartLine[]) => {
+      persistCartInLocalStorage(cart);
+      set({ cart });
+    },
     addToCart: (product: Product, part: "left" | "right") =>
       set((state) => {
         const updatedCart = [

@@ -1,5 +1,5 @@
 import React from "react";
-import useCartStore from "@/store/useCartStore"; // Import the cart store
+import { useCartActions } from "@/hooks/useCartActions";
 import { Product } from "@/lib/productTypes"; // Import the Product type
 
 interface QuantityManagementProps {
@@ -9,16 +9,12 @@ interface QuantityManagementProps {
 }
 
 const QuantityManagement: React.FC<QuantityManagementProps> = ({ product, part, quantity }) => {
-  const { increaseQuantity, decreaseQuantity } = useCartStore(); // Use store methods
+  const { increase, decrease } = useCartActions();
 
-  const handleIncrease = () => {
-    increaseQuantity(product, part); // Increase quantity
-  };
+  const handleIncrease = () => void increase(product, part, quantity);
 
   const handleDecrease = () => {
-    if (quantity > 1) {
-      decreaseQuantity(product, part); // Decrease quantity if greater than 1
-    }
+    if (quantity > 1) void decrease(product, part, quantity);
   };
 
   return (

@@ -46,13 +46,12 @@ const PopularProductsSection = () => {
 
   return (
     <section className="relative overflow-hidden border-t bg-whiteTwo py-16 dark:bg-blackTwo sm:py-20">
-      <div className="absolute -left-32 top-10 size-80 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
 
       <div className="container relative mx-auto space-y-10 px-4">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-              <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
+              <span className="h-px w-8 bg-primary dark:bg-stone-600" aria-hidden="true" />
               Universal parts
             </p>
             <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const ScrollToTop: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -24,19 +25,16 @@ const ScrollToTop: React.FC = () => {
   };
 
   return (
-    <button
+    <Button
       onClick={scrollToTop}
-      className={`fixed bottom-10 right-4 z-10 md:bottom-8 md:right-8 p-2 md:p-3 rounded-full bg-primary
-        text-white shadow-lg transition-opacity duration-300 ease-in-out ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-      aria-label="Scroll to Top"
+      size="icon"
+      className={`fixed bottom-10 right-4 z-10 size-12 rounded-full md:bottom-8 md:right-8 ${
+        isVisible ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
+      aria-label="Scroll to top"
     >
-      <ArrowUp
-        strokeWidth={2.6}
-        className="sm:text-2xl md:text-3xl lg:text-4xl"
-      />
-    </button>
+      <ArrowUp strokeWidth={2.6} className="!size-5" />
+    </Button>
   );
 };
 

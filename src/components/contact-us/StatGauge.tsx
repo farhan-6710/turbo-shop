@@ -20,7 +20,7 @@ const StatGauge = ({ label, percentage }: StatGaugeProps) => {
     <figure className="flex items-center gap-4">
       <div className="relative size-24 shrink-0">
         <svg viewBox="0 0 100 100" className="size-full rotate-[135deg]" aria-hidden="true">
-          <circle cx="50" cy="50" r={RADIUS} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-stone-700" strokeDasharray={`${track} ${CIRCUMFERENCE}`} />
+          <circle cx="50" cy="50" r={RADIUS} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-stone-200 dark:stroke-stone-700" strokeDasharray={`${track} ${CIRCUMFERENCE}`} />
           <motion.circle
             cx="50"
             cy="50"
@@ -37,7 +37,7 @@ const StatGauge = ({ label, percentage }: StatGaugeProps) => {
         </svg>
         <span className="absolute inset-0 grid place-items-center font-display text-2xl font-extrabold">{percentage}%</span>
       </div>
-      <figcaption className="font-sans text-sm font-semibold uppercase tracking-wider text-stone-300">{label}</figcaption>
+      <figcaption className="font-sans text-sm font-semibold uppercase tracking-wider text-muted-foreground">{label}</figcaption>
     </figure>
   );
 };

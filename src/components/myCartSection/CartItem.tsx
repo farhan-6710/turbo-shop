@@ -2,7 +2,9 @@ import React from "react";
 import Image from "next/image";
 import { Product } from "@/lib/productTypes";
 import useCartStore from "@/store/useCartStore"; // Import the cart store
-import ConfirmRemoveDialog from "./ConfirmRemoveDialog";
+import { Trash2 } from "lucide-react";
+import ConfirmationModal from "@/components/shared/ConfirmationModal";
+import { useCartActions } from "@/hooks/useCartActions";
 import QuantityManagement from "./QuantityManegement"; // Import the QuantityManagement child component
 import Link from "next/link";
 import { IMAGES } from "@/constants/images";
@@ -20,7 +22,8 @@ interface CartItemProps {
 
 const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
   const { product } = cartItem;
-  const { removeFromCart, getProductQuantity } = useCartStore(); // Use the store for remove and getQuantity functionality
+  const { getProductQuantity } = useCartStore();
+  const { remove } = useCartActions();
 
 
   let partNumber = "";
@@ -102,7 +105,20 @@ const CartItem: React.FC<CartItemProps> = ({ cartItem, prices, sideLabel }) => {
             part={cartItem.part}
             quantity={quantity}
           />
-          <ConfirmRemoveDialog itemName={product.modelName} onConfirm={() => removeFromCart(product, cartItem.part)} />
+          <ConfirmationModal
+            title="Remove this item?"
+            description={`${product.modelName} will be removed from your cart. You can add it again from the product page.`}
+            confirmLabel="Remove"
+            onConfirm={() => void remove(product, cartItem.part)}
+            trigger={
+              <button
+                className="mt-5 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 xs:mt-0"
+                aria-label={`Remove ${product.modelName} from cart`}
+              >
+                <Trash2 className="size-5" />
+              </button>
+            }
+          />
         </div>
       </div>
     </>

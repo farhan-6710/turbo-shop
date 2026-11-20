@@ -7,11 +7,14 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 - **Brand copy** only from `brandManifest.json`, read through `@/constants/brand`. Never type the shop name, domain, phone, email, social URLs or logo paths into a component. Use `brand.*`, `telHref`, `mailtoHref`.
 - **Images** live in the `public/` subfolder of the section that shows them (`brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/`). Reference them through `@/constants/images` (`IMAGES`) in components; product data files may hold `/products/...` paths directly.
 - **Colours** only from the Tailwind tokens in `tailwind.config.ts` (`primary`, `blackOne`, `whiteOne`, …). No new hex values in components.
-- **No backend.** No database, auth, env vars or new API routes unless asked. The only env read is Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` in `lib/seo.ts`.
+- **Backend shape.** Route handlers stay thin: get the user (`getUserId`), parse the body with a Zod DTO (`parseBody`), call one repository function, answer with `ok`/`fail`. Queries live in `src/server/*/…Repository.ts`, one function per query. Server modules import `server-only`. Env comes only from `src/server/env.ts` (validated).
+- **Sensitive actions** (delete, remove, anything not undoable) open `ConfirmationModal` (shadcn `AlertDialog`: Cancel + Delete) first.
+- **Every create, update or delete** shows a toast through `useToast({ title, description, type })` with `type` `pending` → `success` / `failure`, naming the product.
+- **Migrations** only through Drizzle (`npm run db:generate`, `npm run db:migrate`). Never create or alter `neon_auth.*`; Neon Auth owns it.
 - **Interactive UI is shadcn/ui** (`components/ui/`): `Dialog`, `AlertDialog`, `Sheet`, `Select`, `DropdownMenu`, `Popover`, `Command`, `Checkbox`, `ToggleGroup`, `Tooltip`, Sonner toasts. Add missing ones with `npx shadcn@2.3.0 add <name>` (the project is on Tailwind 3; answer the React 19 prompt with `--force`). No hand-rolled modals, dropdowns or popups.
 - **Product data and prices** go through `@/data/vehicleMakes` and `@/lib/pricing`; don't parse price strings in components.
 - **SEO** lives in `brand.seo` and `src/lib/seo.ts`. Pages are client components, so they cannot export `metadata`; give a page its own title by moving its client code into a component and exporting `metadata` from a server `page.tsx`.
-- **Never commit** secrets or `.env*` files.
+- **Never commit** secrets or `.env*` files (`.env.example` is the template).
 
 ## Naming
 
@@ -47,5 +50,5 @@ Product: [PRD.md](./PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) �
 
 ## Working
 
-- Before finishing: `npm run lint`, `npx tsc --noEmit` and `npm run build` pass (stop `npm run dev` first). Check changed screens in light and dark, phone and desktop. Update [TASKS.md](./TASKS.md) and [MEMORY.md](./MEMORY.md) when work lands.
+- Before finishing: `npm run lint`, `npx tsc --noEmit` and `npm run build` pass. Check changed screens in light and dark, phone and desktop. Update [TASKS.md](./TASKS.md) and [MEMORY.md](./MEMORY.md) when work lands.
 - Create other markdown only when asked.

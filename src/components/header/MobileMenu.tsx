@@ -19,6 +19,7 @@ import { NAV_LINKS } from "@/constants/navigation";
 import { ModeToggle } from "./ModeToggle";
 import CartButton from "./CartButton";
 import CurrencySelect from "./CurrencySelect";
+import AccountMenu from "./AccountMenu";
 
 /** Slide-in navigation below `xl`, with cart, currency, theme and phone. */
 const MobileMenu = () => {
@@ -59,7 +60,10 @@ const MobileMenu = () => {
                 <span className="text-lg">My Cart</span>
               </TransitionLink>
             </span>
-            <ModeToggle />
+            <div className="flex items-center gap-2">
+              <ModeToggle />
+              <AccountMenu />
+            </div>
           </div>
           <CurrencySelect className="w-full" />
           <Separator />

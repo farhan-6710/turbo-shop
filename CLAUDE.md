@@ -1,6 +1,6 @@
 # Turbo Shop
 
-Storefront for a turbocharger rebuild and parts shop: home page, products per vehicle make, product details, universal products, cart, about and contact. One Next.js app (App Router). No database and no environment variables; product data is static TypeScript in `src/data/`, and the cart and currency are saved in `localStorage`.
+Storefront for a turbocharger rebuild and parts shop: home page, products per vehicle make, product details, universal products, cart, about and contact. One Next.js 16 app (App Router) with a backend: Neon Postgres (Drizzle) for carts and enquiries, Neon Auth for sign-up and sign-in. Product data stays static TypeScript in `src/data/`. Guests keep their cart in `localStorage`; signed-in users' carts live in the database.
 
 This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs/RULES.md](./docs/RULES.md) wins.
 
@@ -10,6 +10,7 @@ This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs
 @docs/DESIGN.md
 @docs/TASKS.md
 @docs/MEMORY.md
+@docs/DATABASE.md
 
 ## Key directories
 
@@ -21,6 +22,12 @@ This is the only `CLAUDE.md`. It loads the docs below. When docs conflict, [docs
 | `src/constants/` | `brand.ts` (reads the manifest), `images.ts` (static image paths), `navigation.ts` |
 | `src/data/` | Product data per make, `vehicleMakes.ts` (make registry), popular products, shared description |
 | `src/store/` | Zustand stores: cart, currency |
+| `src/app/api/` | Route handlers: `auth/[...path]` (Neon Auth), `cart`, `cart/merge`, `enquiries` |
+| `src/db/` | Drizzle `schema.ts`, `client.ts`; migrations in `drizzle/` |
+| `src/server/` | Server-only: `env.ts`, `http.ts`, repositories (`cart/`, `enquiries/`) |
+| `src/lib/auth/`, `src/lib/dto/` | Neon Auth server and client; Zod DTOs shared by API and browser |
+| `src/hooks/` | `useToast`, `useCartActions`, `useAuthForm`, `useEnquiryForm`, `useMounted` |
+| `src/components/auth/`, `shared/` | Auth page; `ConfirmationModal` |
 | `src/lib/` | `seo.ts` (metadata, JSON-LD), `pricing.ts` (price parsing, part offers), `TransitionLink`, `usePreLoaderAnimation`, `productTypes`, `cn()` |
 | `scripts/share-card/` | Share card and icon templates, `render.sh` |
 | `public/` | Images, one folder per section: `brand/`, `hero/`, `about/`, `products/`, `payments/`, `patterns/` |
@@ -39,7 +46,7 @@ Brand copy (name, domain, tagline, descriptions, services, hero highlight word, 
 
 ## Commands
 
-Package manager: npm (`package-lock.json`). Run from the repo root.
+Package manager: npm (`package-lock.json`). Run from the repo root. Env vars: see `.env.example` (`DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`).
 
 ```bash
 npm install
@@ -47,10 +54,12 @@ npm run dev
 npm run lint
 npx tsc --noEmit
 npm run build
+npm run db:generate  # SQL migration from src/db/schema.ts
+npm run db:migrate   # apply drizzle/ to DATABASE_URL
 npm run share-card   # re-render share card + favicons after tagline, phone, logo or hero image changes
 ```
 
-There is no test suite. Do not run `npm run build` while `npm run dev` is running: both write `.next/`.
+There is no test suite. Next 16 keeps dev output in `.next/dev`, so `npm run build` can run alongside `npm run dev`.
 
 ## Before you finish
 

@@ -8,19 +8,19 @@ import { useTheme } from "next-themes";
 import { TransitionLink } from "@/lib/TransitionLink";
 import Link from "next/link";
 import CurrencySelect from "./CurrencySelect";
+import AccountMenu from "./AccountMenu";
 import { NAV_LINKS } from "@/constants/navigation";
 import CartButton from "./CartButton";
 import { brand, telHref } from "@/constants/brand";
+import { useMounted } from "@/hooks/useMounted";
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false); // To track if the component has mounted
+  const mounted = useMounted();
   const { theme } = useTheme(); // Get the current theme
 
  
   useEffect(() => {
-    // Once mounted, set mounted state to true
-    setMounted(true);
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 0);
@@ -86,6 +86,7 @@ const Header: React.FC = () => {
             </TransitionLink>
             <CurrencySelect />
             <ModeToggle />
+            <AccountMenu />
             <Link href={telHref}>
               <span className="pl-4 text-gray-900 dark:text-whiteOne font-medium">
                 {brand.contact.phone}

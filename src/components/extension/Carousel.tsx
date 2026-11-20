@@ -165,11 +165,13 @@ const Carousel = forwardRef<
  
     useEffect(() => {
       if (!emblaMainApi) return;
-      onSelect();
+      const frame = requestAnimationFrame(onSelect); // initial sync, outside the effect body
       emblaMainApi.on("select", onSelect);
       emblaMainApi.on("reInit", onSelect);
       return () => {
+        cancelAnimationFrame(frame);
         emblaMainApi.off("select", onSelect);
+        emblaMainApi.off("reInit", onSelect);
       };
     }, [emblaMainApi, onSelect]);
  

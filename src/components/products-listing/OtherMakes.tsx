@@ -15,7 +15,7 @@ const OtherMakes = ({ currentSlug }: OtherMakesProps) => {
       <div className="container mx-auto space-y-8 px-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
-            <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">More makes</p>
+            <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">More makes</p>
             <h2 className="text-4xl font-extrabold">Shop another make</h2>
           </div>
           <p className="max-w-sm text-muted-foreground">Turbos and cartridges for {makes.length} more makes, each with its own catalogue.</p>

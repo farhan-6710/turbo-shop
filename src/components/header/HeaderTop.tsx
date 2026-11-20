@@ -1,18 +1,14 @@
 "use client";
 
 // src/components/HeaderTop.tsx
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { IoChatbubbleSharp } from "react-icons/io5";
 import { TransitionLink } from "@/lib/TransitionLink";
 import SocialLinks from "@/components/footer/SocialLinks";
+import { useMounted } from "@/hooks/useMounted";
 
 const HeaderTop: React.FC = () => {
-  const [mounted, setMounted] = useState(false); // To track if the component has mounted
-
-  // Run this effect once on mount to change the mounted state to true
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // Only render the component when it's mounted
   if (!mounted) {

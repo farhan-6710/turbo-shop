@@ -18,7 +18,7 @@ const ProductGrid = ({ products, onClearFilters }: ProductGridProps) => {
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed bg-card/60 px-6 py-16 text-center">
-        <span className="grid size-14 place-items-center rounded-full bg-accent text-primary">
+        <span className="grid size-14 place-items-center rounded-full bg-muted text-muted-foreground">
           <SearchX className="size-7" aria-hidden="true" />
         </span>
         <h3 className="text-2xl font-bold">No turbos match those filters</h3>

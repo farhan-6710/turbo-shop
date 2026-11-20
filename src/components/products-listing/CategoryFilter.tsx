@@ -28,7 +28,7 @@ interface CategoryFilterProps {
 const CategoryFilter = ({ options, selected, onToggle, onClear }: CategoryFilterProps) => (
   <Popover>
     <PopoverTrigger asChild>
-      <Button variant="outline" className="h-11 w-full gap-2 rounded-xl bg-background px-4 font-sans text-base sm:w-auto">
+      <Button variant="outline" className="h-11 w-full gap-2 rounded-xl px-4 font-sans text-base sm:w-auto">
         <SlidersHorizontal className="text-primary" aria-hidden="true" />
         Model
         {selected.length > 0 && (

@@ -1,8 +1,8 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { IMAGES } from "@/constants/images";
 import { telHref } from "@/constants/brand";
+import { Button } from "@/components/ui/button";
 
 const PaymentMethods: React.FC = () => {
   return (
@@ -22,7 +22,9 @@ const PaymentMethods: React.FC = () => {
           />
         </div>
       </div>
-      <Link className="" href={telHref}><p className="btn-primary px-10 py-4 bg-primary mt-4 text-center font-semibold text-white">CALL TO BUY NOW</p></Link>
+      <Button asChild size="lg" className="mt-4 h-12 w-full font-sans text-base font-semibold">
+        <a href={telHref}>CALL TO BUY NOW</a>
+      </Button>
     </div>
   );
 };

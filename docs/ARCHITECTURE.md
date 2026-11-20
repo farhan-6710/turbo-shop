@@ -1,10 +1,14 @@
 # Architecture — Turbo Shop
 
-One Next.js app (App Router). No database, no auth, no environment variables.
+One Next.js 16 app (App Router) with route handlers, Neon Postgres via Drizzle, and Neon Auth. Tables, DTOs and API: [DATABASE.md](./DATABASE.md).
 
 ```text
 Page (client component) → feature components → static data in src/data/ + brandManifest.json
-Cart / currency UI → Zustand store → localStorage ("cart", "currency")
+Cart UI → useCartActions → (signed in) /api/cart → cartRepository → Neon  ·  then Zustand store → localStorage
+Sign-in → CartSync → POST /api/cart/merge (browser cart) → GET /api/cart → store
+Contact form → useEnquiryForm → POST /api/enquiries → enquiries table
+Auth UI → authClient (/api/auth/[...path]) → Neon Auth; API routes read the session with auth.getSession()
+Currency → Zustand → localStorage
 UniversalProducts → fetch /api/tabsData → static JSON from the route handler
 Navigation → TransitionLink → body.page-transition (500 ms fade) → router.push
 ```
@@ -13,7 +17,10 @@ Navigation → TransitionLink → body.page-transition (500 ms fade) → router.
 
 | Piece | Version (package.json) |
 | --- | --- |
-| Next.js | 15.1 (Turbopack in dev) |
+| Next.js | 16 (Turbopack) |
+| Database | Neon Postgres, `@neondatabase/serverless` 1 (HTTP), Drizzle ORM 0.45 + drizzle-kit 0.31 |
+| Auth | Neon Auth (`@neondatabase/auth`, Better Auth): `createNeonAuth` on the server, `createAuthClient` in the browser |
+| Validation | Zod 4 (DTOs in `src/lib/dto/`) |
 | React / React DOM | 19 |
 | TypeScript | 5, `strict` |
 | Tailwind CSS | 3.4 (`tailwind.config.ts`, `darkMode: "class"`) |
@@ -25,7 +32,7 @@ Navigation → TransitionLink → body.page-transition (500 ms fade) → router.
 | sonner | 1 (one `<Toaster>` in `layout.tsx`, shadcn wrapper) |
 | Icons | `lucide-react`, `react-icons`, `@radix-ui/react-icons` |
 | Fonts | Alegreya (headings), Merriweather (paragraphs), Barlow (UI) via `next/font/google` |
-| Lint | ESLint 9 + `eslint-config-next` |
+| Lint | ESLint 9 flat config + `eslint-config-next` 16 (`npm run lint` = `eslint .`) |
 
 ## Folders
 
@@ -83,12 +90,20 @@ Products are static arrays typed by `src/lib/productTypes.ts`, one file per make
 
 Regenerate the card and icons after changing the tagline, phone, logo or hero image: `npm run share-card` (needs Google Chrome, Python Pillow and network for Google Fonts). `icons.py` alone: `python3 scripts/share-card/icons.py`. WhatsApp caches previews per URL; add `?v=2` to force a refetch.
 
+## Auth
+
+- `src/lib/auth/server.ts`: `createNeonAuth({ baseUrl, cookies: { secret } })`; `auth.handler()` serves `/api/auth/[...path]`; `auth.getSession()` in route handlers (`getUserId` in `src/server/http.ts`).
+- `src/lib/auth/client.ts`: `authClient` for `signIn.email`, `signUp.email`, `signOut`, `useSession()`.
+- `/auth` (`?mode=signup`, `?next=/path`): split page, brand panel left, form right. Signed-in visitors are redirected to `next`.
+- Header `AccountMenu`: Sign in button, or avatar menu (My cart, Sign out).
+- Nothing is route-protected: guests can browse and use a browser cart. Only cart API routes require a session.
+
 ## Config
 
 `.claude/launch.json` starts a preview dev server on port 3006.
 
-`next.config.ts` is empty. No project env vars; `lib/seo.ts` reads Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` only. `.env*` is git-ignored.
+`next.config.ts` is empty. Env vars (validated in `src/server/env.ts`): `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`; `.env.example` lists them. `lib/seo.ts` also reads Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. `.env*` is git-ignored except `.env.example`.
 
 ## Deploy
 
-Vercel from GitHub `farhan-6710/turbo-shop` (`main`). Default Next.js build.
+Vercel from GitHub `farhan-6710/turbo-shop` (`main`). Set `DATABASE_URL`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` in the Vercel project, and run `npm run db:migrate` against production before deploying schema changes.

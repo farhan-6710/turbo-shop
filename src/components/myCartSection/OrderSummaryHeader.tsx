@@ -1,10 +1,11 @@
 // OrderSummaryHeader.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import useCurrencyStore from "@/store/useCurrencyStore";
 import { Skeleton } from "../ui/skeleton";
 import useCartStore from "@/store/useCartStore"; // Import the cart store
+import { useMounted } from "@/hooks/useMounted";
 
 interface OrderSummaryHeaderProps {
   isCouponApplied: boolean;
@@ -15,11 +16,7 @@ const OrderSummaryHeader: React.FC<OrderSummaryHeaderProps> = ({ isCouponApplied
   const cart = useCartStore((state) => state.cart); // Access the cart state directly
   const getProductQuantity = useCartStore((state) => state.getProductQuantity); // Access the quantity function
 
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
+  const isLoaded = useMounted();
 
   const parsePrice = (priceString: string): number => {
     return parseFloat(priceString.replace(/[^0-9.-]+/g, "")); // Convert price string to number

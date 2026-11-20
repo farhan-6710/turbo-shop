@@ -1,11 +1,13 @@
 // CouponSection.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import useCurrencyStore from "@/store/useCurrencyStore";
 import { Skeleton } from "../ui/skeleton";
 import useCartStore from "@/store/useCartStore"; // Import the cart store
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useMounted } from "@/hooks/useMounted";
 
 interface CouponSectionProps {
   isCouponApplied: boolean;
@@ -24,11 +26,7 @@ const CouponSection: React.FC<CouponSectionProps> = ({
   const cart = useCartStore((state) => state.cart);
   const getProductQuantity = useCartStore((state) => state.getProductQuantity); // Access the quantity function
 
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useMounted();
 
   if (!isMounted) {
     return (
@@ -75,18 +73,19 @@ const CouponSection: React.FC<CouponSectionProps> = ({
       />
       <p className="text-lg font-medium mb-3 dark:text-gray-400 text-gray-500">
         Enter Coupon code <br />
-        <span className="text-primary font-extrabold dark:text-primaryLight">
+        <span className="text-primary font-extrabold ">
           &apos;TURBOSHOP10&apos;
         </span>{" "}
         for instant 10% off
       </p>
-      <button
+      <Button
         onClick={handleCouponApply}
         disabled={isCouponApplied}
-        className={`w-full py-3 transition duration-300 btn-primary ${isCouponApplied ? "bg-whiteTwo dark:bg-blackTwo text-blackTwo dark:text-whiteTwo border border-gray-200 dark:border-stone-800" : "bg-primary text-whiteTwo"} font-bold`}
+        variant={isCouponApplied ? "outline" : "default"}
+        className="h-12 w-full font-sans text-base font-bold"
       >
         {isCouponApplied ? "Coupon Applied" : "Apply Coupon"}
-      </button>
+      </Button>
 
       <div className="flex justify-between mt-4 font-bold text-2xl dark:text-gray-200 text-gray-800">
         <p>Total:</p>

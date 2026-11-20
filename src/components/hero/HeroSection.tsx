@@ -1,24 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+
 import { useTheme } from "next-themes";
 import { brand } from "@/constants/brand";
 import { IMAGES } from "@/constants/images";
 import HeroHeading from "./HeroHeading";
 import HeroTrustBadge from "./HeroTrustBadge";
 import HeroVisual from "./HeroVisual";
+import { useMounted } from "@/hooks/useMounted";
 
 const SERVICE_DELAY = 1.7;
 const SERVICE_STAGGER = 0.2;
 
 const HeroSection = () => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const { theme } = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null; // Prevents hydration errors
 

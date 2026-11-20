@@ -2,7 +2,7 @@
 
 Storefront for a turbocharger rebuild and parts shop. Browse turbochargers by vehicle make, open a product, pick the left or right part, add it to the cart, switch between USD and CAD, and call or fill in the contact form to buy. Light and dark themes.
 
-This repo is a single Next.js app. There is no `server/` package and no database.
+This repo is a single Next.js app: pages plus route handlers, backed by Neon Postgres and Neon Auth. See [docs/DATABASE.md](docs/DATABASE.md).
 
 | Package | Role | Dev URL |
 | --- | --- | --- |
@@ -10,9 +10,9 @@ This repo is a single Next.js app. There is no `server/` package and no database
 
 ## Stack
 
-Next.js 15 (App Router, Turbopack dev), React 19, TypeScript 5 (strict), Tailwind CSS 3, shadcn/ui (new-york, Radix, `cmdk`) for every dialog, menu, select, popover and toast, Framer Motion 12, Embla Carousel 8, Zustand 5, `next-themes`, `sonner`, `lucide-react` and `react-icons`. Fonts: Alegreya (headings), Merriweather (paragraphs) and Barlow (UI labels) via `next/font/google`.
+Next.js 16 (App Router, Turbopack), Neon Postgres + Drizzle ORM, Neon Auth (email and password), Zod, React 19, TypeScript 5 (strict), Tailwind CSS 3, shadcn/ui (new-york, Radix, `cmdk`) for every dialog, menu, select, popover and toast, Framer Motion 12, Embla Carousel 8, Zustand 5, `next-themes`, `sonner`, `lucide-react` and `react-icons`. Fonts: Alegreya (headings), Merriweather (paragraphs) and Barlow (UI labels) via `next/font/google`.
 
-No project env vars. The only API route (`/api/tabsData`) returns static data. Cart and currency persist in `localStorage`.
+ The only API route (`/api/tabsData`) returns static data. Cart and currency persist in `localStorage`.
 
 Brand copy (name, tagline, contact, social links, logos) lives in `brandManifest.json` and is read through `src/constants/brand.ts`.
 
@@ -44,7 +44,7 @@ Alias: `@/*` → `src/*`.
 
 ## Setup
 
-Requires Node 20+ and npm. No `.env` file.
+Requires Node 20+ and npm. Copy `.env.example` to `.env.local` and fill in the Neon values, then `npm run db:migrate`.
 
 ```sh
 npm install
@@ -53,7 +53,7 @@ npm run dev
 
 ## Scripts
 
-`dev`, `build`, `start`, `lint`, `share-card` (renders `public/brand/share-card.jpg` and the icon set). Typecheck (no script): `npx tsc --noEmit`. No tests.
+`dev`, `build`, `start`, `lint` (`eslint .`), `db:generate`, `db:migrate`, `db:studio`, `share-card` (renders `public/brand/share-card.jpg` and the icon set). Typecheck (no script): `npx tsc --noEmit`. No tests.
 
 ## Docs
 

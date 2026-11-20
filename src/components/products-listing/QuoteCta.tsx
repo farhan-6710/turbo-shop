@@ -14,19 +14,19 @@ interface QuoteCtaProps {
 const QuoteCta = ({ makeName }: QuoteCtaProps) => (
   <section className="bg-whiteTwo pb-20 dark:bg-blackTwo">
     <div className="container mx-auto px-4">
-      <div className="relative grid items-center gap-8 overflow-hidden rounded-3xl bg-blackOne px-6 py-10 text-whiteOne ring-1 ring-stone-800 sm:px-12 md:grid-cols-[1.4fr_1fr]">
+      <div className="relative grid items-center gap-8 overflow-hidden rounded-3xl border bg-card px-6 py-10 sm:px-12 md:grid-cols-[1.4fr_1fr]">
         <div
-          className="absolute inset-0 bg-no-repeat opacity-60"
+          className="absolute inset-0 bg-no-repeat opacity-20 dark:opacity-60"
           style={{ backgroundImage: `url(${IMAGES.patterns.tyrePrint})`, backgroundPosition: "right -200px bottom -80px" }}
           aria-hidden="true"
         />
 
         <div className="relative space-y-5">
-          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">Can&apos;t find your turbo?</p>
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">Can&apos;t find your turbo?</p>
           <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             Send us your part number. <span className="text-glow">We&apos;ll quote it.</span>
           </h2>
-          <p className="max-w-xl text-stone-300">
+          <p className="max-w-xl text-muted-foreground">
             Not every {makeName} turbo is listed here. Call or send us the OEM part number or engine code and we&apos;ll quote a rebuild or replacement.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -36,7 +36,7 @@ const QuoteCta = ({ makeName }: QuoteCtaProps) => (
                 Call {brand.contact.phone}
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="h-12 gap-2 border-stone-700 bg-transparent font-sans text-base text-whiteOne hover:bg-stone-800 hover:text-whiteOne">
+            <Button asChild size="lg" variant="outline" className="h-12 gap-2 font-sans text-base">
               <TransitionLink href="/contact-us">
                 <MessageSquareText aria-hidden="true" />
                 Get a quote

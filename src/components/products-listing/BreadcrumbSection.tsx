@@ -3,8 +3,9 @@
 import { ChevronRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { IMAGES } from "@/constants/images";
+import { useMounted } from "@/hooks/useMounted";
 
 interface BreadcrumbSectionProps {
   title: string;
@@ -15,12 +16,8 @@ const BreadcrumbSection: React.FC<BreadcrumbSectionProps> = ({
   title,
   breadcrumbs,
 }) => {
-  const [mounted, setMounted] = useState(false); // To track if the component has mounted
+  const mounted = useMounted();
   const { theme } = useTheme(); // Get the current theme
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null; // Prevents hydration errors
 

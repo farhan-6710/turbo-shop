@@ -4,6 +4,11 @@
 
 ## Done
 
+- [x] Fullstack: Next 16, Neon Postgres + Drizzle (`cart_items`, `enquiries`, FKs to `neon_auth.user`, indexes, `updated_at` trigger), Zod DTOs, `/api/cart`, `/api/cart/merge`, `/api/enquiries`
+- [x] Neon Auth: `/api/auth` handler, `/auth` sign in / sign up page (DayFlow layout), header account menu, cart sync on sign-in and sign-out
+- [x] `useToast` (success / failure / pending) for every cart and enquiry change; `ConfirmationModal` before removing from the cart
+- [x] Contact form saves enquiries with validation and inline errors
+
 - [x] Next.js App Router app with Tailwind, shadcn/ui, light and dark themes
 - [x] Home: top bar, sticky header, hero, popular products carousel, contact section, footer
 - [x] Listing and detail pages for 12 vehicle makes, static product data per make
@@ -23,6 +28,8 @@
 - [x] shadcn/ui across the app: make picker (`Dialog` + `Command`), quick view, mobile menu (`Sheet`), currency, year, sort and contact selects, model filter (`Popover` + `Command` + `Checkbox`), remove confirm (`AlertDialog`), Sonner toasts; brand-mapped shadcn tokens; 11 legacy custom components removed
 - [x] Make pages redesigned below the hero: live stats intro, toolbar with search, multi-model filter, year, 5 sorts and active-filter chips, spaced responsive grid, new product cards (part toggle, savings, quick view, add with undo toast), cartridge facts band, other-makes tiles, quote CTA
 - [x] Product detail page uses the shared part options
+- [x] 3D elevated buttons for every variant (from Eat Rrite); coupon, call-to-buy and scroll-to-top use `Button`; legacy clip-path `.btn-primary` removed
+- [x] Orange tints removed: neutral accent token, no orange glows or hover fills, eyebrows muted in dark, card borders `#2c2c2c` in dark, always-dark panels made theme-aware
 - [x] Theme switch animates as a circular reveal from the toggle (View Transitions, from DayFlow)
 - [x] Dark surfaces: sections #181818, cards #121212; product cards back to the orange outline, 4 per row, no orange hover
 - [x] Popular products, contact section (home and contact page), about page and footer redesigned; social icons only for real links; top bar "Get a quote" is a link (was a second `h1`)
@@ -30,6 +37,10 @@
 - [x] Hero visuals: larger turbo tilted 45° and floating, animated compressor-wheel + boost-gauge backdrop, spinning text badge, client and rating trust badge, glowing "Turbo" in the heading
 
 ## Needs the owner
+
+- [ ] Set `DATABASE_URL`, `NEON_AUTH_BASE_URL` and a fresh `NEON_AUTH_COOKIE_SECRET` on Vercel.
+- [ ] Try sign up, sign in, adding to cart while signed in, and sign out once on localhost (not automated).
+- [ ] Decide whether Neon Auth should require email verification (Neon console).
 
 - [ ] Record the live Vercel URL in README and MEMORY, and confirm `brand.siteUrl` (`https://turboshop.ca`) is the real domain.
 - [ ] After deploy, paste the URL into WhatsApp (or https://www.opengraph.xyz) to confirm the preview.
@@ -43,7 +54,9 @@
 
 - [ ] A vector or 512px logo mark: the current mark is 117×100, so the 180px apple icon is upscaled
 - [ ] Wishlist: there is no wishlist store yet, so cards have none
-- [ ] Contact form has no submit handler; it reloads the page
+- [ ] Admin view for enquiries (status `new` / `replied` / `closed` is in the table)
+- [ ] Password reset and social sign-in
+- [ ] Move products into the database if they need editing without a deploy
 - [ ] Universal products page tabs still use custom markup
 - [ ] Real product photos (most products use `/products/turbo-placeholder.png`)
 - [ ] Contact form backend (form is client-side only)

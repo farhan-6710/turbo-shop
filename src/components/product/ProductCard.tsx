@@ -41,7 +41,7 @@ const ProductCard = ({ product, priority = false }: ProductCardProps) => {
   const href = productPath(product);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-primary bg-card transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-dark">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-dark">
       <div className="relative m-3 mb-0 aspect-[4/3] overflow-hidden rounded-lg border bg-whiteTwo dark:bg-blackTwo">
         <MaybeLink href={href} label={product.modelName}>
           <Image
@@ -81,7 +81,7 @@ const ProductCard = ({ product, priority = false }: ProductCardProps) => {
 
       <div className="flex flex-1 flex-col gap-4 p-4 pt-4">
         <div className="space-y-1.5">
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:text-stone-400">
             {[product.brand, product.category].filter(Boolean).join(" · ")}
           </p>
           <h3 className="line-clamp-2 text-lg font-bold leading-snug">

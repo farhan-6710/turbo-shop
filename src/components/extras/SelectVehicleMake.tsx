@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { CarFront, Check, ChevronRight, Search } from "lucide-react";
 import {
@@ -23,17 +23,17 @@ import { VEHICLE_MAKES } from "@/data/vehicleMakes";
 import { IMAGES } from "@/constants/images";
 import { useTransitionNavigate } from "@/lib/TransitionLink";
 import { cn } from "@/lib/utils";
+import { useMounted } from "@/hooks/useMounted";
 
 const TOTAL_PRODUCTS = VEHICLE_MAKES.reduce((sum, make) => sum + make.products.length, 0);
 
 /** Floating "Select vehicle make" tab that opens a searchable make picker. */
 export function SelectVehicleMake() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const pathname = usePathname();
   const navigate = useTransitionNavigate();
 
-  useEffect(() => setMounted(true), []);
   if (!mounted) return null;
 
   const tabTop = pathname === "/" ? "top-[155px]" : "top-[265px]";
@@ -57,19 +57,18 @@ export function SelectVehicleMake() {
         </button>
       </DialogTrigger>
 
-      <DialogContent className="max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-2xl [&>button:last-child]:text-whiteOne [&>button:last-child]:opacity-80">
-        <DialogHeader className="relative overflow-hidden border-b bg-blackOne px-6 py-7 text-left text-whiteOne">
+      <DialogContent className="max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-2xl">
+        <DialogHeader className="relative overflow-hidden border-b bg-whiteTwo px-6 py-7 text-left dark:bg-blackTwo">
           <div
-            className="absolute inset-0 bg-no-repeat opacity-60"
+            className="absolute inset-0 bg-no-repeat opacity-20 dark:opacity-60"
             style={{ backgroundImage: `url(${IMAGES.patterns.tyrePrint})`, backgroundPosition: "right -220px center" }}
             aria-hidden="true"
           />
-          <div className="absolute -right-16 -top-16 size-48 rounded-full bg-primary/30 blur-3xl" aria-hidden="true" />
-          <p className="relative font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="relative font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
             {VEHICLE_MAKES.length} makes · {TOTAL_PRODUCTS} turbos
           </p>
           <DialogTitle className="relative text-3xl font-extrabold">Select your vehicle make</DialogTitle>
-          <DialogDescription className="relative text-sm text-stone-300">
+          <DialogDescription className="relative text-sm">
             Pick a make to see the turbochargers and cartridges that fit it.
           </DialogDescription>
         </DialogHeader>
@@ -92,11 +91,11 @@ export function SelectVehicleMake() {
                     value={make.name}
                     onSelect={() => selectMake(make.path)}
                     className={cn(
-                      "group cursor-pointer gap-3 rounded-xl border border-transparent px-3 py-2.5 data-[selected=true]:border-primary/40",
-                      isCurrent && "border-primary/60 bg-accent"
+                      "group cursor-pointer gap-3 rounded-xl border border-transparent px-3 py-2.5 data-[selected=true]:border-border",
+                      isCurrent && "border-border bg-muted"
                     )}
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted font-display text-lg font-bold text-primary group-data-[selected=true]:bg-primary group-data-[selected=true]:text-primary-foreground">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted font-display text-lg font-bold text-primary group-data-[selected=true]:bg-background">
                       {make.name.slice(0, 2)}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
@@ -108,7 +107,7 @@ export function SelectVehicleMake() {
                     {isCurrent ? (
                       <Check className="size-4 text-primary" aria-label="Current make" />
                     ) : (
-                      <ChevronRight className="size-4 text-muted-foreground transition-transform group-data-[selected=true]:translate-x-0.5 group-data-[selected=true]:text-primary" aria-hidden="true" />
+                      <ChevronRight className="size-4 text-muted-foreground transition-transform group-data-[selected=true]:translate-x-0.5 group-data-[selected=true]:text-foreground" aria-hidden="true" />
                     )}
                   </CommandItem>
                 );

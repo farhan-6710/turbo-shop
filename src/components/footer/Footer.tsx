@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Mail, MessageSquareText, Phone } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -10,19 +9,18 @@ import { NAV_LINKS } from "@/constants/navigation";
 import { VEHICLE_MAKES } from "@/data/vehicleMakes";
 import { TransitionLink } from "@/lib/TransitionLink";
 import SocialLinks from "./SocialLinks";
+import { useMounted } from "@/hooks/useMounted";
 
 const FOOTER_MAKES = 6;
-const HEADING = "font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary";
+const HEADING = "font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400";
 const LINK = "font-sans text-base text-muted-foreground transition hover:text-foreground dark:hover:text-whiteOne";
 
 const toTitle = (label: string) => label.charAt(0) + label.slice(1).toLowerCase();
 
 /** Site footer: brand and socials, navigation, makes, contact, and the copyright bar. */
 const Footer = () => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const { resolvedTheme } = useTheme();
-
-  useEffect(() => setMounted(true), []);
   if (!mounted) return null;
 
   return (

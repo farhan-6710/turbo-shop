@@ -2,6 +2,7 @@ import { Alegreya, Barlow, Merriweather } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/extras/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
+import CartSync from "@/components/extras/CartSync";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { rootMetadata, rootViewport, storeJsonLd } from "@/lib/seo";
 
@@ -50,6 +51,7 @@ export default function RootLayout({
         >
           <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
           <Toaster position="bottom-right" closeButton />
+          <CartSync />
         </ThemeProvider>
       </body>
     </html>

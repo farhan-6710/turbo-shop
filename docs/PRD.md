@@ -21,10 +21,14 @@ Online storefront for a Canadian turbocharger shop that rebuilds, replaces and s
 
 **Currency.** USD or CAD, chosen in the header, saved in `localStorage`.
 
-**Contact.** Contact form (client-side only, no submission backend), phone and email links in header and footer.
+**Accounts.** Sign up and sign in with email and password (Neon Auth) at `/auth`. Accounts are optional; a signed-in user's cart is saved to their account and follows them across devices.
+
+**Contact.** Contact form saves an enquiry (name, email, phone, product interest, details) to the database, linked to the user when signed in; phone and email links in header and footer.
+
+**Feedback.** Every cart and enquiry change shows a toast (pending, then success or failure, naming the product). Removing from the cart asks for confirmation first.
 
 **Theme.** Dark by default, light available.
 
 ## Out of scope today
 
-Online payment, checkout, accounts, order tracking, an admin or CMS, a real form backend. See [TASKS.md](./TASKS.md).
+Online payment, checkout, order tracking, password reset, social sign-in, an admin or CMS for products and enquiries. See [TASKS.md](./TASKS.md).

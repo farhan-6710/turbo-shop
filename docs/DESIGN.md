@@ -36,11 +36,11 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 | `whiteTwo` | `#f9f9f9` | Light raised surface |
 | `orange-500` | Tailwind default | Some hover states (footer links) |
 
-`globals.css` holds the shadcn HSL tokens (`--background`, `--card`, `--muted`, `--accent`, `--border`, `--ring`, …) mapped to this palette: background = `whiteOne` / `blackOne`, card = `whiteOne` / `blackOne` (#121212), primary and ring = `#d16527`, accent = a warm orange tint, border ≈ `gray-200` / `stone-800`. `tailwind.config.ts` exposes them as `bg-card`, `text-muted-foreground`, `border-border` and so on, and `* { border-color: hsl(var(--border)) }` is the default border. `primary` is an object (`DEFAULT` + `foreground`), so CSS must use `theme("colors.primary.DEFAULT")`.
+`globals.css` holds the shadcn HSL tokens (`--background`, `--card`, `--muted`, `--accent`, `--border`, `--ring`, …) mapped to this palette: background = `whiteOne` / `blackOne`, card = `whiteOne` / `blackOne` (#121212), primary and ring = `#d16527`, accent = neutral grey (never an orange tint: hover and selected backgrounds in menus, selects and the make picker are grey), border = `24 6% 89%` light / `#2c2c2c` dark. `tailwind.config.ts` exposes them as `bg-card`, `text-muted-foreground`, `border-border` and so on, and `* { border-color: hsl(var(--border)) }` is the default border. `primary` is an object (`DEFAULT` + `foreground`), so CSS must use `theme("colors.primary.DEFAULT")`.
 
 ## Themes
 
-**Surfaces in dark:** sections `#181818` (`bg-whiteTwo dark:bg-blackTwo`), cards and panels `#121212` (`bg-card`). Product cards keep the original orange outline (`border-primary`) with an inner image panel on the section colour; hover only lifts the card with a neutral shadow, never an orange glow.
+**Surfaces in dark:** sections `#181818` (`bg-whiteTwo dark:bg-blackTwo`), cards and panels `#121212` (`bg-card`). Product cards use the border token (`#2c2c2c` in dark), with an inner image panel on the section colour; hover only lifts the card with a neutral shadow, never an orange glow.
 
 **Theme switch:** `ModeToggle` uses the View Transitions API (ported from DayFlow): the new theme grows as a circle from the toggle over 850ms (`theme-reveal` in `globals.css`). Falls back to an instant switch without the API or under reduced motion.
 
@@ -69,6 +69,14 @@ Colours are Tailwind theme extensions in `tailwind.config.ts`.
 - **Favicon:** the logo mark (orange "TS" with the turbo), cut from the left 117px of the wordmark, no glow. `favicon-light.png` (from `logo-light.png`) shows on light browser UI, `favicon-dark.png` (from `logo-dark.png`, white turbo) on dark UI. The apple-touch icon sets the dark mark on charcoal. The source mark is only 100px tall; a vector or 512px mark would sharpen the 180px apple icon.
 - **Share card (1200×630):** charcoal with the tyre pattern; left: logo, the hero heading with glowing "Turbo", one Merriweather line; right: the tilted turbo on the compressor wheel and gauge; bottom: orange bar with the domain and phone. Same fonts and colours as the site.
 - Sources in `scripts/share-card/`; render with `npm run share-card`.
+
+## Buttons
+
+Every shadcn `Button` variant except `ghost` and `link` is a 3D elevated button, ported from Eat Rrite (`.btn-3d` + `.btn-3d-primary|secondary|outline|destructive` in `globals.css`): a gradient face and a separate gradient border (two background layers), an inset highlight on top and shade at the bottom, a soft drop shadow, 1px lift and brighten on hover, 1px press with an inner shadow. Dark mode gives outline and secondary a charcoal face (`#262626` → `#181818`). Never hand-style a `<button>` with `bg-primary`; use `Button`.
+
+## Orange usage
+
+Orange is for text accents, icons, solid primary buttons, badges and the hero. No low-opacity orange backgrounds, glows or hover fills anywhere (they looked cheap). Section eyebrows are orange in light and `stone-400` in dark. Panels that used to be always dark (make picker header, cartridge facts, quote CTA, contact pitch panel, about panels) follow the theme.
 
 ## Interactive components
 

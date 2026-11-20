@@ -20,31 +20,30 @@ const CONTACTS = [
 const ContactUsSection = () => (
   <section className="border-t bg-whiteTwo py-16 dark:bg-blackTwo sm:py-20">
     <div className="container mx-auto grid gap-6 px-4 lg:grid-cols-[0.9fr_1.3fr]">
-      <aside className="relative flex flex-col gap-8 overflow-hidden rounded-2xl bg-blackOne p-8 text-whiteOne ring-1 ring-stone-800 sm:p-10">
+      <aside className="relative flex flex-col gap-8 overflow-hidden rounded-2xl border bg-card p-8 sm:p-10">
         <div
-          className="absolute inset-0 bg-no-repeat opacity-50"
+          className="absolute inset-0 bg-no-repeat opacity-20 dark:opacity-50"
           style={{ backgroundImage: `url(${IMAGES.patterns.tyrePrint})`, backgroundPosition: "left -240px bottom -120px" }}
           aria-hidden="true"
         />
-        <div className="absolute -right-20 -top-20 size-64 rounded-full bg-primary/25 blur-3xl" aria-hidden="true" />
 
         <div className="relative space-y-4">
-          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">Why {brand.name}</p>
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">Why {brand.name}</p>
           <h2 className="text-4xl font-extrabold leading-tight">
             We make turbo repair <span className="text-glow">more convenient</span>
           </h2>
-          <p className="text-stone-300">{brand.about}</p>
+          <p className="text-muted-foreground">{brand.about}</p>
         </div>
 
         <ul className="relative grid gap-3">
           {CONTACTS.map(({ icon: Icon, label, value, href }) => (
             <li key={label}>
-              <a href={href} className="group flex items-center gap-4 rounded-xl border border-stone-800 bg-blackTwo/80 p-4 transition hover:border-stone-600">
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary ring-1 ring-primary/30">
+              <a href={href} className="group flex items-center gap-4 rounded-xl border bg-whiteTwo p-4 transition hover:border-foreground/20 dark:bg-blackTwo">
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-background text-primary ring-1 ring-border">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-sans text-xs uppercase tracking-wider text-stone-400">{label}</span>
+                  <span className="block font-sans text-xs uppercase tracking-wider text-muted-foreground">{label}</span>
                   <span className="block truncate font-sans text-lg font-semibold">{value}</span>
                 </span>
               </a>
@@ -52,7 +51,7 @@ const ContactUsSection = () => (
           ))}
         </ul>
 
-        <div className="relative mt-auto grid gap-6 border-t border-stone-800 pt-6 sm:grid-cols-2">
+        <div className="relative mt-auto grid gap-6 border-t pt-6 sm:grid-cols-2">
           {STATS.map((stat) => (
             <StatGauge key={stat.label} {...stat} />
           ))}
@@ -61,7 +60,7 @@ const ContactUsSection = () => (
 
       <div id="enquiry" className="rounded-2xl border bg-card p-6 sm:p-10">
         <div className="mb-8 space-y-3">
-          <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-stone-400">
             <MessageSquareText className="size-4" aria-hidden="true" />
             Get a quote
           </p>

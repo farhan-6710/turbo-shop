@@ -19,6 +19,13 @@ Short durable facts. Work left: [TASKS.md](./TASKS.md).
 - Make pages list only makes that have pages (`VEHICLE_MAKES`); the old picker linked to 8 makes with no page.
 - `body` sets `text-foreground`; before that, text without an explicit colour rendered black in dark mode.
 - The theme toggle sets the `dark`/`light` class itself before `setTheme`, inside `document.startViewTransition`, so the snapshot shows the new theme. During the transition the browser routes clicks to `<html>`, so a capturing `pointerdown` listener keeps the toggle clickable.
+- The 3D button classes are `.btn-3d-*`, not `.btn-primary`: that name was the old clip-path CTA class (now removed). Button's base uses `transition` (not `transition-colors`) so the lift animates.
+- The owner dislikes low-opacity orange backgrounds and orange card outlines; keep orange to text, icons and solid fills.
+- Upgraded to Next 16 for Neon Auth: `@neondatabase/auth/next` requires Next ≥ 16. `next lint` is gone (`eslint .`, flat config); the React Compiler lint rules forbid `setState` in effects, hence `useMounted` (`useSyncExternalStore`).
+- Drizzle sees `neon_auth.user` only as an FK target. `drizzle-kit generate` emitted a `CREATE TABLE neon_auth.user`; it was removed from `0000`. Check every new migration for statements touching `neon_auth`.
+- Products stay static; the database stores user-created data only. `product_key` (`<make>-<id>`, `universal-<id>`) is checked against the catalogue in the API (`productExists`).
+- Guests' carts stay in `localStorage`. `CartSync` merges it into the account on sign-in (larger quantity wins) and clears the browser cart on sign-out.
+- `NEON_AUTH_COOKIE_SECRET` was generated locally into `.env.local`; production needs its own.
 - Dark is the default theme.
 - Cart and currency use hand-written `localStorage` writes, not zustand `persist`. Keys: `cart`, `currency`.
 - Delivery charge in the order summary: USD 5, CAD 8 (no exchange rate applied to prices).

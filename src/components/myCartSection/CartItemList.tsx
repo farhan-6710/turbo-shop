@@ -1,21 +1,17 @@
 "use client"
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import CartItem from "./CartItem";
 import useCurrencyStore from "@/store/useCurrencyStore";
 import useCartStore from "@/store/useCartStore"; // Import your cart store
 import { Skeleton } from "../ui/skeleton";
+import { useMounted } from "@/hooks/useMounted";
 
 const CartItemList: React.FC = () => {
   const { currency } = useCurrencyStore(); // Get the currency from currency store
   const { cart } = useCartStore(); // Get cart and calculateTotalPrice from the cart store
 
-  const [isMounted, setIsMounted] = useState(false); // Track if component is mounted
-
-  useEffect(() => {
-    // Set isMounted to true once the component is mounted
-    setIsMounted(true);
-  }, []);
+  const isMounted = useMounted();
 
   // Add a fallback to ensure cartItems is always an array
   if (!Array.isArray(cart)) {
